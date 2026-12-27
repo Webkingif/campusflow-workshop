@@ -14,7 +14,7 @@ Everything runs in the browser. Pages are prerendered, and there is no server-si
 
 | Path | Holds | May import from |
 | --- | --- | --- |
-| `src/types/` | Domain types: `Course`, `Task`, `ClassSession` (*planned*, 3.1) | nothing |
+| `src/types/` | Domain types: `Course`, `Task`, `ClassSession` | nothing |
 | `src/lib/` | Pure helpers, sample data and the task store. No React. | `types` |
 | `src/hooks/` | Reusable client hooks | `lib`, `types` |
 | `src/components/ui/` | Design primitives. No task or course logic. | `lib/utils`, `hooks` |
@@ -33,13 +33,13 @@ Follow the last column when importing. `lib` never imports from `components`.
 | `/courses` | Courses | placeholder 3.4, full 4.9 |
 | `/settings` | Settings | placeholder 3.4 |
 
-## Data model (*planned*, 3.1)
+## Data model
 
 - **Course**: `id`, `code`, `title`, `color` (1 to 8)
 - **Task**: `id`, `title`, `courseId` (or null), `due` (ISO string), `priority` (`low`, `medium`, `high`), `notes`, `subtasks`, `completedAt` (ISO string or null)
 - **ClassSession**: `id`, `courseId`, `weekday` (1 = Monday to 7 = Sunday), `start`, `end` (`HH:MM`), `location`, `kind` (`lecture`, `lab`, `tutorial`)
 
-Courses and class sessions are fixed sample data. Only tasks change.
+Courses and class sessions are fixed sample data in `src/lib/sample-data.ts`. Only tasks change.
 
 Overdue, today, progress and counts are calculated from tasks when needed, never stored.
 

@@ -5,7 +5,7 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 ## Now
 
 - **Phase:** stage 3, build the Today screen.
-- **Next step:** 3.1, types and sample data.
+- **Next step:** 3.2, date and task helpers.
 
 ## Stages
 
@@ -14,7 +14,7 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 | Context files | | Done |
 | 1. Understand the starter | 1.1–1.2 | Done |
 | 2. Personalise the design | 2.1–2.5 | Done |
-| 3. Build the Today screen | 3.1–3.12b | Not started |
+| 3. Build the Today screen | 3.1–3.12b | In progress: 3.1 done |
 | 4. Add a chosen feature | 4.1–4.10 | Not started |
 | 5. Review, debug, verify | 5.1–5.3 | Not started |
 | 6. Deploy and submit | 6.1–6.2 | Not started |
@@ -30,6 +30,7 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 | 2026-12-27 | 2.3 | Jersey 15 for `h1`, Arimo for everything else | `check` and `build` pass. Fonts, sizes and weights confirmed in the browser at 375 and 1280 px. |
 | 2026-12-27 | 2.4 | Square corners, `raised`, `sunken` and `titlebar` utilities, overlay shadow, focus ring | `check` and `build` pass. Styles, pressed state and focus rings confirmed on a throwaway page in both themes. |
 | 2026-12-27 | 2.5 | Eight course colours, `data-course` rules, `course-dot`, `course-border` and `course-tint` utilities | `check` and `build` pass. Contrast calculated and rendered colours confirmed on a throwaway page in both themes. |
+| 2026-12-27 | 3.1 | Types in `src/types/index.ts`, sample courses, classes and tasks in `src/lib/sample-data.ts` | `check` and `build` pass. Task groups confirmed for 42 dates and times in four time zones. |
 
 ## Decisions
 
