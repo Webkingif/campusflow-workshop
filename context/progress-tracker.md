@@ -5,7 +5,7 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 ## Now
 
 - **Phase:** stage 2, personalise the design.
-- **Next step:** 2.2, dark theme colours.
+- **Next step:** 2.3, typography.
 
 ## Stages
 
@@ -13,7 +13,7 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 | --- | --- | --- |
 | Context files | | Done |
 | 1. Understand the starter | 1.1–1.2 | Done |
-| 2. Personalise the design | 2.1–2.5 | In progress: 2.1 done |
+| 2. Personalise the design | 2.1–2.5 | In progress: 2.1–2.2 done |
 | 3. Build the Today screen | 3.1–3.12b | Not started |
 | 4. Add a chosen feature | 4.1–4.10 | Not started |
 | 5. Review, debug, verify | 5.1–5.3 | Not started |
@@ -26,6 +26,7 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 | 2026-12-27 | Setup | Wrote the six files in `context/` | Palette contrast calculated. Look tried in a throwaway mock, light and dark. |
 | 2026-12-27 | 1.1–1.2 | Read-only steps, no changes | |
 | 2026-12-27 | 2.1 | Light theme colour tokens in `globals.css` | `check` and `build` pass. Contrast calculated. Starter page viewed. |
+| 2026-12-27 | 2.2 | Dark theme colour tokens in `globals.css` | `check` and `build` pass. Contrast calculated. Starter page viewed in both themes. |
 
 ## Decisions
 
@@ -43,4 +44,4 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 
 ## Known issues
 
-- Until step 2.2, the dark theme still uses the starter's old colours, and tokens new in 2.1 have only light values.
+None yet.

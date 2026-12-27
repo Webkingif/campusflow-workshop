@@ -47,13 +47,33 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --cf-background: #0e1526;
-    --cf-surface: #151e33;
-    --cf-surface-muted: #1c2740;
-    --cf-border: #2a3754;
-    --cf-foreground: #eef1f7;
-    --cf-muted-foreground: #a3adc2;
-    --cf-focus: #8aa6ff;
+    /* --cf-ink and --cf-highlight stay the same in both themes */
+    --cf-background: #0f2423;
+    --cf-surface: #2b2d31;
+    --cf-field: #1a1b1e;
+    --cf-surface-muted: #3a3d43;
+
+    --cf-border: #50545c;
+    --cf-border-strong: #9ba1ac;
+    --cf-bevel-light: rgb(255 255 255 / 0.18);
+    --cf-bevel-dark: rgb(0 0 0 / 0.45);
+
+    --cf-foreground: #f1efe8;
+    --cf-muted-foreground: #c0c3c9;
+
+    --cf-primary: #b9c6ff;
+    --cf-primary-hover: #d3dbff;
+    --cf-primary-foreground: #141c4a;
+    --cf-focus: #9db2ff;
+
+    --cf-titlebar: #33479e;
+    --cf-titlebar-inactive: #50545c;
+    --cf-titlebar-foreground: #ffffff;
+
+    --cf-danger: #ffa198;
+    --cf-danger-soft: #4a2023;
+    --cf-warning: #ffc078;
+    --cf-success: #86ddb0;
   }
 }
 
