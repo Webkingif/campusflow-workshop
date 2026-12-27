@@ -3,10 +3,11 @@
 import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/20/solid";
 import { useState } from "react";
 import { Checkbox } from "@/components/ui/checkbox";
+import { useClock } from "@/hooks/use-clock";
 import { useTasks } from "@/hooks/use-tasks";
 import { announce } from "@/lib/announcer";
 import { addDays, formatDateRange } from "@/lib/dates";
-import { getWeekDays } from "@/lib/schedule";
+import { getOpenTasksDueOn, getWeekDays } from "@/lib/schedule";
 import { WeekGrid } from "./week-grid";
 
 const buttonStyles =
@@ -15,11 +16,12 @@ const buttonStyles =
 /** The weekly timetable. The page around it supplies the title. */
 export function ScheduleView() {
   const state = useTasks();
+  const now = useClock();
   /** Weeks from the current one, so "This week" is still right after midnight on Sunday. */
   const [weekOffset, setWeekOffset] = useState(0);
   const [showsWeekend, setShowsWeekend] = useState(false);
 
-  if (state.status === "loading") {
+  if (state.status === "loading" || !now) {
     return (
       <>
         <p className="sr-only">Loading your schedule</p>
@@ -29,10 +31,13 @@ export function ScheduleView() {
     );
   }
 
-  const { now } = state;
-  const getDays = (offset: number) =>
-    getWeekDays(addDays(now, offset * 7)).slice(0, showsWeekend ? 7 : 5);
+  const { tasks } = state;
+  const getWeek = (offset: number) => getWeekDays(addDays(now, offset * 7));
+  const getDays = (offset: number) => getWeek(offset).slice(0, showsWeekend ? 7 : 5);
   const days = getDays(weekOffset);
+  const hiddenDeadlines = getWeek(weekOffset)
+    .slice(days.length)
+    .flatMap((day) => getOpenTasksDueOn(tasks, day)).length;
 
   function showWeek(offset: number) {
     setWeekOffset(offset);
@@ -70,11 +75,19 @@ export function ScheduleView() {
               checked={showsWeekend}
               onChange={(event) => setShowsWeekend(event.currentTarget.checked)}
             />
-            Show weekend
+            <span>
+              Show weekend
+              {hiddenDeadlines > 0 ? (
+                <span className="font-normal">
+                  {" "}
+                  ({hiddenDeadlines} {hiddenDeadlines === 1 ? "deadline" : "deadlines"})
+                </span>
+              ) : null}
+            </span>
           </label>
         </div>
       </div>
-      <WeekGrid days={days} now={now} />
+      <WeekGrid days={days} tasks={tasks} now={now} />
     </>
   );
 }

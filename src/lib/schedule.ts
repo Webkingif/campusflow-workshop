@@ -1,9 +1,14 @@
-import { addDays, startOfDay } from "@/lib/dates";
-import type { ClassSession, SessionKind } from "@/types";
+import { addDays, isSameDay, startOfDay } from "@/lib/dates";
+import type { ClassSession, SessionKind, Task } from "@/types";
 
 /** The hours that the week grid shows. */
 export const gridStartHour = 8;
 export const gridEndHour = 18;
+
+/** How much of the grid a deadline button covers: 44 px, where an hour is 80 px. */
+export const deadlineMinutes = 33;
+/** From the top of one button to the next, with a small gap. */
+const deadlineStep = 35;
 
 export const sessionKindLabels: Record<SessionKind, string> = {
   lecture: "Lecture",
@@ -61,6 +66,78 @@ export function getSessionsOn(sessions: ClassSession[], day: Date): ClassSession
   return sessions
     .filter(({ weekday }) => weekday === getWeekday(day))
     .sort((a, b) => getMinutes(a.start) - getMinutes(b.start));
+}
+
+export type DayPlan = {
+  /** `isHalf` is true when a deadline needs the other half of the column. */
+  sessions: { session: ClassSession; isHalf: boolean }[];
+  /** Deadlines on the grid. `top` is in minutes from midnight. */
+  deadlines: { task: Task; top: number; isHalf: boolean }[];
+  /** Open tasks due before or after the hours of the grid. */
+  outside: Task[];
+};
+
+/** Places the classes and open deadlines of a day, so that nothing overlaps. */
+export function planDay(allSessions: ClassSession[], tasks: Task[], day: Date): DayPlan {
+  const sessions = getSessionsOn(allSessions, day);
+  const due = getOpenTasksDueOn(tasks, day);
+  const inside = due.filter(isOnGrid);
+  const tops = stackDeadlines(inside.map(getDueMinutes));
+
+  const isClash = (session: ClassSession, top: number) =>
+    top < getMinutes(session.end) && top + deadlineMinutes > getMinutes(session.start);
+
+  return {
+    sessions: sessions.map((session) => ({
+      session,
+      isHalf: tops.some((top) => isClash(session, top)),
+    })),
+    deadlines: inside.map((task, index) => ({
+      task,
+      top: tops[index],
+      isHalf: sessions.some((session) => isClash(session, tops[index])),
+    })),
+    outside: due.filter((task) => !isOnGrid(task)),
+  };
+}
+
+/** Open tasks due on a day, in time order. */
+export function getOpenTasksDueOn(tasks: Task[], day: Date): Task[] {
+  return tasks
+    .filter(({ completedAt, due }) => completedAt === null && isSameDay(new Date(due), day))
+    .sort((a, b) => new Date(a.due).getTime() - new Date(b.due).getTime());
+}
+
+/** Moves deadlines down until none overlap, then up again if the last ones pass the end. */
+function stackDeadlines(times: number[]): number[] {
+  const start = gridStartHour * 60;
+  const end = gridEndHour * 60;
+  // With too many for one day, they overlap a little instead of leaving the grid.
+  const step = Math.min(deadlineStep, (end - start - deadlineMinutes) / (times.length - 1 || 1));
+
+  const tops = [...times];
+  for (let i = 1; i < tops.length; i++) tops[i] = Math.max(tops[i], tops[i - 1] + step);
+
+  let lowest = end - deadlineMinutes;
+  for (let i = tops.length - 1; i >= 0; i--) {
+    tops[i] = Math.min(tops[i], lowest);
+    lowest = tops[i] - step;
+  }
+  return tops;
+}
+
+function isOnGrid(task: Task): boolean {
+  const minutes = getDueMinutes(task);
+  return minutes >= gridStartHour * 60 && minutes <= gridEndHour * 60;
+}
+
+function getDueMinutes(task: Task): number {
+  return getMinutesOfDay(new Date(task.due));
+}
+
+/** Minutes from midnight, by the clock on the wall. */
+export function getMinutesOfDay(date: Date): number {
+  return date.getHours() * 60 + date.getMinutes();
 }
 
 /** Minutes from midnight to a "HH:MM" time. */

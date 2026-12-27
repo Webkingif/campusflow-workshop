@@ -1,26 +1,27 @@
-import {
-  getMinutes,
-  gridEndHour,
-  gridStartHour,
-  sessionKindLabels,
-} from "@/lib/schedule";
 import { courses } from "@/lib/sample-data";
+import { getMinutes, sessionKindLabels } from "@/lib/schedule";
+import { cn } from "@/lib/utils";
 import type { ClassSession } from "@/types";
+import { toGridPercent } from "./grid-position";
 
-const gridMinutes = (gridEndHour - gridStartHour) * 60;
+type ClassBlockProps = {
+  session: ClassSession;
+  /** Leaves the right half of the column free for deadlines during the class. */
+  isHalf: boolean;
+};
 
-/** One class in a day column. The column is as tall as the grid, so percentages are times. */
-export function ClassBlock({ session }: { session: ClassSession }) {
+/** One class in a day column. */
+export function ClassBlock({ session, isHalf }: ClassBlockProps) {
   const course = courses.find(({ id }) => id === session.courseId);
   const start = getMinutes(session.start);
-  const duration = getMinutes(session.end) - start;
+  const end = getMinutes(session.end);
 
   return (
     <li
-      className="absolute inset-x-1 py-px"
+      className={cn("absolute left-1 py-px", isHalf ? "right-[calc(50%+0.125rem)]" : "right-1")}
       style={{
-        top: `${((start - gridStartHour * 60) / gridMinutes) * 100}%`,
-        height: `${(duration / gridMinutes) * 100}%`,
+        top: `${toGridPercent(start)}%`,
+        height: `${toGridPercent(end) - toGridPercent(start)}%`,
       }}
     >
       <div
@@ -33,7 +34,7 @@ export function ClassBlock({ session }: { session: ClassSession }) {
         </p>
         <p className="text-balance">{session.location}</p>
         {/* A one-hour block has no room for this. */}
-        {duration >= 90 ? <p>{sessionKindLabels[session.kind]}</p> : null}
+        {end - start >= 90 ? <p>{sessionKindLabels[session.kind]}</p> : null}
       </div>
     </li>
   );

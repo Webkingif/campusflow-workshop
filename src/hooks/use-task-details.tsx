@@ -80,11 +80,7 @@ export function TaskDetailsProvider({ children }: { children: ReactNode }) {
     dialogTriggerRef.current = null;
     setDialog(null);
     setSelectedId(null);
-
-    // Visited pages stay in the document. Their titles are hidden, so they can't take focus.
-    const titles = document.querySelectorAll<HTMLElement>("#main h1");
-    titles.forEach((title) => title.setAttribute("tabindex", "-1"));
-    focusFirst([...titles]);
+    focusFirst([]);
   }, []);
 
   const value = useMemo(
@@ -103,9 +99,13 @@ export function TaskDetailsProvider({ children }: { children: ReactNode }) {
   return <TaskDetailsContext value={value}>{children}</TaskDetailsContext>;
 }
 
-/** Focuses the first control that can take it, or the page, so keyboard users aren't stranded. */
+/** Focuses the first control that can take it, or the page title if they are all gone. */
 function focusFirst(controls: (HTMLElement | null)[]) {
-  for (const control of controls) {
+  // Visited pages stay in the document. Their titles are hidden, so they can't take focus.
+  const titles = document.querySelectorAll<HTMLElement>("#main h1");
+  titles.forEach((title) => title.setAttribute("tabindex", "-1"));
+
+  for (const control of [...controls, ...titles]) {
     control?.focus({ preventScroll: control.tagName === "H1" });
     // Focus does nothing on a control that is gone, hidden or inside a closed folder.
     if (control && document.activeElement === control) return;
