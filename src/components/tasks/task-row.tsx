@@ -1,9 +1,12 @@
 "use client";
 
 import { CheckIcon, ExclamationCircleIcon, FlagIcon } from "@heroicons/react/16/solid";
+import type { ChangeEvent } from "react";
+import { flushSync } from "react-dom";
 import { useTaskDetails } from "@/hooks/use-task-details";
 import { formatDue, formatTime } from "@/lib/dates";
 import { courses } from "@/lib/sample-data";
+import { setTaskDone } from "@/lib/task-store";
 import { subtaskProgress } from "@/lib/tasks";
 import { cn } from "@/lib/utils";
 import type { Task } from "@/types";
@@ -24,6 +27,22 @@ export function TaskRow({ task, now, timeOnly = false }: TaskRowProps) {
   const isDone = task.completedAt !== null;
   const isOverdue = !isDone && new Date(task.due) < now;
 
+  function handleDoneChange(event: ChangeEvent<HTMLInputElement>) {
+    const checkbox = event.currentTarget;
+    const hadFocus = document.activeElement === checkbox;
+    const row = checkbox.closest("li");
+    const neighbour = row?.nextElementSibling ?? row?.previousElementSibling;
+
+    // Update the page now, to find out whether the row has moved to another group.
+    flushSync(() => setTaskDone(task.id, checkbox.checked));
+
+    if (hadFocus && !checkbox.isConnected) {
+      const nextCheckbox = neighbour?.querySelector<HTMLElement>("input[type=checkbox]");
+      if (nextCheckbox) nextCheckbox.focus();
+      else document.getElementById("main")?.focus({ preventScroll: true });
+    }
+  }
+
   return (
     // The layout follows the row's own width, not the screen's, so it also adapts in narrow columns.
     <div className="@container">
@@ -37,11 +56,10 @@ export function TaskRow({ task, now, timeOnly = false }: TaskRowProps) {
         {/* Above the button below, which covers the whole row. */}
         <label className="relative z-10 flex size-11 shrink-0 cursor-pointer items-center justify-center">
           <span className="sr-only">Mark &quot;{task.title}&quot; as done</span>
-          {/* Read-only until step 4.1 connects it to the store. */}
           <input
             type="checkbox"
             checked={isDone}
-            readOnly
+            onChange={handleDoneChange}
             className="peer size-5 cursor-pointer appearance-none rounded-sm border-2 border-border-strong bg-surface transition-colors checked:border-success checked:bg-success hover:not-checked:bg-surface-muted"
           />
           <CheckIcon
@@ -54,6 +72,7 @@ export function TaskRow({ task, now, timeOnly = false }: TaskRowProps) {
           <div className="min-w-0">
             <button
               type="button"
+              data-details-trigger={task.id}
               aria-expanded={isSelected}
               onClick={(event) =>
                 isSelected ? closeDetails() : openDetails(task.id, event.currentTarget)

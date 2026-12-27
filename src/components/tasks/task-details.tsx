@@ -1,11 +1,13 @@
 "use client";
 
-import { CheckCircleIcon, XMarkIcon } from "@heroicons/react/20/solid";
+import { ArrowUturnLeftIcon, CheckCircleIcon, CheckIcon, XMarkIcon } from "@heroicons/react/20/solid";
 import { ExclamationCircleIcon, FlagIcon } from "@heroicons/react/16/solid";
 import { useEffect, useRef, type ReactNode } from "react";
 import { formatShortDate, formatTime } from "@/lib/dates";
 import { courses } from "@/lib/sample-data";
+import { setTaskDone } from "@/lib/task-store";
 import { subtaskProgress } from "@/lib/tasks";
+import { cn } from "@/lib/utils";
 import type { Priority, Task } from "@/types";
 
 type TaskDetailsProps = {
@@ -27,6 +29,8 @@ export function TaskDetails({ task, now, titleId, onClose }: TaskDetailsProps) {
   const course = courses.find(({ id }) => id === task.courseId);
   const progress = subtaskProgress(task);
   const due = new Date(task.due);
+  const isDone = task.completedAt !== null;
+  const DoneIcon = isDone ? ArrowUturnLeftIcon : CheckIcon;
 
   useEffect(() => {
     titleRef.current?.focus({ preventScroll: true });
@@ -62,6 +66,19 @@ export function TaskDetails({ task, now, titleId, onClose }: TaskDetailsProps) {
           <XMarkIcon className="size-5" aria-hidden="true" />
         </button>
       </div>
+
+      {/* One button for both actions, so it keeps focus when the label changes. */}
+      <button
+        type="button"
+        onClick={() => setTaskDone(task.id, !isDone)}
+        className={cn(
+          "flex min-h-11 cursor-pointer items-center gap-2 self-start px-4 font-medium",
+          isDone ? "rounded-md bg-surface-muted hover:bg-border" : "key-button",
+        )}
+      >
+        <DoneIcon className="size-5" aria-hidden="true" />
+        {isDone ? "Reopen" : "Mark complete"}
+      </button>
 
       <dl className="divide-y divide-border border-y border-border">
         <DetailRow label="Status">

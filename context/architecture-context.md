@@ -66,6 +66,8 @@ From step 4.6, tasks are saved to `localStorage`:
 
 Only the task store touches `localStorage`.
 
+Changes go through functions exported by the task store, such as `setTaskDone(id, done)`. They announce themselves with `announce()` from `src/lib/announcer.ts`. Each modal dialog needs its own `<LiveRegion />`, because it hides the one in the app shell.
+
 ## Invariants
 
 1. No backend, database, API routes, server actions or authentication.

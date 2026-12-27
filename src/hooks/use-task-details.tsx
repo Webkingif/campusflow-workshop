@@ -34,10 +34,19 @@ export function TaskDetailsProvider({ children }: { children: ReactNode }) {
     const trigger = triggerRef.current;
     triggerRef.current = null;
     setSelectedId(null);
-    trigger?.focus();
-    // The row can be gone or inside a closed folder. Don't leave the keyboard user stranded.
-    if (document.activeElement !== trigger) document.getElementById("main")?.focus();
-  }, []);
+
+    // Completing or reopening a task moves its row, which replaces the original control.
+    const movedTriggers = document.querySelectorAll<HTMLElement>(
+      `[data-details-trigger="${selectedId}"]`,
+    );
+    for (const element of [trigger, ...movedTriggers]) {
+      element?.focus();
+      // Focus does nothing on a control that is gone or inside a closed folder.
+      if (element && document.activeElement === element) return;
+    }
+    // Don't leave the keyboard user stranded.
+    document.getElementById("main")?.focus({ preventScroll: true });
+  }, [selectedId]);
 
   const value = useMemo(
     () => ({ selectedId, openDetails, closeDetails }),

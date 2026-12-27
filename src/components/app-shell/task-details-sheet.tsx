@@ -2,6 +2,7 @@
 
 import { useId, useLayoutEffect, useRef } from "react";
 import { TaskDetails } from "@/components/tasks/task-details";
+import { LiveRegion } from "@/components/ui/live-region";
 import type { Task } from "@/types";
 
 type TaskDetailsSheetProps = {
@@ -39,6 +40,7 @@ export function TaskDetailsSheet({ task, now, onClose }: TaskDetailsSheetProps) 
           onClose={() => dialogRef.current?.close()}
         />
       </div>
+      <LiveRegion />
     </dialog>
   );
 }

@@ -138,7 +138,7 @@ Both are open-licence (OFL) fonts, loaded with `next/font/google`. Rubik's sligh
 | **Other buttons** | `surface` or transparent, `md` radius, `surface-muted` on hover. No edge. |
 | **Checkbox** | 20 px rounded square in a 44 px hit area. When done it fills with `success` and shows a tick. |
 | **Task row** | Rows divided by `border`. The whole row except the checkbox opens the details, and a second click closes them. Selected: `surface-muted` with a 2 px `primary` bar on the left. |
-| **Task details** (`TaskDetails`) | Course name chip, title, label and value list, notes, then subtasks. The title takes focus, and the close button is the next Tab stop. |
+| **Task details** (`TaskDetails`) | Course name chip, title, "Mark complete" or "Reopen", label and value list, notes, then subtasks. The title takes focus, and the close button is the next Tab stop. |
 | **Course chip** | Pill in the course tint with a dot and the course code. Without a course it is grey and says "No course". |
 | **Class block** | Course tint with a 3 px left edge in the course colour. Normal text colour. |
 | **Nav item** | Icon on a tile in its section colour. Active: section background, semibold label, solid icon, `aria-current="page"`. On mobile the tile colour shows only on the active item. |

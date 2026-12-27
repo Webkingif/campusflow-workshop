@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { LiveRegion } from "@/components/ui/live-region";
 import { TaskDetailsProvider } from "@/hooks/use-task-details";
 import { MainContent } from "./main-content";
 import { MobileBottomNav, MobileTopBar } from "./mobile-nav";
@@ -24,6 +25,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <SelectedTaskDetails />
         <MobileBottomNav />
       </div>
+      <LiveRegion />
     </TaskDetailsProvider>
   );
 }

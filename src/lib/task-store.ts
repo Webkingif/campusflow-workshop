@@ -1,3 +1,4 @@
+import { announce } from "@/lib/announcer";
 import { createSampleTasks } from "@/lib/sample-data";
 import type { Task } from "@/types";
 
@@ -6,7 +7,7 @@ export type TaskState =
   | {
       status: "ready";
       tasks: Task[];
-      /** When the store started. It stays fixed, so every page groups tasks the same way. */
+      /** When the tasks last changed. Every page shares it, so they all group tasks the same way. */
       now: Date;
     };
 
@@ -34,6 +35,21 @@ export function subscribe(listener: () => void): () => void {
   return () => {
     listeners.delete(listener);
   };
+}
+
+/** Completes or reopens a task. */
+export function setTaskDone(id: string, done: boolean) {
+  if (state.status === "loading") return;
+
+  // Updating `now` too keeps the groups right when the app has been open since yesterday.
+  const now = new Date();
+  const completedAt = done ? now.toISOString() : null;
+  setState({
+    status: "ready",
+    tasks: state.tasks.map((task) => (task.id === id ? { ...task, completedAt } : task)),
+    now,
+  });
+  announce(done ? "Task completed" : "Task reopened");
 }
 
 export function getSnapshot(): TaskState {
