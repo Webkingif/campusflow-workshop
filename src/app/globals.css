@@ -43,6 +43,17 @@
   --cf-danger-soft: #f8deda;
   --cf-warning: #6b4300;
   --cf-success: #14532d;
+
+  /* Courses: markers, left edges and tints only, never text */
+  --cf-course-1: #1d5fc4;
+  --cf-course-2: #b23a0a;
+  --cf-course-3: #0b7358;
+  --cf-course-4: #7a35bd;
+  --cf-course-5: #a81f52;
+  --cf-course-6: #855000;
+  --cf-course-7: #0b6478;
+  --cf-course-8: #43700d;
+  --cf-course-tint: 12%;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -74,6 +85,16 @@
     --cf-danger-soft: #4a2023;
     --cf-warning: #ffc078;
     --cf-success: #86ddb0;
+
+    --cf-course-1: #7fa8ff;
+    --cf-course-2: #ff9c66;
+    --cf-course-3: #4fd1ae;
+    --cf-course-4: #c39bff;
+    --cf-course-5: #ff7fae;
+    --cf-course-6: #e8b44a;
+    --cf-course-7: #5bc8e0;
+    --cf-course-8: #a6d45b;
+    --cf-course-tint: 22%;
   }
 }
 
@@ -150,6 +171,52 @@
   --cf-focus: var(--cf-titlebar-foreground);
   background: var(--cf-titlebar-inactive);
   color: var(--cf-titlebar-foreground);
+}
+
+/*
+ * Course colours. Put data-course="1" to "8" on an element, then use these on it or
+ * its children. Without data-course they fall back to a neutral grey ("No course").
+ */
+[data-course="1"] {
+  --course: var(--cf-course-1);
+}
+[data-course="2"] {
+  --course: var(--cf-course-2);
+}
+[data-course="3"] {
+  --course: var(--cf-course-3);
+}
+[data-course="4"] {
+  --course: var(--cf-course-4);
+}
+[data-course="5"] {
+  --course: var(--cf-course-5);
+}
+[data-course="6"] {
+  --course: var(--cf-course-6);
+}
+[data-course="7"] {
+  --course: var(--cf-course-7);
+}
+[data-course="8"] {
+  --course: var(--cf-course-8);
+}
+
+@utility course-dot {
+  background-color: var(--course, var(--cf-border-strong));
+}
+
+/* Colour only: pair it with border-l-3 */
+@utility course-border {
+  border-left-color: var(--course, var(--cf-border-strong));
+}
+
+@utility course-tint {
+  background-color: color-mix(
+    in srgb,
+    var(--course, var(--cf-border-strong)) var(--cf-course-tint),
+    var(--cf-field)
+  );
 }
 
 body {

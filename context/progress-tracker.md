@@ -4,8 +4,8 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 
 ## Now
 
-- **Phase:** stage 2, personalise the design.
-- **Next step:** 2.5, course colours.
+- **Phase:** stage 3, build the Today screen.
+- **Next step:** 3.1, types and sample data.
 
 ## Stages
 
@@ -13,7 +13,7 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 | --- | --- | --- |
 | Context files | | Done |
 | 1. Understand the starter | 1.1–1.2 | Done |
-| 2. Personalise the design | 2.1–2.5 | In progress: 2.1–2.4 done |
+| 2. Personalise the design | 2.1–2.5 | Done |
 | 3. Build the Today screen | 3.1–3.12b | Not started |
 | 4. Add a chosen feature | 4.1–4.10 | Not started |
 | 5. Review, debug, verify | 5.1–5.3 | Not started |
@@ -29,6 +29,7 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 | 2026-12-27 | 2.2 | Dark theme colour tokens in `globals.css` | `check` and `build` pass. Contrast calculated. Starter page viewed in both themes. |
 | 2026-12-27 | 2.3 | Jersey 15 for `h1`, Arimo for everything else | `check` and `build` pass. Fonts, sizes and weights confirmed in the browser at 375 and 1280 px. |
 | 2026-12-27 | 2.4 | Square corners, `raised`, `sunken` and `titlebar` utilities, overlay shadow, focus ring | `check` and `build` pass. Styles, pressed state and focus rings confirmed on a throwaway page in both themes. |
+| 2026-12-27 | 2.5 | Eight course colours, `data-course` rules, `course-dot`, `course-border` and `course-tint` utilities | `check` and `build` pass. Contrast calculated and rendered colours confirmed on a throwaway page in both themes. |
 
 ## Decisions
 
