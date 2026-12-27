@@ -5,7 +5,7 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 ## Now
 
 - **Phase:** stage 4, add a chosen feature.
-- **Next step:** the student chooses the next stage 4 feature. 4.8a (weekly schedule) is suggested.
+- **Next step:** the student chooses the next stage 4 feature. 4.8b (deadlines and the current time on the schedule) is suggested.
 
 ## Stages
 
@@ -15,7 +15,7 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 | 1. Understand the starter | 1.1–1.2 | Done |
 | 2. Personalise the design | 2.1–2.5 | Done |
 | 3. Build the Today screen | 3.1–3.12b | Done |
-| 4. Add a chosen feature | 4.1–4.10 | In progress: 4.1–4.7 done |
+| 4. Add a chosen feature | 4.1–4.10 | In progress: 4.1–4.7 and 4.8a done |
 | 5. Review, debug, verify | 5.1–5.3 | Not started |
 | 6. Deploy and submit | 6.1–6.2 | Not started |
 
@@ -52,6 +52,7 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 | 2026-12-27 | 4.4 | Edit and Delete in the task details. `TaskFormDialog` (was `AddTaskDialog`) adds and edits, `DeleteTaskDialog` asks first, `TaskDialogs` shows whichever is open. `updateTask` and `deleteTask` in the store, one `dialog` state in `use-task-details.tsx`. | `check` and `build` pass. Prefilled fields, errors, saving, moving between folders, cancelling, deleting open and finished tasks down to an empty page, focus, Escape, announcements and resizing checked at 320, 375, 768, 1024 and 1440 px, in both themes. The 3.12, 4.1–4.3 and 4.6 checks were run again. Not tried on a real phone or with a real screen reader. |
 | 2026-12-27 | 4.7 | Tasks page: `TasksView`, `TaskFilterBar` and `src/lib/task-filters.ts`. A shared `Select` in `src/components/ui/select.tsx`, also used by the form, a shared `TaskListSkeleton`, and `startsOpen` on `TaskGroup`. | `check` and `build` pass. All 252 combinations of filters and sorting compared with a separate calculation on 70 varied tasks. Ticking, editing and deleting while filtered, clearing, both empty messages, and leaving and coming back checked at 320, 375, 768, 1024, 1280 and 1440 px, by mouse and keyboard, in both themes. The 3.12, 4.1–4.4 and 4.6 checks were run again. Not tried on a real phone or with a real screen reader. |
 | 2026-12-27 | 4.5 | `SubtaskList` in the task details: add, tick and delete, with `addSubtask`, `setSubtaskDone` and `deleteSubtask` in the store. `Checkbox` and `Field` moved to `src/components/ui/` and shared with the task row and the form. | `check` and `build` pass. Adding several in a row, both error messages, ticking, deleting the first, middle and last, progress on Today and Tasks, reloading, focus, announcements and very long names checked at 320, 375, 768, 1024 and 1440 px, by mouse, touch and keyboard, in both themes. The 3.12, 4.1–4.4, 4.6 and 4.7 checks were run again. Not tried on a real phone or with a real screen reader. |
+| 2026-12-27 | 4.8a | `ScheduleView`, `WeekGrid` and `ClassBlock` in `src/components/schedule/`: week grid from 768 px with previous, this and next week, and a weekend option. `getWeekDays` and `getSessionsOn` in `src/lib/schedule.ts`, `formatDateRange` in `src/lib/dates.ts`. Phones show a short message until 4.8c. | `check` and `build` pass. Week dates confirmed for four years in five time zones. Block positions, cut-off text, week buttons, weekend, sideways scrolling, keyboard and a Sunday checked at 768, 1024, 1280 and 1440 px, the message at 375 px, in a mix of themes. Earlier checks from 3.12 on were run again. Not tried on a real tablet or with a real screen reader. |
 
 ## Decisions
 

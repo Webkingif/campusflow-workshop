@@ -87,3 +87,20 @@ export function toLocalInputValue(date: Date): string {
   const day = `${pad(date.getFullYear(), 4)}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
   return `${day}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
 }
+
+/** "16–20 December 2024", with the month or year repeated only when it changes. */
+export function formatDateRange(days: Date[]): string {
+  const first = days[0];
+  const last = days[days.length - 1];
+  const format = (date: Date, options: Intl.DateTimeFormatOptions) =>
+    new Intl.DateTimeFormat("en-GB", options).format(date);
+
+  const end = format(last, { day: "numeric", month: "long", year: "numeric" });
+  if (first.getFullYear() !== last.getFullYear()) {
+    return `${format(first, { day: "numeric", month: "long", year: "numeric" })} – ${end}`;
+  }
+  if (first.getMonth() !== last.getMonth()) {
+    return `${format(first, { day: "numeric", month: "long" })} – ${end}`;
+  }
+  return `${first.getDate()}–${end}`;
+}

@@ -18,7 +18,7 @@ Everything runs in the browser. Pages are prerendered, and there is no server-si
 | `src/lib/` | Pure helpers, sample data and the task store. No React. | `types` |
 | `src/hooks/` | Reusable client hooks, and the task details context (`use-task-details.tsx`) | `lib`, `types` |
 | `src/components/ui/` | Design primitives. No task or course logic. | `lib/utils`, `hooks` |
-| `src/components/<feature>/` | Feature components: `app-shell`, `tasks` and `today` now, others *planned* | `ui`, `hooks`, `lib`, `types` |
+| `src/components/<feature>/` | Feature components: `app-shell`, `schedule`, `tasks` and `today` now, others *planned* | `ui`, `hooks`, `lib`, `types` |
 | `src/app/` | Routes, layout, metadata, `globals.css` | everything above |
 
 Follow the last column when importing. `lib` never imports from `components`.
@@ -29,7 +29,7 @@ Follow the last column when importing. `lib` never imports from `components`.
 | --- | --- | --- |
 | `/` | Today | 3.9–3.11 |
 | `/tasks` | All tasks, filters | 4.7 |
-| `/schedule` | Weekly schedule | placeholder now, full 4.8 |
+| `/schedule` | Weekly schedule | week grid from 768 px (4.8a), rest *planned* (4.8b, 4.8c) |
 | `/courses` | Courses | placeholder now, full 4.9 |
 | `/settings` | Settings | placeholder now |
 
@@ -52,6 +52,7 @@ Overdue, today, progress and counts are calculated from tasks when needed, never
 | Selected task | UI context in the app shell | `useTaskDetails` |
 | The open dialog: add, edit or delete | The same UI context. Open one with `openDialog({ type: "add" }, trigger)`. `TaskDialogs` renders it. | `useTaskDetails` |
 | Filters and sorting on `/tasks` | `TasksView`. They survive visiting another page, but not a reload. | `useState` |
+| Week and weekend choice on `/schedule` | `ScheduleView`. They survive visiting another page, but not a reload. | `useState` |
 | Form fields, toggles | The component that owns them | `useState` |
 
 Components change tasks only through store actions such as `setTaskDone`. They never edit the task list directly.

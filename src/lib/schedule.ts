@@ -1,4 +1,15 @@
-import type { ClassSession } from "@/types";
+import { addDays, startOfDay } from "@/lib/dates";
+import type { ClassSession, SessionKind } from "@/types";
+
+/** The hours that the week grid shows. */
+export const gridStartHour = 8;
+export const gridEndHour = 18;
+
+export const sessionKindLabels: Record<SessionKind, string> = {
+  lecture: "Lecture",
+  lab: "Lab",
+  tutorial: "Tutorial",
+};
 
 export type UpcomingSession = {
   session: ClassSession;
@@ -18,8 +29,7 @@ export function getNextSessions(
   now: Date,
   count: number,
 ): UpcomingSession[] {
-  // Sunday is 0 in getDay() and 7 in the timetable.
-  const today = now.getDay() || 7;
+  const today = getWeekday(now);
 
   return (
     sessions
@@ -38,4 +48,28 @@ export function getNextSessions(
       .sort((a, b) => a.start.getTime() - b.start.getTime())
       .slice(0, count)
   );
+}
+
+/** Midnight on the seven days, Monday to Sunday, of the week that contains `date`. */
+export function getWeekDays(date: Date): Date[] {
+  const monday = addDays(startOfDay(date), 1 - getWeekday(date));
+  return Array.from({ length: 7 }, (_, index) => addDays(monday, index));
+}
+
+/** The classes on a day, in time order. */
+export function getSessionsOn(sessions: ClassSession[], day: Date): ClassSession[] {
+  return sessions
+    .filter(({ weekday }) => weekday === getWeekday(day))
+    .sort((a, b) => getMinutes(a.start) - getMinutes(b.start));
+}
+
+/** Minutes from midnight to a "HH:MM" time. */
+export function getMinutes(time: string): number {
+  const [hours, minutes] = time.split(":").map(Number);
+  return hours * 60 + minutes;
+}
+
+/** Sunday is 0 in getDay() and 7 in the timetable. */
+function getWeekday(date: Date): number {
+  return date.getDay() || 7;
 }

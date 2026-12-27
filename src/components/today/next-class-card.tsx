@@ -1,14 +1,7 @@
 import Link from "next/link";
 import { formatDay, formatTime } from "@/lib/dates";
 import { classSessions, courses } from "@/lib/sample-data";
-import { getNextSessions } from "@/lib/schedule";
-import type { SessionKind } from "@/types";
-
-const kindLabels: Record<SessionKind, string> = {
-  lecture: "Lecture",
-  lab: "Lab",
-  tutorial: "Tutorial",
-};
+import { getNextSessions, sessionKindLabels } from "@/lib/schedule";
 
 export function NextClassCard({ now }: { now: Date }) {
   const upcoming = getNextSessions(classSessions, now, 2);
@@ -42,7 +35,7 @@ export function NextClassCard({ now }: { now: Date }) {
                 {formatDay(start, now)} · {formatTime(start)}–{formatTime(end)}
               </p>
               <p className="text-sm">
-                {kindLabels[session.kind]} · {session.location}
+                {sessionKindLabels[session.kind]} · {session.location}
               </p>
             </li>
           );

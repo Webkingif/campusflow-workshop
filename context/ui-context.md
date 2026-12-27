@@ -142,6 +142,7 @@ Both are open-licence (OFL) fonts, loaded with `next/font/google`. Rubik's sligh
 | **Task details** (`TaskDetails`) | Course name chip, title, "Mark complete" or "Reopen", then Edit and Delete, label and value list, notes, then subtasks (`SubtaskList`). The title takes focus, and the close button is the next Tab stop. |
 | **Course chip** | Pill in the course tint with a dot and the course code. Without a course it is grey and says "No course". |
 | **Class block** | Course tint with a 3 px left edge in the course colour. Normal text colour. |
+| **Week grid** (`WeekGrid`) | `surface` card, 80 px for each hour, `border` lines. Today has a `mint` heading with the word "Today" and a `surface-muted` column. Columns are at least 112 px, then the grid scrolls sideways. |
 | **Nav item** | Icon on a tile in its section colour. Active: section background, semibold label, solid icon, `aria-current="page"`. On mobile the tile colour shows only on the active item. |
 | **Input** | `surface` with a `border-strong` outline and a visible label above. Errors use a `danger` outline, with an icon and `danger` text below. Optional fields say "(optional)". Use `Select` and `controlStyles` from `src/components/ui/select.tsx`. Errors appear after the first attempt to save and go away once fixed. |
 | **Form dialog** (`TaskFormDialog`) | Full screen below 768 px, then a centred `xl` card up to 512 px wide over an `ink` backdrop at 50%. Escape, the close button and Cancel discard it. A click outside does nothing. |
