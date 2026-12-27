@@ -6,6 +6,8 @@ import { useTasks } from "@/hooks/use-tasks";
 import { formatLongDate, formatShortDate, getDayPeriod } from "@/lib/dates";
 import { groupByDay, groupTasks, summariseToday } from "@/lib/tasks";
 import { CampusScene } from "./campus-scene";
+import { NextClassCard } from "./next-class-card";
+import { TodayLayout } from "./today-layout";
 import { TodaySkeleton } from "./today-skeleton";
 
 export function TodayView() {
@@ -18,28 +20,34 @@ export function TodayView() {
   const period = getDayPeriod(now);
 
   return (
-    <div className="flex w-full max-w-180 flex-col gap-6">
-      <CampusScene period={period} className="h-28 w-full rounded-xl md:h-36" />
-      <header>
-        <h1>{formatLongDate(now)}</h1>
-        <p className="mt-1 text-muted-foreground">
-          Good {period}. {summariseToday(groups.today.length, groups.overdue.length)}
-        </p>
-      </header>
-      <TaskGroup
-        title="Overdue"
-        tone="coral"
-        icon={ExclamationCircleIcon}
-        tasks={groups.overdue}
-        now={now}
-      />
-      <TaskGroup
-        title="Due today"
-        tone="sun"
-        tasks={groups.today}
-        now={now}
-        emptyText="Nothing else due today."
-      />
+    <TodayLayout
+      top={
+        <>
+          <CampusScene period={period} className="h-28 w-full rounded-xl md:h-36" />
+          <header>
+            <h1>{formatLongDate(now)}</h1>
+            <p className="mt-1 text-muted-foreground">
+              Good {period}. {summariseToday(groups.today.length, groups.overdue.length)}
+            </p>
+          </header>
+          <TaskGroup
+            title="Overdue"
+            tone="coral"
+            icon={ExclamationCircleIcon}
+            tasks={groups.overdue}
+            now={now}
+          />
+          <TaskGroup
+            title="Due today"
+            tone="sun"
+            tasks={groups.today}
+            now={now}
+            emptyText="Nothing else due today."
+          />
+        </>
+      }
+      aside={<NextClassCard now={now} />}
+    >
       <section aria-labelledby="this-week" className="flex flex-col gap-4">
         <h2 id="this-week" className="text-xl font-semibold">
           This week
@@ -67,6 +75,6 @@ export function TodayView() {
         now={now}
         collapsible
       />
-    </div>
+    </TodayLayout>
   );
 }

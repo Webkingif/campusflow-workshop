@@ -58,20 +58,25 @@ export function formatShortDate(date: Date): string {
 }
 
 /**
- * "Today · 23:59", "Tomorrow · 10:00", "Yesterday · 17:00", "Thu · 14:00" or "18 Dec".
+ * "Today", "Tomorrow", "Yesterday", "Thu" or "18 Dec".
  *
  * Weekday names cover two to six days ahead only. Seven days ahead has the same name as today,
  * and a past weekday would read as an upcoming one, so both show the date instead.
  */
+export function formatDay(date: Date, now: Date): string {
+  const today = startOfDay(now);
+
+  if (isSameDay(date, today)) return "Today";
+  if (isSameDay(date, addDays(today, 1))) return "Tomorrow";
+  if (isSameDay(date, addDays(today, -1))) return "Yesterday";
+  if (date > today && date < addDays(today, 7)) return shortWeekday.format(date);
+  return dayShortMonth.format(date);
+}
+
+/** "Today · 23:59" or "Thu · 14:00". Dates further away leave out the time: "18 Dec". */
 export function formatDue(due: string, now: Date): string {
   const date = new Date(due);
   const today = startOfDay(now);
-
-  if (isSameDay(date, today)) return `Today · ${formatTime(date)}`;
-  if (isSameDay(date, addDays(today, 1))) return `Tomorrow · ${formatTime(date)}`;
-  if (isSameDay(date, addDays(today, -1))) return `Yesterday · ${formatTime(date)}`;
-  if (date > today && date < addDays(today, 7)) {
-    return `${shortWeekday.format(date)} · ${formatTime(date)}`;
-  }
-  return dayShortMonth.format(date);
+  const isNear = date >= addDays(today, -1) && date < addDays(today, 7);
+  return isNear ? `${formatDay(date, now)} · ${formatTime(date)}` : formatDay(date, now);
 }
