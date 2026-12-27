@@ -52,6 +52,11 @@ export function formatLongDate(date: Date): string {
   return `${longWeekday.format(date)} ${dayLongMonth.format(date)}`;
 }
 
+/** "Thu 19 Dec". Built from two parts because some browsers add a comma. */
+export function formatShortDate(date: Date): string {
+  return `${shortWeekday.format(date)} ${dayShortMonth.format(date)}`;
+}
+
 /**
  * "Today · 23:59", "Tomorrow · 10:00", "Yesterday · 17:00", "Thu · 14:00" or "18 Dec".
  *

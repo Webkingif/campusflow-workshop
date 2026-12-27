@@ -1,5 +1,5 @@
 import { CheckIcon, ExclamationCircleIcon, FlagIcon } from "@heroicons/react/16/solid";
-import { formatDue } from "@/lib/dates";
+import { formatDue, formatTime } from "@/lib/dates";
 import { courses } from "@/lib/sample-data";
 import { subtaskProgress } from "@/lib/tasks";
 import { cn } from "@/lib/utils";
@@ -8,10 +8,12 @@ import type { Task } from "@/types";
 type TaskRowProps = {
   task: Task;
   now: Date;
+  /** Shows only the due time, for lists that already name the day. */
+  timeOnly?: boolean;
 };
 
 /** One task in a list. The list around it supplies the surface and the dividers. */
-export function TaskRow({ task, now }: TaskRowProps) {
+export function TaskRow({ task, now, timeOnly = false }: TaskRowProps) {
   const course = courses.find(({ id }) => id === task.courseId);
   const progress = subtaskProgress(task);
   const isDone = task.completedAt !== null;
@@ -68,7 +70,7 @@ export function TaskRow({ task, now }: TaskRowProps) {
             ) : null}
             <time dateTime={task.due}>
               {isOverdue ? "Overdue · " : null}
-              {formatDue(task.due, now)}
+              {timeOnly ? formatTime(new Date(task.due)) : formatDue(task.due, now)}
             </time>
           </p>
         </div>

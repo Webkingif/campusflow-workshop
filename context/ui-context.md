@@ -107,7 +107,7 @@ Both are open-licence (OFL) fonts, loaded with `next/font/google`. Rubik's sligh
 
 - **Jersey 15 has one weight, 400.** Never add `font-semibold` or `font-bold`, or the browser fakes a smeared bold. `h1` is styled in `globals.css`: 36 px, and 44 px from 1024 px.
 - Never use the pixel font below 24 px, or for body text, times or labels.
-- Rubik sizes: 16 px body, 14 px details, 12 px as the smallest. Weight 500 for task titles and buttons, 600 for folder tabs, the brand name and the active nav item.
+- Rubik sizes: 20 px section headings, 16 px body, 14 px details, 12 px as the smallest. Weight 500 for task titles and buttons, 600 for section headings, folder tabs, the brand name and the active nav item.
 - Use `tabular-nums` for times, dates and counts. Sentence case everywhere.
 
 ## Shape and depth
@@ -132,7 +132,7 @@ Both are open-licence (OFL) fonts, loaded with `next/font/google`. Rubik's sligh
 
 | Component | Rules |
 | --- | --- |
-| **Folder** (`TaskGroup`) | A tab with the title and a count pill, then a coloured body with a white list inside. Set the colour with `tone`. |
+| **Folder** (`TaskGroup`) | A tab with the title and a count pill, then a coloured body with a white list inside. Set the colour with `tone`. With `collapsible`, the whole tab is a button with a chevron, and a closed folder keeps a thin coloured edge. |
 | **Campus scene** (`CampusScene`) | Pixel art for the Today page: morning before 12, afternoon before 18, then evening. Decorative, still, and hidden from screen readers. Use it once. |
 | **Main button** | `key-button`: solid `primary` with a darker lower edge that presses down. One per screen area. |
 | **Other buttons** | `surface` or transparent, `md` radius, `surface-muted` on hover. No edge. |

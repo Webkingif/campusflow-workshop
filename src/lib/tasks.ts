@@ -48,6 +48,29 @@ export function groupTasks(tasks: Task[], now: Date): TaskGroups {
   return groups;
 }
 
+export type TaskDay = {
+  /** Midnight at the start of the day. */
+  date: Date;
+  tasks: Task[];
+};
+
+/** Splits tasks that are sorted by due date into days. Days without tasks are left out. */
+export function groupByDay(sortedTasks: Task[]): TaskDay[] {
+  const days: TaskDay[] = [];
+
+  for (const task of sortedTasks) {
+    const date = startOfDay(new Date(task.due));
+    const lastDay = days.at(-1);
+    if (lastDay && isSameDay(lastDay.date, date)) {
+      lastDay.tasks.push(task);
+    } else {
+      days.push({ date, tasks: [task] });
+    }
+  }
+
+  return days;
+}
+
 /** "2 tasks due today, 1 overdue." A part that is zero is left out. */
 export function summariseToday(dueCount: number, overdueCount: number): string {
   const countTasks = (count: number) => `${count} ${count === 1 ? "task" : "tasks"}`;

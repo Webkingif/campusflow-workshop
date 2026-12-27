@@ -3,8 +3,8 @@
 import { ExclamationCircleIcon } from "@heroicons/react/20/solid";
 import { TaskGroup } from "@/components/tasks/task-group";
 import { useTasks } from "@/hooks/use-tasks";
-import { formatLongDate, getDayPeriod } from "@/lib/dates";
-import { groupTasks, summariseToday } from "@/lib/tasks";
+import { formatLongDate, formatShortDate, getDayPeriod } from "@/lib/dates";
+import { groupByDay, groupTasks, summariseToday } from "@/lib/tasks";
 import { CampusScene } from "./campus-scene";
 import { TodaySkeleton } from "./today-skeleton";
 
@@ -39,6 +39,33 @@ export function TodayView() {
         tasks={groups.today}
         now={now}
         emptyText="Nothing else due today."
+      />
+      <section aria-labelledby="this-week" className="flex flex-col gap-4">
+        <h2 id="this-week" className="text-xl font-semibold">
+          This week
+        </h2>
+        {groups.thisWeek.length === 0 ? (
+          <p className="text-muted-foreground">Nothing due in the next seven days.</p>
+        ) : (
+          groupByDay(groups.thisWeek).map((day) => (
+            <TaskGroup
+              key={day.date.toISOString()}
+              title={formatShortDate(day.date)}
+              headingLevel={3}
+              tone="sky"
+              tasks={day.tasks}
+              now={now}
+              timeOnly
+            />
+          ))
+        )}
+      </section>
+      <TaskGroup
+        title="Completed today"
+        tone="mint"
+        tasks={groups.completedToday}
+        now={now}
+        collapsible
       />
     </div>
   );
