@@ -280,6 +280,11 @@ body {
     outline-offset: 2px;
   }
 
+  /* Page titles only take focus from code, after a task is deleted. They aren't controls. */
+  h1:focus-visible {
+    outline: none;
+  }
+
   /* Page titles only */
   h1 {
     font-family: var(--font-jersey);

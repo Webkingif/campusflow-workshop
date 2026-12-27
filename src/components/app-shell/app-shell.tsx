@@ -1,13 +1,13 @@
 import type { ReactNode } from "react";
 import { LiveRegion } from "@/components/ui/live-region";
 import { TaskDetailsProvider } from "@/hooks/use-task-details";
-import { AddTaskDialog } from "./add-task-dialog";
 import { MainContent } from "./main-content";
 import { MobileBottomNav, MobileTopBar } from "./mobile-nav";
 import { SectionMarker } from "./section-marker";
 import { SelectedTaskDetails } from "./selected-task-details";
 import { Sidebar } from "./sidebar";
 import { StorageNotice } from "./storage-notice";
+import { TaskDialogs } from "./task-dialogs";
 
 /** The frame around every page. MainContent is the only <main>, so pages must not render their own. */
 export function AppShell({ children }: { children: ReactNode }) {
@@ -28,7 +28,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <StorageNotice />
         <MobileBottomNav />
       </div>
-      <AddTaskDialog />
+      <TaskDialogs />
       <LiveRegion />
     </TaskDetailsProvider>
   );

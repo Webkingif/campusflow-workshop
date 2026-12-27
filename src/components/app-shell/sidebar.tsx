@@ -10,7 +10,7 @@ import { mainNavItems, settingsNavItem, type NavItem } from "./nav-items";
 
 /** Hidden on phones, a 64 px icon rail from 768 px, and 240 px wide from 1024 px. */
 export function Sidebar() {
-  const { openForm } = useTaskDetails();
+  const { openDialog } = useTaskDetails();
 
   return (
     <div className="sticky top-0 hidden h-dvh w-16 shrink-0 flex-col gap-5 overflow-y-auto bg-surface p-2 md:flex lg:w-60 lg:p-4">
@@ -21,7 +21,7 @@ export function Sidebar() {
       <button
         type="button"
         aria-haspopup="dialog"
-        onClick={(event) => openForm(event.currentTarget)}
+        onClick={(event) => openDialog({ type: "add" }, event.currentTarget)}
         className="key-button flex min-h-11 w-full shrink-0 cursor-pointer items-center justify-center gap-2 font-medium"
       >
         <PlusIcon className="size-5" aria-hidden="true" />

@@ -1,4 +1,6 @@
-import type { NewTask, Priority } from "@/types";
+import { toLocalInputValue } from "@/lib/dates";
+import { courses } from "@/lib/sample-data";
+import type { NewTask, Priority, Task } from "@/types";
 
 export const TITLE_MAX_LENGTH = 120;
 export const NOTES_MAX_LENGTH = 1000;
@@ -23,6 +25,17 @@ export const emptyTaskForm: TaskFormValues = {
   priority: "medium",
   notes: "",
 };
+
+/** Fills in the form to edit a task. */
+export function toFormValues(task: Task): TaskFormValues {
+  return {
+    title: task.title,
+    courseId: courses.some(({ id }) => id === task.courseId) ? (task.courseId ?? "") : "",
+    due: toLocalInputValue(new Date(task.due)),
+    priority: task.priority,
+    notes: task.notes,
+  };
+}
 
 /** One message for each field with a problem. An empty object means the form is valid. */
 export function validateTaskForm(values: TaskFormValues): TaskFormErrors {

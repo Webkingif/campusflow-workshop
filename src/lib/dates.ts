@@ -80,3 +80,10 @@ export function formatDue(due: string, now: Date): string {
   const isNear = date >= addDays(today, -1) && date < addDays(today, 7);
   return isNear ? `${formatDay(date, now)} · ${formatTime(date)}` : formatDay(date, now);
 }
+
+/** Local time as `YYYY-MM-DDTHH:MM`, the format of a datetime-local input. */
+export function toLocalInputValue(date: Date): string {
+  const pad = (value: number, length = 2) => String(value).padStart(length, "0");
+  const day = `${pad(date.getFullYear(), 4)}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+  return `${day}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}

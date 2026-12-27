@@ -92,6 +92,26 @@ export function addTask(newTask: NewTask): string {
   return id;
 }
 
+/** Changes what the form can edit. Like `addTask`, the caller announces it. */
+export function updateTask(id: string, changes: NewTask) {
+  if (state.status === "loading") return;
+  changeTasks(state, {
+    tasks: state.tasks.map((task) => (task.id === id ? { ...task, ...changes } : task)),
+    now: new Date(),
+    keptIds: state.keptIds,
+  });
+}
+
+/** Deletes a task for good. Like `addTask`, the caller announces it. */
+export function deleteTask(id: string) {
+  if (state.status === "loading") return;
+  changeTasks(state, {
+    tasks: state.tasks.filter((task) => task.id !== id),
+    now: new Date(),
+    keptIds: state.keptIds,
+  });
+}
+
 /** Completes or reopens a task. */
 export function setTaskDone(id: string, done: boolean) {
   if (state.status === "loading") return;

@@ -50,7 +50,7 @@ Overdue, today, progress and counts are calculated from tasks when needed, never
 | Tasks | `src/lib/task-store.ts` | `useSyncExternalStore`, through `src/hooks/use-tasks.ts` |
 | Tasks completed during this page visit (`keptIds`) | The task store. A page with task lists calls `releaseKeptTasks` when it is hidden. | `useTasks` |
 | Selected task | UI context in the app shell | `useTaskDetails` |
-| Whether the "Add task" form is open | The same UI context. Open it with `openForm(trigger)`. | `useTaskDetails` |
+| The open dialog: add, edit or delete | The same UI context. Open one with `openDialog({ type: "add" }, trigger)`. `TaskDialogs` renders it. | `useTaskDetails` |
 | Form fields, toggles | The component that owns them | `useState` |
 
 Components change tasks only through store actions such as `setTaskDone`. They never edit the task list directly.
@@ -70,7 +70,7 @@ Tasks are saved in the browser with `localStorage`:
 
 Only `src/lib/task-storage.ts` touches `localStorage`, and only the task store uses it. Actions change tasks with `changeTasks`, which saves them.
 
-Changes go through functions exported by the task store, such as `setTaskDone(id, done)`. They announce themselves with `announceChange()`, which adds a sentence if saving failed, except `addTask`, which `AddTaskDialog` announces once the form has closed. Each modal dialog needs its own `<LiveRegion />`, because it hides the one in the app shell.
+Changes go through functions exported by the task store, such as `setTaskDone(id, done)`. They announce themselves with `announceChange()`, which adds a sentence if saving failed, except `addTask`, `updateTask` and `deleteTask`, which their dialogs announce once they have closed. Each modal dialog needs its own `<LiveRegion />`, because it hides the one in the app shell.
 
 ## Invariants
 
@@ -79,6 +79,6 @@ Changes go through functions exported by the task store, such as `setTaskDone(id
 3. The store's server snapshot is the constant `{ status: "loading" }`. Every page that reads tasks handles the loading state.
 4. Visited pages stay mounted but hidden. Anything that must reset on leaving a page is cleared in a `useLayoutEffect` cleanup, not on mount.
 5. There is one `<main id="main">`, in the app shell. Pages don't render their own.
-6. Task details and the "Add task" form render in the app shell, so any page can open them with `useTaskDetails()`. Both close when the route changes.
+6. Task details and the task dialogs render in the app shell, so any page can open them with `useTaskDetails()`. All of them close when the route changes.
 7. Form values are checked by `validateTaskForm` in `src/lib/task-form.ts` before they reach the store.
 8. No new dependency without a pinned version and a reason in `docs/TECH_STACK.md`.

@@ -37,7 +37,7 @@ export function MobileTopBar() {
 
 /** Below 768 px: the floating Add button, and the bar fixed to the bottom edge. */
 export function MobileBottomNav() {
-  const { openForm } = useTaskDetails();
+  const { openDialog } = useTaskDetails();
 
   return (
     <div className="md:hidden">
@@ -45,7 +45,7 @@ export function MobileBottomNav() {
         <button
           type="button"
           aria-haspopup="dialog"
-          onClick={(event) => openForm(event.currentTarget)}
+          onClick={(event) => openDialog({ type: "add" }, event.currentTarget)}
           aria-label="Add task"
           className="key-button flex size-14 cursor-pointer items-center justify-center"
         >

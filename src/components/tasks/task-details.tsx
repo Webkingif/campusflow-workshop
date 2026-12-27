@@ -1,8 +1,16 @@
 "use client";
 
-import { ArrowUturnLeftIcon, CheckCircleIcon, CheckIcon, XMarkIcon } from "@heroicons/react/20/solid";
+import {
+  ArrowUturnLeftIcon,
+  CheckCircleIcon,
+  CheckIcon,
+  PencilSquareIcon,
+  TrashIcon,
+  XMarkIcon,
+} from "@heroicons/react/20/solid";
 import { ExclamationCircleIcon, FlagIcon } from "@heroicons/react/16/solid";
 import { useEffect, useRef, type ReactNode } from "react";
+import { useTaskDetails } from "@/hooks/use-task-details";
 import { formatShortDate, formatTime } from "@/lib/dates";
 import { courses } from "@/lib/sample-data";
 import { setTaskDone } from "@/lib/task-store";
@@ -23,6 +31,7 @@ type TaskDetailsProps = {
  * The title takes focus on mount, so give it `key={task.id}` to repeat that for each task.
  */
 export function TaskDetails({ task, now, titleId, onClose }: TaskDetailsProps) {
+  const { openDialog } = useTaskDetails();
   const titleRef = useRef<HTMLHeadingElement>(null);
   const course = courses.find(({ id }) => id === task.courseId);
   const progress = subtaskProgress(task);
@@ -65,18 +74,45 @@ export function TaskDetails({ task, now, titleId, onClose }: TaskDetailsProps) {
         </button>
       </div>
 
-      {/* One button for both actions, so it keeps focus when the label changes. */}
-      <button
-        type="button"
-        onClick={() => setTaskDone(task.id, !isDone)}
-        className={cn(
-          "flex min-h-11 cursor-pointer items-center gap-2 self-start px-4 font-medium",
-          isDone ? "rounded-md bg-surface-muted hover:bg-border" : "key-button",
-        )}
-      >
-        <DoneIcon className="size-5" aria-hidden="true" />
-        {isDone ? "Reopen" : "Mark complete"}
-      </button>
+      <div className="flex flex-wrap gap-x-2 gap-y-3">
+        {/* One button for both actions, so it keeps focus when the label changes. */}
+        <button
+          type="button"
+          onClick={() => setTaskDone(task.id, !isDone)}
+          className={cn(
+            "flex min-h-11 cursor-pointer items-center gap-2 px-4 font-medium",
+            isDone ? "rounded-md bg-surface-muted hover:bg-border" : "key-button",
+          )}
+        >
+          <DoneIcon className="size-5" aria-hidden="true" />
+          {isDone ? "Reopen" : "Mark complete"}
+        </button>
+        {/* Together, so they move to the next line as a pair. */}
+        <div className="flex">
+          <button
+            type="button"
+            aria-haspopup="dialog"
+            onClick={(event) =>
+              openDialog({ type: "edit", taskId: task.id }, event.currentTarget)
+            }
+            className="flex min-h-11 cursor-pointer items-center gap-2 rounded-md px-3 font-medium hover:bg-surface-muted"
+          >
+            <PencilSquareIcon className="size-5" aria-hidden="true" />
+            Edit
+          </button>
+          <button
+            type="button"
+            aria-haspopup="dialog"
+            onClick={(event) =>
+              openDialog({ type: "delete", taskId: task.id }, event.currentTarget)
+            }
+            className="flex min-h-11 cursor-pointer items-center gap-2 rounded-md px-3 font-medium text-danger hover:bg-surface-muted"
+          >
+            <TrashIcon className="size-5" aria-hidden="true" />
+            Delete
+          </button>
+        </div>
+      </div>
 
       <dl className="divide-y divide-border border-y border-border">
         <DetailRow label="Status">

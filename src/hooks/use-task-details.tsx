@@ -3,36 +3,40 @@
 import { usePathname } from "next/navigation";
 import { createContext, use, useCallback, useMemo, useRef, useState, type ReactNode } from "react";
 
+type TaskDialog = { type: "add" } | { type: "edit" | "delete"; taskId: string };
+
 type TaskDetailsContextValue = {
   /** The task whose details are open, or null. */
   selectedId: string | null;
   /** Pass the control that was used, so focus can go back to it. */
   openDetails: (id: string, trigger: HTMLElement) => void;
   closeDetails: () => void;
-  /** Whether the "Add task" form is open. */
-  isFormOpen: boolean;
+  /** The dialog that is open over the page, or null. */
+  dialog: TaskDialog | null;
   /** Pass the control that was used, so focus can go back to it. */
-  openForm: (trigger: HTMLElement) => void;
-  /** Focus goes back to the control that opened the form, or to the details of `addedId`. */
-  closeForm: (addedId?: string) => void;
+  openDialog: (dialog: TaskDialog, trigger: HTMLElement) => void;
+  /** Focus goes back to the control that opened the dialog, or to the details of `addedId`. */
+  closeDialog: (addedId?: string) => void;
+  /** Closes the dialog and the details. Focus goes to the page title. */
+  closeAfterDelete: () => void;
 };
 
 const TaskDetailsContext = createContext<TaskDetailsContextValue | null>(null);
 
-/** What is open in the app shell: the details of a task, and the "Add task" form. */
+/** What is open in the app shell: the details of a task, and a dialog. */
 export function TaskDetailsProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [isFormOpen, setIsFormOpen] = useState(false);
+  const [dialog, setDialog] = useState<TaskDialog | null>(null);
   const [lastPathname, setLastPathname] = useState(pathname);
   const detailsTriggerRef = useRef<HTMLElement | null>(null);
-  const formTriggerRef = useRef<HTMLElement | null>(null);
+  const dialogTriggerRef = useRef<HTMLElement | null>(null);
 
   // Visited pages stay mounted, so this has to be cleared when the route changes.
   if (pathname !== lastPathname) {
     setLastPathname(pathname);
     setSelectedId(null);
-    setIsFormOpen(false);
+    setDialog(null);
   }
 
   const openDetails = useCallback((id: string, trigger: HTMLElement) => {
@@ -52,15 +56,15 @@ export function TaskDetailsProvider({ children }: { children: ReactNode }) {
     focusFirst([trigger, ...movedTriggers]);
   }, [selectedId]);
 
-  const openForm = useCallback((trigger: HTMLElement) => {
-    formTriggerRef.current = trigger;
-    setIsFormOpen(true);
+  const openDialog = useCallback((next: TaskDialog, trigger: HTMLElement) => {
+    dialogTriggerRef.current = trigger;
+    setDialog(next);
   }, []);
 
-  const closeForm = useCallback((addedId?: string) => {
-    const trigger = formTriggerRef.current;
-    formTriggerRef.current = null;
-    setIsFormOpen(false);
+  const closeDialog = useCallback((addedId?: string) => {
+    const trigger = dialogTriggerRef.current;
+    dialogTriggerRef.current = null;
+    setDialog(null);
 
     if (addedId) {
       // The details take focus themselves. Closing them goes back to the "Add task" button.
@@ -71,9 +75,29 @@ export function TaskDetailsProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  const closeAfterDelete = useCallback(() => {
+    detailsTriggerRef.current = null;
+    dialogTriggerRef.current = null;
+    setDialog(null);
+    setSelectedId(null);
+
+    // Visited pages stay in the document. Their titles are hidden, so they can't take focus.
+    const titles = document.querySelectorAll<HTMLElement>("#main h1");
+    titles.forEach((title) => title.setAttribute("tabindex", "-1"));
+    focusFirst([...titles]);
+  }, []);
+
   const value = useMemo(
-    () => ({ selectedId, openDetails, closeDetails, isFormOpen, openForm, closeForm }),
-    [selectedId, openDetails, closeDetails, isFormOpen, openForm, closeForm],
+    () => ({
+      selectedId,
+      openDetails,
+      closeDetails,
+      dialog,
+      openDialog,
+      closeDialog,
+      closeAfterDelete,
+    }),
+    [selectedId, openDetails, closeDetails, dialog, openDialog, closeDialog, closeAfterDelete],
   );
 
   return <TaskDetailsContext value={value}>{children}</TaskDetailsContext>;
@@ -82,7 +106,7 @@ export function TaskDetailsProvider({ children }: { children: ReactNode }) {
 /** Focuses the first control that can take it, or the page, so keyboard users aren't stranded. */
 function focusFirst(controls: (HTMLElement | null)[]) {
   for (const control of controls) {
-    control?.focus();
+    control?.focus({ preventScroll: control.tagName === "H1" });
     // Focus does nothing on a control that is gone, hidden or inside a closed folder.
     if (control && document.activeElement === control) return;
   }

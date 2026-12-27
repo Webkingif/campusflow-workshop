@@ -6,21 +6,15 @@ import { flushSync } from "react-dom";
 import { TaskForm } from "@/components/tasks/task-form";
 import { LiveRegion } from "@/components/ui/live-region";
 import { useTaskDetails } from "@/hooks/use-task-details";
-import { emptyTaskForm } from "@/lib/task-form";
-import { addTask, announceChange } from "@/lib/task-store";
-import type { NewTask } from "@/types";
+import { emptyTaskForm, toFormValues } from "@/lib/task-form";
+import { addTask, announceChange, updateTask } from "@/lib/task-store";
+import type { NewTask, Task } from "@/types";
 
-/** The "Add task" form. In the app shell, so any page can open it with `openForm`. */
-export function AddTaskDialog() {
-  const { isFormOpen } = useTaskDetails();
-  // Mounted only while open, so it always starts empty.
-  return isFormOpen ? <OpenAddTaskDialog /> : null;
-}
-
-function OpenAddTaskDialog() {
-  const { closeForm } = useTaskDetails();
+/** The task form: empty to add a task, or filled in to edit the one it is given. */
+export function TaskFormDialog({ task }: { task?: Task }) {
+  const { closeDialog } = useTaskDetails();
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const newTaskRef = useRef<NewTask | null>(null);
+  const submittedRef = useRef<NewTask | null>(null);
   const titleId = useId();
 
   useLayoutEffect(() => {
@@ -31,20 +25,26 @@ function OpenAddTaskDialog() {
     dialog.querySelector<HTMLInputElement>('input[name="title"]')?.focus();
   }, []);
 
-  function handleSubmit(task: NewTask) {
-    newTaskRef.current = task;
+  function handleSubmit(values: NewTask) {
+    submittedRef.current = values;
     dialogRef.current?.close();
   }
 
   // Saving, cancelling and Escape all end here. Focus can only leave after the dialog has closed.
   function handleClose() {
-    const newTask = newTaskRef.current;
-    if (!newTask) {
-      closeForm();
+    const submitted = submittedRef.current;
+    if (!submitted) {
+      closeDialog();
+      return;
+    }
+    if (task) {
+      updateTask(task.id, submitted);
+      closeDialog();
+      announceChange("Task saved");
       return;
     }
     // On small screens the details open in another dialog. It has to be there before the message.
-    flushSync(() => closeForm(addTask(newTask)));
+    flushSync(() => closeDialog(addTask(submitted)));
     announceChange("Task added");
   }
 
@@ -58,7 +58,7 @@ function OpenAddTaskDialog() {
       <div className="p-4 md:p-6">
         <div className="mb-4 flex items-center justify-between gap-4">
           <h2 id={titleId} className="text-xl font-semibold">
-            Add task
+            {task ? "Edit task" : "Add task"}
           </h2>
           <button
             type="button"
@@ -70,8 +70,8 @@ function OpenAddTaskDialog() {
           </button>
         </div>
         <TaskForm
-          initialValues={emptyTaskForm}
-          submitLabel="Add task"
+          initialValues={task ? toFormValues(task) : emptyTaskForm}
+          submitLabel={task ? "Save changes" : "Add task"}
           onSubmit={handleSubmit}
           onCancel={() => dialogRef.current?.close()}
         />
