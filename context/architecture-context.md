@@ -47,7 +47,7 @@ Overdue, today, progress and counts are calculated from tasks when needed, never
 
 | State | Lives in | Read with |
 | --- | --- | --- |
-| Tasks | `src/lib/task-store.ts` (*planned*, 3.3) | `useSyncExternalStore`, through `src/hooks/use-tasks.ts` |
+| Tasks | `src/lib/task-store.ts` | `useSyncExternalStore`, through `src/hooks/use-tasks.ts` |
 | Selected task, open form | UI context in the app shell (*planned*, 3.12a, 4.3) | a context hook |
 | Form fields, toggles | The component that owns them | `useState` |
 
