@@ -22,7 +22,10 @@ export function MobileTopBar() {
           href={settingsNavItem.href}
           aria-label={settingsNavItem.label}
           aria-current={isActive ? "page" : undefined}
-          className={cn("flex size-11 items-center justify-center", itemStyle(isActive))}
+          className={cn(
+            "bevel-button flex size-11 items-center justify-center hover:bg-surface-muted",
+            isActive && "bg-surface-muted",
+          )}
         >
           <Icon className="size-6" aria-hidden="true" />
         </Link>
@@ -31,7 +34,7 @@ export function MobileTopBar() {
   );
 }
 
-/** Below 768 px: the floating Add button and the bar fixed to the bottom edge. */
+/** Below 768 px: the floating Add button, and a taskbar-style bar fixed to the bottom edge. */
 export function MobileBottomNav() {
   return (
     <div className="md:hidden">
@@ -40,7 +43,7 @@ export function MobileBottomNav() {
         <button
           type="button"
           aria-label="Add task"
-          className="raised flex size-14 cursor-pointer items-center justify-center bg-primary text-primary-foreground hover:bg-primary-hover active:sunken"
+          className="bevel-button flex size-14 cursor-pointer items-center justify-center bg-primary text-primary-foreground hover:bg-primary-hover"
         >
           <PlusIcon className="size-6" aria-hidden="true" />
         </button>
@@ -71,18 +74,12 @@ function BottomNavLink({ item }: { item: NavItem }) {
       href={item.href}
       aria-current={isActive ? "page" : undefined}
       className={cn(
-        "flex min-h-14 flex-col items-center justify-center gap-0.5 text-xs",
-        itemStyle(isActive),
+        "bevel-button flex min-h-14 flex-col items-center justify-center gap-0.5 text-xs hover:bg-surface-muted",
+        isActive && "bg-surface-muted font-bold",
       )}
     >
       <Icon className="size-6" aria-hidden="true" />
-      {item.label}
+      <span>{item.label}</span>
     </Link>
   );
-}
-
-function itemStyle(isActive: boolean) {
-  return isActive
-    ? "sunken bg-surface-muted font-bold"
-    : "border border-transparent hover:bg-surface-muted active:sunken";
 }

@@ -135,14 +135,15 @@ Both are open-licence (OFL) fonts, loaded with `next/font/google`.
 | --- | --- |
 | **Window** | Raised `surface` frame with 3 px padding, a title bar, then a sunken `field` area. |
 | **Title bar** | Arimo bold, title on the left, count or controls on the right. Navy for the main window, grey for others, `danger-soft` with `danger` text for Overdue. Only show buttons that work: no fake minimise or maximise. |
+| **Add button, mobile bar** | `bevel-button`: a chunkier two-step bevel that inverts when pressed and stays inverted on the current page. |
 | **Button** | Raised. Main actions use `primary`, others use `surface`. Pressing it makes it sunken. Disabled buttons use muted text and no bevel. |
 | **Close button** | Raised square with `XMarkIcon` and an `aria-label`. |
 | **Checkbox** | 20 px sunken square in a 44 px hit area. When done it shows a `success` tick. |
 | **Task row** | Rows divided by `border`. Selected: `surface-muted` with a 2 px `primary` bar on the left. |
 | **Course marker** | 10 px square in the course colour, always next to the course code. |
 | **Class block** | Course tint with a 3 px left edge in the course colour. Normal text colour. |
-| **Nav item** | Active: sunken `surface-muted`, bold label, solid icon, `aria-current="page"`. |
-| **Mobile Add button** | 56 px raised square in `primary`. |
+| **Nav item** | Mobile: every item is a raised key, like a taskbar. Sidebar: only the active item has an edge. Active: sunken `surface-muted`, bold label, solid icon, `aria-current="page"`. |
+| **Mobile Add button** | 56 px `bevel-button` square in `primary`. |
 | **Input** | Sunken `field` with a visible label above. Errors use `danger` text below. |
 | **Empty state** | One sentence and one action, with `illustration-empty-tasks.svg` where there is room. |
 
@@ -178,7 +179,7 @@ Where a step's original text differs from this file, use these instead:
 | 2.3 | Jersey 15 and Arimo. Display font on `h1` only, weight 400, no tight letter-spacing. Changes `layout.tsx` too. |
 | 2.4 | All radii 0, the hard-edged shadow, the `raised` and `sunken` utilities, and the title bar focus rule |
 | 2.5 | The course colours above. Tints mix with `field`. |
-| 3.5, 3.6 | `surface` sidebar and bars, sunken active item instead of a pill, square Add button |
+| 3.5, 3.6 | `surface` sidebar and bars, sunken active item instead of a pill, square Add button. The mobile bar uses `bevel-button` keys. |
 | 3.7 | Square checkbox and square course marker |
 | 3.8 | Each group is a window with a title bar, instead of a rounded white card |
 | 3.9, 3.10 | Navy title bar on Due today, `danger-soft` on Overdue, grey on the rest |

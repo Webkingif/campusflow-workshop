@@ -37,6 +37,7 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 | 2026-12-27 | 3.5 | Sidebar from 768 px, shared nav items in `nav-items.ts`. "Add task" does nothing until 4.3. | `check` and `build` pass. Widths, links, active state and tab order checked in the browser at 767 to 1440 px, no console errors. |
 | 2026-12-27 | 3.6 | Mobile top bar, bottom bar and floating Add button in `mobile-nav.tsx`, shared `brand.tsx`, `viewportFit: "cover"`. Add does nothing until 4.3. | `check` and `build` pass. Checked in the browser at 320 to 1280 px, including a simulated 34 px bottom safe area. Not tried on a real phone. |
 | 2026-12-27 | 3.7 | `TaskRow` in `src/components/tasks/task-row.tsx`. Its checkbox does nothing until 4.1. | `check` and `build` pass. All 12 sample tasks viewed on a throwaway page at 320, 375 and 1280 px, plus dark at 1280 px. |
+| 2026-12-27 | 3.6 again | Mobile navigation and Add buttons restyled with a retro button adapted from Uiverse | `check` and `build` pass. The 3.6 and 3.5 browser checks were run again, plus the pressed state. |
 
 ## Decisions
 
@@ -47,6 +48,7 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 | 2026-12-27 | Jersey 15 for page titles | In Pixelify Sans, the first try, a capital "C" looked like a "D" |
 | 2026-12-27 | Arimo for all other text | Close to the period's system fonts and readable at small sizes |
 | 2026-12-27 | Due labels use weekday names only for two to six days ahead | Seven days ahead has the same name as today, and a past weekday looks like an upcoming one |
+| 2026-12-27 | Uiverse allowed as a component source, next to Aceternity | Student's choice. MIT licensed. |
 
 ## Open questions
 

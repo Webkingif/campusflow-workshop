@@ -18,7 +18,7 @@ export function Sidebar() {
       {/* Opens the task form from step 4.3. It does nothing yet. */}
       <button
         type="button"
-        className="raised flex min-h-11 w-full shrink-0 cursor-pointer items-center justify-center gap-2 bg-primary font-bold text-primary-foreground hover:bg-primary-hover active:sunken"
+        className="bevel-button flex min-h-11 w-full shrink-0 cursor-pointer items-center justify-center gap-2 bg-primary font-bold text-primary-foreground hover:bg-primary-hover"
       >
         <PlusIcon className="size-5" aria-hidden="true" />
         <span className="sr-only lg:not-sr-only">Add task</span>

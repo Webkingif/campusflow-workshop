@@ -158,6 +158,37 @@
 }
 
 /*
+ * Chunky two-step bevel for the Add buttons and the mobile bar. It inverts while pressed, and
+ * stays inverted on the current page.
+ *
+ * Adapted from a button by barisdogansutcu on Uiverse (MIT, see docs/UI_RESOURCES.md):
+ * https://github.com/uiverse-io/galaxy/blob/main/Buttons/barisdogansutcu_heavy-dragon-15.html
+ * Changes: project tokens, an outline, and no permanent dotted outline (it reads as focus).
+ */
+@utility bevel-button {
+  border: 1px solid var(--cf-border-strong);
+  box-shadow:
+    inset -1px -1px 0 var(--cf-bevel-dark),
+    inset 1px 1px 0 var(--cf-bevel-light),
+    inset -2px -2px 0 var(--cf-bevel-dark),
+    inset 2px 2px 0 var(--cf-bevel-light);
+
+  &:active,
+  &[aria-current="page"] {
+    box-shadow:
+      inset -1px -1px 0 var(--cf-bevel-light),
+      inset 1px 1px 0 var(--cf-bevel-dark),
+      inset -2px -2px 0 var(--cf-bevel-light),
+      inset 2px 2px 0 var(--cf-bevel-dark);
+  }
+
+  /* The label moves with the button */
+  &:active > * {
+    translate: 1px 1px;
+  }
+}
+
+/*
  * Window title bars. They also switch the focus ring to white for everything inside,
  * because the normal focus colour is too close to navy (1.5:1).
  */
