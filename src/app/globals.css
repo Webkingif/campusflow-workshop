@@ -103,6 +103,53 @@
   --color-success: var(--cf-success);
   --font-sans: var(--font-arimo);
   --font-display: var(--font-jersey);
+
+  /* Square corners everywhere: every radius step is 0 */
+  --radius: 0;
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+  --radius-3xl: 0;
+  --radius-4xl: 0;
+
+  /*
+   * Floating panels only (dialogs, details panel, tooltips). Put it on a wrapper:
+   * on the same element it would replace the bevel.
+   */
+  --shadow-overlay: 4px 4px 0 rgb(0 0 0 / 0.25);
+}
+
+/* Raised: windows and buttons. Use active:sunken for the pressed state. */
+@utility raised {
+  border: 1px solid var(--cf-border-strong);
+  box-shadow:
+    inset 1px 1px 0 var(--cf-bevel-light),
+    inset -1px -1px 0 var(--cf-bevel-dark);
+}
+
+/* Sunken: lists, inputs, checkboxes and the active nav item. */
+@utility sunken {
+  border: 1px solid var(--cf-border-strong);
+  box-shadow: inset 1px 1px 0 var(--cf-bevel-dark);
+}
+
+/*
+ * Window title bars. They also switch the focus ring to white for everything inside,
+ * because the normal focus colour is too close to navy (1.5:1).
+ */
+@utility titlebar {
+  --cf-focus: var(--cf-titlebar-foreground);
+  background: var(--cf-titlebar);
+  color: var(--cf-titlebar-foreground);
+}
+
+@utility titlebar-inactive {
+  --cf-focus: var(--cf-titlebar-foreground);
+  background: var(--cf-titlebar-inactive);
+  color: var(--cf-titlebar-foreground);
 }
 
 body {
@@ -110,8 +157,14 @@ body {
   color: var(--cf-foreground);
 }
 
-/* Page titles only. In the base layer so utilities can still override it. */
+/* In the base layer so utilities can still override these. */
 @layer base {
+  :focus-visible {
+    outline: 2px solid var(--cf-focus);
+    outline-offset: 2px;
+  }
+
+  /* Page titles only */
   h1 {
     font-family: var(--font-jersey);
     font-size: 2.25rem;

@@ -65,7 +65,7 @@ Calculated with the WCAG formula. Re-check any value you change.
 | `focus` and `border-strong` on the four backgrounds | 3:1 | 4.15 | 4.19 |
 | Course colours on the four backgrounds and their own tint | 3:1 | 3.56 | 4.61 |
 
-In light mode `focus` on `titlebar` is only 1.5:1, so controls inside a title bar use a `titlebar-foreground` focus ring. On a pale `danger-soft` bar they use the normal `focus` ring.
+In light mode `focus` on `titlebar` is only 1.5:1, so controls inside a title bar use a `titlebar-foreground` focus ring. The `titlebar` and `titlebar-inactive` utilities set the bar's colours and this ring together, so use them instead of `bg-titlebar`. On a pale `danger-soft` bar they use the normal `focus` ring.
 
 The theme follows the device setting (`prefers-color-scheme`). There is no theme switch.
 
