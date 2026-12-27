@@ -28,7 +28,7 @@ Follow the last column when importing. `lib` never imports from `components`.
 | Route | Page | Built in |
 | --- | --- | --- |
 | `/` | Today | 3.9–3.11 |
-| `/tasks` | All tasks, filters | placeholder now, full 4.7 |
+| `/tasks` | All tasks, filters | 4.7 |
 | `/schedule` | Weekly schedule | placeholder now, full 4.8 |
 | `/courses` | Courses | placeholder now, full 4.9 |
 | `/settings` | Settings | placeholder now |
@@ -51,6 +51,7 @@ Overdue, today, progress and counts are calculated from tasks when needed, never
 | Tasks completed during this page visit (`keptIds`) | The task store. A page with task lists calls `releaseKeptTasks` when it is hidden. | `useTasks` |
 | Selected task | UI context in the app shell | `useTaskDetails` |
 | The open dialog: add, edit or delete | The same UI context. Open one with `openDialog({ type: "add" }, trigger)`. `TaskDialogs` renders it. | `useTaskDetails` |
+| Filters and sorting on `/tasks` | `TasksView`. They survive visiting another page, but not a reload. | `useState` |
 | Form fields, toggles | The component that owns them | `useState` |
 
 Components change tasks only through store actions such as `setTaskDone`. They never edit the task list directly.

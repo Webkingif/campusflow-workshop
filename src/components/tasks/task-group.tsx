@@ -25,8 +25,10 @@ type TaskGroupProps = {
   timeOnly?: boolean;
   /** Counts completed tasks too. Otherwise the number shows open tasks only. */
   countsCompleted?: boolean;
-  /** Starts closed. The tab becomes a button that opens and closes the folder. */
+  /** The tab becomes a button that opens and closes the folder. */
   collapsible?: boolean;
+  /** A collapsible folder starts closed without this. */
+  startsOpen?: boolean;
 };
 
 const folderColors: Record<TaskGroupTone, string> = {
@@ -50,8 +52,9 @@ export function TaskGroup({
   timeOnly,
   countsCompleted = false,
   collapsible = false,
+  startsOpen = false,
 }: TaskGroupProps) {
-  const [isOpen, setIsOpen] = useState(!collapsible);
+  const [isOpen, setIsOpen] = useState(!collapsible || startsOpen);
   const headingId = useId();
   const contentId = useId();
   const Heading = headingLevel === 2 ? "h2" : "h3";

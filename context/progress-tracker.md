@@ -5,7 +5,7 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 ## Now
 
 - **Phase:** stage 4, add a chosen feature.
-- **Next step:** the student chooses the next stage 4 feature. 4.7 (Tasks page) is suggested, then 4.5.
+- **Next step:** the student chooses the next stage 4 feature. 4.5 (subtasks) is suggested, then 4.8a.
 
 ## Stages
 
@@ -15,7 +15,7 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 | 1. Understand the starter | 1.1–1.2 | Done |
 | 2. Personalise the design | 2.1–2.5 | Done |
 | 3. Build the Today screen | 3.1–3.12b | Done |
-| 4. Add a chosen feature | 4.1–4.10 | In progress: 4.1–4.4 and 4.6 done |
+| 4. Add a chosen feature | 4.1–4.10 | In progress: 4.1–4.4, 4.6 and 4.7 done |
 | 5. Review, debug, verify | 5.1–5.3 | Not started |
 | 6. Deploy and submit | 6.1–6.2 | Not started |
 
@@ -50,6 +50,7 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 | 2026-12-27 | 4.3 | "Add task" form in a native `<dialog>`: `AddTaskDialog`, `TaskForm` (reusable for editing in 4.4), `src/lib/task-form.ts` and `addTask` in the store. The form's open state joins the selection in `use-task-details.tsx`. | `check` and `build` pass. Every error message, the length limits, focus, closing without saving, and adding tasks to each folder checked at 320, 375, 768, 1280 and 1440 px, by mouse, touch and keyboard, in both themes. The 3.12 and 4.1 checks were run again. Not tried on a real phone or with a real screen reader. |
 | 2026-12-27 | 4.6 | Tasks saved in `localStorage`: `src/lib/task-storage.ts` reads, validates and writes, `changeTasks` in the store saves every change, and `StorageNotice` in the app shell says when something is wrong. | `check` and `build` pass. Reloading after adding, ticking and reopening, the first visit, 15 kinds of damaged data, blocked and full storage, and dismissing the notice checked at 320, 375, 768, 1024 and 1440 px, in both themes. The 3.12 and 4.1–4.3 checks were run again. Not tried on a real phone or with a real screen reader. |
 | 2026-12-27 | 4.4 | Edit and Delete in the task details. `TaskFormDialog` (was `AddTaskDialog`) adds and edits, `DeleteTaskDialog` asks first, `TaskDialogs` shows whichever is open. `updateTask` and `deleteTask` in the store, one `dialog` state in `use-task-details.tsx`. | `check` and `build` pass. Prefilled fields, errors, saving, moving between folders, cancelling, deleting open and finished tasks down to an empty page, focus, Escape, announcements and resizing checked at 320, 375, 768, 1024 and 1440 px, in both themes. The 3.12, 4.1–4.3 and 4.6 checks were run again. Not tried on a real phone or with a real screen reader. |
+| 2026-12-27 | 4.7 | Tasks page: `TasksView`, `TaskFilterBar` and `src/lib/task-filters.ts`. A shared `Select` in `src/components/ui/select.tsx`, also used by the form, a shared `TaskListSkeleton`, and `startsOpen` on `TaskGroup`. | `check` and `build` pass. All 252 combinations of filters and sorting compared with a separate calculation on 70 varied tasks. Ticking, editing and deleting while filtered, clearing, both empty messages, and leaving and coming back checked at 320, 375, 768, 1024, 1280 and 1440 px, by mouse and keyboard, in both themes. The 3.12, 4.1–4.4 and 4.6 checks were run again. Not tried on a real phone or with a real screen reader. |
 
 ## Decisions
 
@@ -74,6 +75,5 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 
 - Two open tabs don't update each other: the last one to change something overwrites the other. Offered to the student in the 4.6 plan and left out.
 - The sample tasks keep the dates of the first visit, so they become overdue.
-- Tasks due more than a week away don't show on the Today page, so until the Tasks page (4.7) they can't be found again after their details close.
 - `ModalTitle` in `src/components/ui/animated-modal.tsx` still uses `font-display font-semibold text-xl`, which would give small, faked-bold pixel text. Nothing uses it yet. Change it to semibold Rubik before using the modal.
 - The store reads the clock when the app loads and when a task is added, completed or reopened. A tab left open overnight keeps yesterday's groups and date until one of those happens.

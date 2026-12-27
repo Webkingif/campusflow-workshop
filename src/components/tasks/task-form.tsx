@@ -1,8 +1,9 @@
 "use client";
 
-import { ChevronDownIcon, ExclamationCircleIcon } from "@heroicons/react/16/solid";
+import { ExclamationCircleIcon } from "@heroicons/react/16/solid";
 import { useId, useRef, useState, type ReactNode, type SubmitEvent } from "react";
 import { flushSync } from "react-dom";
+import { controlStyles, Select } from "@/components/ui/select";
 import { announce } from "@/lib/announcer";
 import { courses } from "@/lib/sample-data";
 import {
@@ -27,9 +28,6 @@ type TaskFormProps = {
 const fieldNames = ["title", "courseId", "due", "priority", "notes"] as const;
 
 const priorities: Priority[] = ["low", "medium", "high"];
-
-const controlStyles =
-  "block min-h-11 w-full min-w-0 appearance-none rounded-md border border-border-strong bg-surface px-3 py-2 aria-invalid:border-danger";
 
 /** The fields of a task. The first field takes focus when the dialog around this opens. */
 export function TaskForm({ initialValues, submitLabel, onSubmit, onCancel }: TaskFormProps) {
@@ -86,22 +84,19 @@ export function TaskForm({ initialValues, submitLabel, onSubmit, onCancel }: Tas
       </Field>
 
       <Field id={`${id}-courseId`} label="Course" isOptional>
-        <SelectWrapper>
-          <select
-            id={`${id}-courseId`}
-            name="courseId"
-            value={values.courseId}
-            onChange={(event) => change({ courseId: event.target.value })}
-            className={cn(controlStyles, "cursor-pointer pr-10")}
-          >
-            <option value="">No course</option>
-            {courses.map((course) => (
-              <option key={course.id} value={course.id}>
-                {course.code} · {course.title}
-              </option>
-            ))}
-          </select>
-        </SelectWrapper>
+        <Select
+          id={`${id}-courseId`}
+          name="courseId"
+          value={values.courseId}
+          onChange={(event) => change({ courseId: event.target.value })}
+        >
+          <option value="">No course</option>
+          {courses.map((course) => (
+            <option key={course.id} value={course.id}>
+              {course.code} · {course.title}
+            </option>
+          ))}
+        </Select>
       </Field>
 
       <div className="grid gap-5 sm:grid-cols-[3fr_2fr]">
@@ -121,21 +116,18 @@ export function TaskForm({ initialValues, submitLabel, onSubmit, onCancel }: Tas
         </Field>
 
         <Field id={`${id}-priority`} label="Priority">
-          <SelectWrapper>
-            <select
-              id={`${id}-priority`}
-              name="priority"
-              value={values.priority}
-              onChange={(event) => change({ priority: event.target.value as Priority })}
-              className={cn(controlStyles, "cursor-pointer pr-10")}
-            >
-              {priorities.map((priority) => (
-                <option key={priority} value={priority}>
-                  {priorityLabels[priority]}
-                </option>
-              ))}
-            </select>
-          </SelectWrapper>
+          <Select
+            id={`${id}-priority`}
+            name="priority"
+            value={values.priority}
+            onChange={(event) => change({ priority: event.target.value as Priority })}
+          >
+            {priorities.map((priority) => (
+              <option key={priority} value={priority}>
+                {priorityLabels[priority]}
+              </option>
+            ))}
+          </Select>
         </Field>
       </div>
 
@@ -192,18 +184,6 @@ function Field({ id, label, isOptional = false, error, children }: FieldProps) {
           {error}
         </p>
       ) : null}
-    </div>
-  );
-}
-
-function SelectWrapper({ children }: { children: ReactNode }) {
-  return (
-    <div className="relative scheme-light-dark">
-      {children}
-      <ChevronDownIcon
-        className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2"
-        aria-hidden="true"
-      />
     </div>
   );
 }

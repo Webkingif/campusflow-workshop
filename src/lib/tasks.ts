@@ -10,13 +10,15 @@ export type TaskGroups = {
   thisWeek: Task[];
   /** Due after that. */
   later: Task[];
+  /** Every completed task. */
+  completed: Task[];
   /** Completed today, whenever it was due. */
   completedToday: Task[];
 };
 
 /**
  * Sorts tasks into groups, each by due date with the soonest first. The first four groups hold open
- * tasks, plus completed ones in `keptIds`, which are in `completedToday` as well.
+ * tasks, plus completed ones in `keptIds`, which are in the completed groups as well.
  */
 export function groupTasks(
   tasks: Task[],
@@ -28,6 +30,7 @@ export function groupTasks(
     today: [],
     thisWeek: [],
     later: [],
+    completed: [],
     completedToday: [],
   };
   const tomorrow = addDays(startOfDay(now), 1);
@@ -41,6 +44,7 @@ export function groupTasks(
   for (const { task, due } of byDue) {
     const completedAt = task.completedAt === null ? null : new Date(task.completedAt);
     if (completedAt) {
+      groups.completed.push(task);
       if (isSameDay(completedAt, now)) groups.completedToday.push(task);
       if (!keptIds.has(task.id)) continue;
     }

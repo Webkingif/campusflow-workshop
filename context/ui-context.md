@@ -143,9 +143,10 @@ Both are open-licence (OFL) fonts, loaded with `next/font/google`. Rubik's sligh
 | **Course chip** | Pill in the course tint with a dot and the course code. Without a course it is grey and says "No course". |
 | **Class block** | Course tint with a 3 px left edge in the course colour. Normal text colour. |
 | **Nav item** | Icon on a tile in its section colour. Active: section background, semibold label, solid icon, `aria-current="page"`. On mobile the tile colour shows only on the active item. |
-| **Input** | `surface` with a `border-strong` outline and a visible label above. Errors use a `danger` outline, with an icon and `danger` text below. Optional fields say "(optional)". Errors appear after the first attempt to save and go away once fixed. |
+| **Input** | `surface` with a `border-strong` outline and a visible label above. Errors use a `danger` outline, with an icon and `danger` text below. Optional fields say "(optional)". Use `Select` and `controlStyles` from `src/components/ui/select.tsx`. Errors appear after the first attempt to save and go away once fixed. |
 | **Form dialog** (`TaskFormDialog`) | Full screen below 768 px, then a centred `xl` card up to 512 px wide over an `ink` backdrop at 50%. Escape, the close button and Cancel discard it. A click outside does nothing. |
 | **Confirm dialog** (`DeleteTaskDialog`) | Centred `xl` card up to 384 px wide on every screen. Names what will be deleted. Cancel has focus, and the Delete button is solid `danger` with `surface` text. |
+| **Filter bar** (`TaskFilterBar`) | `surface` card with labelled selects: four in a row, two by two or stacked, depending on its own width. |
 | **Notice** (`StorageNotice`) | `surface` card with a `border-strong` outline and `shadow-overlay`, so it stands out from the lists, a `danger` icon, one or two sentences and a Dismiss button. At the bottom of the page area, above the Add button on phones. It never blocks the page. |
 | **Empty state** | One friendly sentence in a dashed box. |
 
@@ -185,3 +186,4 @@ Where a step's original text differs from this file, use these instead:
 | 3.10 | Day folders are `sky`. Completed today is `mint`. |
 | 3.11 | Next class is a `surface` card with `xl` corners and class blocks inside |
 | 3.12a, 3.12b | `surface` panel with `xl` corners and `shadow-overlay`. The sheet fills the screen. |
+| 4.7 | Overdue is `coral`, Today `sun`, Next 7 days `sky`, Later `lilac` and Completed `mint` |

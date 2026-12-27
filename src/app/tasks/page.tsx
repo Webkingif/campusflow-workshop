@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { TasksView } from "@/components/tasks/tasks-view";
 
 export const metadata: Metadata = { title: "Tasks" };
 
 export default function TasksPage() {
   return (
-    <>
+    <div className="flex w-full max-w-180 flex-col gap-6">
       <h1>Tasks</h1>
-      <p className="mt-2 max-w-prose">All your coursework will be listed here, whatever the course or due date.</p>
-    </>
+      <TasksView />
+    </div>
   );
 }
