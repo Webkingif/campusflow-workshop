@@ -18,7 +18,7 @@ Everything runs in the browser. Pages are prerendered, and there is no server-si
 | `src/lib/` | Pure helpers, sample data and the task store. No React. | `types` |
 | `src/hooks/` | Reusable client hooks | `lib`, `types` |
 | `src/components/ui/` | Design primitives. No task or course logic. | `lib/utils`, `hooks` |
-| `src/components/<feature>/` | Feature components: `app-shell` now, `tasks` and others *planned* | `ui`, `hooks`, `lib`, `types` |
+| `src/components/<feature>/` | Feature components: `app-shell` and `tasks` now, others *planned* | `ui`, `hooks`, `lib`, `types` |
 | `src/app/` | Routes, layout, metadata, `globals.css` | everything above |
 
 Follow the last column when importing. `lib` never imports from `components`.
