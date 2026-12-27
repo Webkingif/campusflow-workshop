@@ -5,7 +5,7 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 ## Now
 
 - **Phase:** stage 3, build the Today screen.
-- **Next step:** 3.2, date and task helpers.
+- **Next step:** 3.3, the task store.
 
 ## Stages
 
@@ -14,7 +14,7 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 | Context files | | Done |
 | 1. Understand the starter | 1.1–1.2 | Done |
 | 2. Personalise the design | 2.1–2.5 | Done |
-| 3. Build the Today screen | 3.1–3.12b | In progress: 3.1 done |
+| 3. Build the Today screen | 3.1–3.12b | In progress: 3.1–3.2 done |
 | 4. Add a chosen feature | 4.1–4.10 | Not started |
 | 5. Review, debug, verify | 5.1–5.3 | Not started |
 | 6. Deploy and submit | 6.1–6.2 | Not started |
@@ -31,6 +31,7 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 | 2026-12-27 | 2.4 | Square corners, `raised`, `sunken` and `titlebar` utilities, overlay shadow, focus ring | `check` and `build` pass. Styles, pressed state and focus rings confirmed on a throwaway page in both themes. |
 | 2026-12-27 | 2.5 | Eight course colours, `data-course` rules, `course-dot`, `course-border` and `course-tint` utilities | `check` and `build` pass. Contrast calculated and rendered colours confirmed on a throwaway page in both themes. |
 | 2026-12-27 | 3.1 | Types in `src/types/index.ts`, sample courses, classes and tasks in `src/lib/sample-data.ts` | `check` and `build` pass. Task groups confirmed for 42 dates and times in four time zones. |
+| 2026-12-27 | 3.2 | Date helpers in `src/lib/dates.ts`, `groupTasks` and `subtaskProgress` in `src/lib/tasks.ts` | `check` and `build` pass. Labels and groups confirmed for every day of two years in five time zones. |
 
 ## Decisions
 
@@ -40,6 +41,7 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 | 2026-12-27 | Pale grey-teal desktop instead of strong 90s teal | Page titles and text sit directly on it and must stay readable |
 | 2026-12-27 | Jersey 15 for page titles | In Pixelify Sans, the first try, a capital "C" looked like a "D" |
 | 2026-12-27 | Arimo for all other text | Close to the period's system fonts and readable at small sizes |
+| 2026-12-27 | Due labels use weekday names only for two to six days ahead | Seven days ahead has the same name as today, and a past weekday looks like an upcoming one |
 
 ## Open questions
 

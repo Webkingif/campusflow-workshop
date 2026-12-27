@@ -48,7 +48,7 @@ The rules that matter most while building. Full conventions: `.claude/skills/cam
 
 ## Dates
 
-Use the helpers in `src/lib/dates.ts` (created in step 3.2), with the `en-GB` locale and 24-hour times. Pass `now` in as an argument.
+Use the helpers in `src/lib/dates.ts`, with the `en-GB` locale and 24-hour times. Pass `now` in as an argument.
 
 ## Checks
 

@@ -1,0 +1,63 @@
+/**
+ * Date helpers. All of them are pure and use local time. Pass `now` in: never read the clock here.
+ */
+
+const LOCALE = "en-GB";
+
+const time = new Intl.DateTimeFormat(LOCALE, {
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+});
+const longWeekday = new Intl.DateTimeFormat(LOCALE, { weekday: "long" });
+const shortWeekday = new Intl.DateTimeFormat(LOCALE, { weekday: "short" });
+const dayLongMonth = new Intl.DateTimeFormat(LOCALE, { day: "numeric", month: "long" });
+const dayShortMonth = new Intl.DateTimeFormat(LOCALE, { day: "numeric", month: "short" });
+
+export function startOfDay(date: Date): Date {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+}
+
+/** Moves by calendar days and keeps the local time, including across clock changes. */
+export function addDays(date: Date, days: number): Date {
+  const result = new Date(date);
+  result.setDate(result.getDate() + days);
+  return result;
+}
+
+export function isSameDay(a: Date, b: Date): boolean {
+  return (
+    a.getFullYear() === b.getFullYear() &&
+    a.getMonth() === b.getMonth() &&
+    a.getDate() === b.getDate()
+  );
+}
+
+/** "14:00" */
+export function formatTime(date: Date): string {
+  return time.format(date);
+}
+
+/** "Wednesday 18 December". Built from two parts because some browsers add a comma. */
+export function formatLongDate(date: Date): string {
+  return `${longWeekday.format(date)} ${dayLongMonth.format(date)}`;
+}
+
+/**
+ * "Today · 23:59", "Tomorrow · 10:00", "Yesterday · 17:00", "Thu · 14:00" or "18 Dec".
+ *
+ * Weekday names cover two to six days ahead only. Seven days ahead has the same name as today,
+ * and a past weekday would read as an upcoming one, so both show the date instead.
+ */
+export function formatDue(due: string, now: Date): string {
+  const date = new Date(due);
+  const today = startOfDay(now);
+
+  if (isSameDay(date, today)) return `Today · ${formatTime(date)}`;
+  if (isSameDay(date, addDays(today, 1))) return `Tomorrow · ${formatTime(date)}`;
+  if (isSameDay(date, addDays(today, -1))) return `Yesterday · ${formatTime(date)}`;
+  if (date > today && date < addDays(today, 7)) {
+    return `${shortWeekday.format(date)} · ${formatTime(date)}`;
+  }
+  return dayShortMonth.format(date);
+}
