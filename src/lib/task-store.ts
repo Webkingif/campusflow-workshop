@@ -1,6 +1,6 @@
 import { announce } from "@/lib/announcer";
 import { createSampleTasks } from "@/lib/sample-data";
-import type { Task } from "@/types";
+import type { NewTask, Task } from "@/types";
 
 export type TaskState =
   | { status: "loading" }
@@ -37,6 +37,18 @@ export function subscribe(listener: () => void): () => void {
   return () => {
     listeners.delete(listener);
   };
+}
+
+/** Adds an open task and returns its id. The caller announces it, once the form has closed. */
+export function addTask(newTask: NewTask): string {
+  const now = new Date();
+  // Not crypto.randomUUID: it is missing when a phone opens the dev server over plain http.
+  const id = `task-${now.getTime().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+  if (state.status === "ready") {
+    const task: Task = { ...newTask, id, subtasks: [], completedAt: null };
+    setState({ ...state, tasks: [...state.tasks, task], now });
+  }
+  return id;
 }
 
 /** Completes or reopens a task. */

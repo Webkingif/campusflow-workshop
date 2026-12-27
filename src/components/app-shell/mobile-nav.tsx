@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { PlusIcon } from "@heroicons/react/24/outline";
+import { useTaskDetails } from "@/hooks/use-task-details";
 import { cn } from "@/lib/utils";
 import { Brand } from "./brand";
 import { mainNavItems, settingsNavItem, type NavItem } from "./nav-items";
@@ -36,12 +37,15 @@ export function MobileTopBar() {
 
 /** Below 768 px: the floating Add button, and the bar fixed to the bottom edge. */
 export function MobileBottomNav() {
+  const { openForm } = useTaskDetails();
+
   return (
     <div className="md:hidden">
       <div className="fixed right-[calc(1rem+env(safe-area-inset-right))] bottom-[calc(5rem+env(safe-area-inset-bottom))] z-30 rounded-lg shadow-overlay">
-        {/* Opens the task form from step 4.3. It does nothing yet. */}
         <button
           type="button"
+          aria-haspopup="dialog"
+          onClick={(event) => openForm(event.currentTarget)}
           aria-label="Add task"
           className="key-button flex size-14 cursor-pointer items-center justify-center"
         >

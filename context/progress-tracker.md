@@ -5,7 +5,7 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 ## Now
 
 - **Phase:** stage 4, add a chosen feature.
-- **Next step:** the student chooses the next stage 4 feature. 4.3 and 4.6 are suggested.
+- **Next step:** the student chooses the next stage 4 feature. 4.6 (saving) is suggested, then 4.4.
 
 ## Stages
 
@@ -15,7 +15,7 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 | 1. Understand the starter | 1.1–1.2 | Done |
 | 2. Personalise the design | 2.1–2.5 | Done |
 | 3. Build the Today screen | 3.1–3.12b | Done |
-| 4. Add a chosen feature | 4.1–4.10 | In progress: 4.1–4.2 done |
+| 4. Add a chosen feature | 4.1–4.10 | In progress: 4.1–4.3 done |
 | 5. Review, debug, verify | 5.1–5.3 | Not started |
 | 6. Deploy and submit | 6.1–6.2 | Not started |
 
@@ -47,6 +47,7 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 | 2026-12-27 | 3.12b | Full-screen `TaskDetailsSheet` below 1024 px, using a native `<dialog>`. `SelectedTaskDetails` picks the panel or the sheet with the new `useMediaQuery` hook. | `check` and `build` pass. Opening, closing, focus, scroll position, resizing and going back or forward checked at 320, 375, 768 and 1023 px, in both themes and in development mode. The 3.12a checks were run again. Not tried on a real phone. |
 | 2026-12-27 | 4.1 | `setTaskDone` in the task store, working checkboxes, "Mark complete" / "Reopen" in the details, and announcements through `announce()` and `LiveRegion` | `check` and `build` pass. Ticking, reopening, focus, announcements, an emptied folder and ticking after midnight checked at 375, 768, 1280 and 1440 px, by mouse, touch and keyboard, in both themes. The 3.12 checks were run again. Not tried with a real screen reader. |
 | 2026-12-27 | 4.2 | Completed tasks stay in place, darkened and struck through, until the page is hidden. `keptIds` and `releaseKeptTasks` in the store, `surface-done` token, `just-done` animations and `strike-line` in `globals.css`. Folder counts show open tasks only. | `check` and `build` pass. Animation frames, reduced motion, counts, unticking in both places, and leaving and coming back checked at 375, 768, 1280 and 1440 px, in both themes. Contrast on `surface-done` calculated. The 3.12 and 4.1 checks were run again. |
+| 2026-12-27 | 4.3 | "Add task" form in a native `<dialog>`: `AddTaskDialog`, `TaskForm` (reusable for editing in 4.4), `src/lib/task-form.ts` and `addTask` in the store. The form's open state joins the selection in `use-task-details.tsx`. | `check` and `build` pass. Every error message, the length limits, focus, closing without saving, and adding tasks to each folder checked at 320, 375, 768, 1280 and 1440 px, by mouse, touch and keyboard, in both themes. The 3.12 and 4.1 checks were run again. Not tried on a real phone or with a real screen reader. |
 
 ## Decisions
 
@@ -60,6 +61,7 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 | 2026-12-27 | Uiverse allowed as a component source, next to Aceternity | Student's choice. MIT licensed. |
 | 2026-12-27 | "Colourful campus" design: folders, section colours, pixel campus, Rubik | The student wanted something unique, modern, calm and colourful, and not all 90s |
 | 2026-12-27 | Completing or reopening a task also updates the store's `now` | Otherwise a task ticked after midnight would not show under "Completed today" |
+| 2026-12-27 | The due date starts empty, and past dates are allowed | A default is easily saved by mistake, and students add work they are already late with |
 
 ## Open questions
 
@@ -68,5 +70,6 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 
 ## Known issues
 
+- Tasks due more than a week away don't show on the Today page, so until the Tasks page (4.7) they can't be found again after their details close.
 - `ModalTitle` in `src/components/ui/animated-modal.tsx` still uses `font-display font-semibold text-xl`, which would give small, faked-bold pixel text. Nothing uses it yet. Change it to semibold Rubik before using the modal.
-- The store reads the clock when the app loads and when a task is completed or reopened. A tab left open overnight keeps yesterday's groups and date until one of those happens.
+- The store reads the clock when the app loads and when a task is added, completed or reopened. A tab left open overnight keeps yesterday's groups and date until one of those happens.

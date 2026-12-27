@@ -37,6 +37,9 @@ export type Task = {
   completedAt: string | null;
 };
 
+/** The parts of a task that the student fills in. */
+export type NewTask = Pick<Task, "title" | "courseId" | "due" | "priority" | "notes">;
+
 /** A class that repeats every week. */
 export type ClassSession = {
   id: string;

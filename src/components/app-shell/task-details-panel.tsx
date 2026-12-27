@@ -17,6 +17,8 @@ export function TaskDetailsPanel({ task, now, onClose }: TaskDetailsPanelProps) 
   useEffect(() => {
     // On the document, because focus may be in the list while the panel is open.
     const onKeyDown = (event: KeyboardEvent) => {
+      // In a dialog over the page, Escape closes only that dialog.
+      if (document.querySelector("dialog:modal")) return;
       if (event.key === "Escape" && !event.defaultPrevented) onClose();
     };
     document.addEventListener("keydown", onKeyDown);

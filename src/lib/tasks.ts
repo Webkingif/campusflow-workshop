@@ -1,5 +1,5 @@
 import { addDays, isSameDay, startOfDay } from "@/lib/dates";
-import type { Task } from "@/types";
+import type { Priority, Task } from "@/types";
 
 export type TaskGroups = {
   /** The due time has passed (including earlier today). */
@@ -59,6 +59,12 @@ export function groupTasks(
 
   return groups;
 }
+
+export const priorityLabels: Record<Priority, string> = {
+  low: "Low",
+  medium: "Medium",
+  high: "High",
+};
 
 export function countOpen(tasks: Task[]): number {
   return tasks.filter((task) => task.completedAt === null).length;

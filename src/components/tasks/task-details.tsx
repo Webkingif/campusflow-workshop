@@ -6,9 +6,9 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { formatShortDate, formatTime } from "@/lib/dates";
 import { courses } from "@/lib/sample-data";
 import { setTaskDone } from "@/lib/task-store";
-import { subtaskProgress } from "@/lib/tasks";
+import { priorityLabels, subtaskProgress } from "@/lib/tasks";
 import { cn } from "@/lib/utils";
-import type { Priority, Task } from "@/types";
+import type { Task } from "@/types";
 
 type TaskDetailsProps = {
   task: Task;
@@ -17,8 +17,6 @@ type TaskDetailsProps = {
   titleId: string;
   onClose: () => void;
 };
-
-const priorityLabels: Record<Priority, string> = { low: "Low", medium: "Medium", high: "High" };
 
 /**
  * Everything about one task. It fills a panel or dialog, which supplies the surface.
