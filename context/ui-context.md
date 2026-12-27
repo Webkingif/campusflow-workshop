@@ -151,6 +151,15 @@ Both are open-licence (OFL) fonts, loaded with `next/font/google`.
 - Icons are Heroicons only. Sizes and meanings: `.claude/skills/campusflow-design/references/icons.md`.
 - Use the logo files as they are, without recolouring. Use `campusflow-mark-dark.svg` or `campusflow-logo-dark.svg` in dark mode.
 
+### Uiverse components
+
+The student allows components from [Uiverse](https://uiverse.io/) as well as Aceternity. They are MIT licensed. When using one:
+
+- Check that it suits the 90s desktop look, then adapt it by hand to this file's tokens, square corners and `raised` or `sunken` styles.
+- It must meet the same rules as our own components: keyboard use, visible focus, 44 px targets, contrast and reduced motion.
+- Swap its icons for Heroicons, and add no new packages.
+- Credit the author and link the source in a comment at the top of the file, and list it in `docs/UI_RESOURCES.md`.
+
 ## Motion
 
 Short and functional: 100–200 ms, only in response to an action. Pressing a button swaps its bevel instantly. Panels and dialogs fade or slide briefly. With `prefers-reduced-motion`, changes are instant.
