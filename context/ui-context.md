@@ -2,7 +2,7 @@
 
 CampusFlow's look: a **90s desktop**. These are the student's own design choices, so they replace the "ink and highlighter" defaults in `docs/DESIGN_GUIDELINES.md` and in the build prompts.
 
-**Status:** decided, not yet in code. `globals.css` and `layout.tsx` still hold the starter's values until steps 2.1–2.5 are run.
+**Status:** decided, being added to the code in steps 2.1–2.5. `progress-tracker.md` shows which steps are done.
 
 ## Direction
 

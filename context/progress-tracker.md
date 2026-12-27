@@ -4,16 +4,16 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 
 ## Now
 
-- **Phase:** before stage 1. The context files are written and no app code has changed.
-- **Next step:** 1.1, inspect the project (no changes). The first code change is 2.1.
+- **Phase:** stage 2, personalise the design.
+- **Next step:** 2.2, dark theme colours.
 
 ## Stages
 
 | Stage | Steps | Status |
 | --- | --- | --- |
 | Context files | | Done |
-| 1. Understand the starter | 1.1–1.2 | Not started |
-| 2. Personalise the design | 2.1–2.5 | Not started. Values are ready in `ui-context.md`. |
+| 1. Understand the starter | 1.1–1.2 | Done |
+| 2. Personalise the design | 2.1–2.5 | In progress: 2.1 done |
 | 3. Build the Today screen | 3.1–3.12b | Not started |
 | 4. Add a chosen feature | 4.1–4.10 | Not started |
 | 5. Review, debug, verify | 5.1–5.3 | Not started |
@@ -24,6 +24,8 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 | Date | Step | What changed | Checked |
 | --- | --- | --- | --- |
 | 2026-12-27 | Setup | Wrote the six files in `context/` | Palette contrast calculated. Look tried in a throwaway mock, light and dark. |
+| 2026-12-27 | 1.1–1.2 | Read-only steps, no changes | |
+| 2026-12-27 | 2.1 | Light theme colour tokens in `globals.css` | `check` and `build` pass. Contrast calculated. Starter page viewed. |
 
 ## Decisions
 
@@ -41,4 +43,4 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 
 ## Known issues
 
-None yet.
+- Until step 2.2, the dark theme still uses the starter's old colours, and tokens new in 2.1 have only light values.

@@ -1,23 +1,48 @@
 @import "tailwindcss";
 
 /*
- * CampusFlow — PROVISIONAL theme tokens.
+ * CampusFlow theme tokens: 90s desktop.
  *
- * These values come from the infrastructure research (see docs/DESIGN_GUIDELINES.md)
- * and the logo palette. They are intentionally minimal. Prompt 02 (design system)
- * finalises the full token set; do not scatter raw hex values through components —
- * extend these tokens instead.
+ * Values, roles and contrast rules are documented in context/ui-context.md.
+ * Do not scatter raw hex values through components; extend these tokens instead.
  */
 :root {
-  --cf-ink: #172340; /* brand ink (logo tile, primary text) */
-  --cf-highlight: #f7c548; /* highlighter accent (logo check) — decorative, not for text */
-  --cf-background: #f6f7fb;
-  --cf-surface: #ffffff;
-  --cf-surface-muted: #eef1f7;
-  --cf-border: #d5dae6;
-  --cf-foreground: #172340;
-  --cf-muted-foreground: #5b6478;
-  --cf-focus: #2f5bea;
+  /* Brand: used by the logo and the starter's modal */
+  --cf-ink: #172340;
+  --cf-highlight: #f7c548; /* decorative only, never text on light backgrounds */
+
+  /* Surfaces */
+  --cf-background: #b9cfcc; /* the desktop */
+  --cf-surface: #ece8de; /* window frames, bars, plain buttons */
+  --cf-field: #ffffff; /* sunken areas: lists, inputs, checkboxes */
+  --cf-surface-muted: #d9d4c7; /* hover, selected */
+
+  /* Lines */
+  --cf-border: #a8a294; /* decorative dividers only */
+  --cf-border-strong: #5f5b51; /* outlines of windows and controls */
+  --cf-bevel-light: rgb(255 255 255 / 0.85);
+  --cf-bevel-dark: rgb(0 0 0 / 0.22);
+
+  /* Text */
+  --cf-foreground: #1c1b18;
+  --cf-muted-foreground: #4a473f;
+
+  /* Actions and focus */
+  --cf-primary: #1f2f7a;
+  --cf-primary-hover: #16225c;
+  --cf-primary-foreground: #ffffff;
+  --cf-focus: #1f3fd0; /* on title bars, use titlebar-foreground instead */
+
+  /* Window title bars */
+  --cf-titlebar: #1f2f7a;
+  --cf-titlebar-inactive: #5f5b51;
+  --cf-titlebar-foreground: #ffffff;
+
+  /* Status: always paired with text or an icon */
+  --cf-danger: #981b1b;
+  --cf-danger-soft: #f8deda;
+  --cf-warning: #6b4300;
+  --cf-success: #14532d;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -37,11 +62,25 @@
   --color-highlight: var(--cf-highlight);
   --color-background: var(--cf-background);
   --color-surface: var(--cf-surface);
+  --color-field: var(--cf-field);
   --color-surface-muted: var(--cf-surface-muted);
   --color-border: var(--cf-border);
+  --color-border-strong: var(--cf-border-strong);
+  --color-bevel-light: var(--cf-bevel-light);
+  --color-bevel-dark: var(--cf-bevel-dark);
   --color-foreground: var(--cf-foreground);
   --color-muted-foreground: var(--cf-muted-foreground);
+  --color-primary: var(--cf-primary);
+  --color-primary-hover: var(--cf-primary-hover);
+  --color-primary-foreground: var(--cf-primary-foreground);
   --color-focus: var(--cf-focus);
+  --color-titlebar: var(--cf-titlebar);
+  --color-titlebar-inactive: var(--cf-titlebar-inactive);
+  --color-titlebar-foreground: var(--cf-titlebar-foreground);
+  --color-danger: var(--cf-danger);
+  --color-danger-soft: var(--cf-danger-soft);
+  --color-warning: var(--cf-warning);
+  --color-success: var(--cf-success);
   --font-sans: var(--font-figtree);
   --font-display: var(--font-bricolage);
 }
