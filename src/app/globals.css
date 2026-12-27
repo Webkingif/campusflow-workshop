@@ -250,6 +250,11 @@
   );
 }
 
+/* The page behind a modal dialog should not scroll. */
+html:has(dialog:modal) {
+  overflow: hidden;
+}
+
 body {
   background: var(--cf-background);
   color: var(--cf-foreground);

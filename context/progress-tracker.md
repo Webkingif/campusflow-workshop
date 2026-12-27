@@ -4,8 +4,8 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 
 ## Now
 
-- **Phase:** stage 3, build the Today screen.
-- **Next step:** 3.12b, task details sheet (mobile).
+- **Phase:** stage 3 is finished. Stage 4, add a chosen feature, is next.
+- **Next step:** choose a stage 4 feature. 4.1, mark tasks complete, is the base for several others.
 
 ## Stages
 
@@ -14,7 +14,7 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 | Context files | | Done |
 | 1. Understand the starter | 1.1–1.2 | Done |
 | 2. Personalise the design | 2.1–2.5 | Done |
-| 3. Build the Today screen | 3.1–3.12b | In progress: 3.1–3.12a done |
+| 3. Build the Today screen | 3.1–3.12b | Done |
 | 4. Add a chosen feature | 4.1–4.10 | Not started |
 | 5. Review, debug, verify | 5.1–5.3 | Not started |
 | 6. Deploy and submit | 6.1–6.2 | Not started |
@@ -43,7 +43,8 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 | 2026-12-27 | 3.9 | Today page: `TodayView` and `TodaySkeleton` in `src/components/today/`, `getDayPeriod` and `summariseToday` helpers. Replaces the starter content. | `check` and `build` pass. Viewed at 320 to 1440 px, in both themes, at six times of day, plus the loading state. No console errors. |
 | 2026-12-27 | 3.10 | "This week" by day and a collapsible "Completed today" on the Today page. `groupByDay` and `formatShortDate` helpers, `collapsible` and `timeOnly` options on `TaskGroup`. | `check` and `build` pass. Headings, days, and opening and closing by mouse, Enter and Space checked in the browser at 320 to 1440 px, in both themes. No console errors. |
 | 2026-12-27 | 3.11 | `NextClassCard` and `TodayLayout` in `src/components/today/`, `getNextSessions` in `src/lib/schedule.ts`, `formatDay` split out of `formatDue`. | `check` and `build` pass. Next classes confirmed for every 15 minutes of eight weeks in four time zones, and due labels are unchanged. Position, link and both themes checked in the browser at 320 to 1440 px. No console errors. |
-| 2026-12-27 | 3.12a | Task details panel from 1024 px: `TaskDetails`, `TaskDetailsPanel`, `MainContent`, and the shared selection in `src/hooks/use-task-details.tsx`. Below 1024 px a tapped row is only highlighted until 3.12b. | `check` and `build` pass. Opening, switching, closing, focus and route changes checked by keyboard and mouse at 1024, 1280 (dark) and 1440 px. No overlap or console errors. |
+| 2026-12-27 | 3.12a | Task details panel from 1024 px: `TaskDetails`, `TaskDetailsPanel`, `MainContent`, and the shared selection in `src/hooks/use-task-details.tsx`. | `check` and `build` pass. Opening, switching, closing, focus and route changes checked by keyboard and mouse at 1024, 1280 (dark) and 1440 px. No overlap or console errors. |
+| 2026-12-27 | 3.12b | Full-screen `TaskDetailsSheet` below 1024 px, using a native `<dialog>`. `SelectedTaskDetails` picks the panel or the sheet with the new `useMediaQuery` hook. | `check` and `build` pass. Opening, closing, focus, scroll position, resizing and going back or forward checked at 320, 375, 768 and 1023 px, in both themes and in development mode. The 3.12a checks were run again. Not tried on a real phone. |
 
 ## Decisions
 

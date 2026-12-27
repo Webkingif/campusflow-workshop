@@ -3,8 +3,8 @@ import { TaskDetailsProvider } from "@/hooks/use-task-details";
 import { MainContent } from "./main-content";
 import { MobileBottomNav, MobileTopBar } from "./mobile-nav";
 import { SectionMarker } from "./section-marker";
+import { SelectedTaskDetails } from "./selected-task-details";
 import { Sidebar } from "./sidebar";
-import { TaskDetailsPanel } from "./task-details-panel";
 
 /** The frame around every page. MainContent is the only <main>, so pages must not render their own. */
 export function AppShell({ children }: { children: ReactNode }) {
@@ -21,7 +21,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <MobileTopBar />
         <Sidebar />
         <MainContent>{children}</MainContent>
-        <TaskDetailsPanel />
+        <SelectedTaskDetails />
         <MobileBottomNav />
       </div>
     </TaskDetailsProvider>
