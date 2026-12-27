@@ -5,7 +5,7 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 ## Now
 
 - **Phase:** stage 3, build the Today screen.
-- **Next step:** 3.5, desktop sidebar.
+- **Next step:** 3.6, mobile navigation.
 
 ## Stages
 
@@ -14,7 +14,7 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 | Context files | | Done |
 | 1. Understand the starter | 1.1–1.2 | Done |
 | 2. Personalise the design | 2.1–2.5 | Done |
-| 3. Build the Today screen | 3.1–3.12b | In progress: 3.1–3.4 done |
+| 3. Build the Today screen | 3.1–3.12b | In progress: 3.1–3.5 done |
 | 4. Add a chosen feature | 4.1–4.10 | Not started |
 | 5. Review, debug, verify | 5.1–5.3 | Not started |
 | 6. Deploy and submit | 6.1–6.2 | Not started |
@@ -34,6 +34,7 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 | 2026-12-27 | 3.2 | Date helpers in `src/lib/dates.ts`, `groupTasks` and `subtaskProgress` in `src/lib/tasks.ts` | `check` and `build` pass. Labels and groups confirmed for every day of two years in five time zones. |
 | 2026-12-27 | 3.3 | Task store in `src/lib/task-store.ts`, `useTasks` hook in `src/hooks/use-tasks.ts` | `check` and `build` pass. On throwaway pages: prerendered as loading, ready in the browser, same data after moving between pages, no console errors. |
 | 2026-12-27 | 3.4 | App shell with skip link and `<main>`, placeholder pages for Tasks, Schedule, Courses and Settings, page titles | `check` and `build` pass. All five routes checked in the browser at 375 px: title, one `<main>`, one `h1`, skip link, no console errors. |
+| 2026-12-27 | 3.5 | Sidebar from 768 px, shared nav items in `nav-items.ts`. "Add task" does nothing until 4.3. | `check` and `build` pass. Widths, links, active state and tab order checked in the browser at 767 to 1440 px, no console errors. |
 
 ## Decisions
 
