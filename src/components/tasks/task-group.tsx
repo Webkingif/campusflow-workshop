@@ -109,7 +109,7 @@ export function TaskGroup({
               {emptyText}
             </p>
           ) : (
-            <ul className="divide-y divide-border rounded-lg bg-surface">
+            <ul className="divide-y divide-border overflow-clip rounded-lg bg-surface">
               {tasks.map((task) => (
                 <li key={task.id}>
                   <TaskRow task={task} now={now} timeOnly={timeOnly} />

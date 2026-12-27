@@ -16,7 +16,7 @@ Everything runs in the browser. Pages are prerendered, and there is no server-si
 | --- | --- | --- |
 | `src/types/` | Domain types: `Course`, `Task`, `ClassSession` | nothing |
 | `src/lib/` | Pure helpers, sample data and the task store. No React. | `types` |
-| `src/hooks/` | Reusable client hooks | `lib`, `types` |
+| `src/hooks/` | Reusable client hooks, and the task details context (`use-task-details.tsx`) | `lib`, `types` |
 | `src/components/ui/` | Design primitives. No task or course logic. | `lib/utils`, `hooks` |
 | `src/components/<feature>/` | Feature components: `app-shell`, `tasks` and `today` now, others *planned* | `ui`, `hooks`, `lib`, `types` |
 | `src/app/` | Routes, layout, metadata, `globals.css` | everything above |
@@ -73,5 +73,5 @@ Only the task store touches `localStorage`.
 3. The store's server snapshot is the constant `{ status: "loading" }`. Every page that reads tasks handles the loading state.
 4. Visited pages stay mounted but hidden. Anything that must reset on leaving a page is cleared in a `useLayoutEffect` cleanup, not on mount.
 5. There is one `<main id="main">`, in the app shell. Pages don't render their own.
-6. Task details render in the app shell, so any page can open them.
+6. Task details render in the app shell, so any page can open them with `useTaskDetails()`. The selection clears when the route changes.
 7. No new dependency without a pinned version and a reason in `docs/TECH_STACK.md`.

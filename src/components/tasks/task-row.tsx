@@ -1,4 +1,7 @@
+"use client";
+
 import { CheckIcon, ExclamationCircleIcon, FlagIcon } from "@heroicons/react/16/solid";
+import { useTaskDetails } from "@/hooks/use-task-details";
 import { formatDue, formatTime } from "@/lib/dates";
 import { courses } from "@/lib/sample-data";
 import { subtaskProgress } from "@/lib/tasks";
@@ -14,6 +17,8 @@ type TaskRowProps = {
 
 /** One task in a list. The list around it supplies the surface and the dividers. */
 export function TaskRow({ task, now, timeOnly = false }: TaskRowProps) {
+  const { selectedId, openDetails, closeDetails } = useTaskDetails();
+  const isSelected = selectedId === task.id;
   const course = courses.find(({ id }) => id === task.courseId);
   const progress = subtaskProgress(task);
   const isDone = task.completedAt !== null;
@@ -22,8 +27,15 @@ export function TaskRow({ task, now, timeOnly = false }: TaskRowProps) {
   return (
     // The layout follows the row's own width, not the screen's, so it also adapts in narrow columns.
     <div className="@container">
-      <div className="flex items-start py-1 pr-3 pl-1">
-        <label className="relative flex size-11 shrink-0 cursor-pointer items-center justify-center">
+      <div
+        className={cn(
+          "relative flex items-start py-1 pr-3 pl-1 transition-colors has-[button:hover]:bg-surface-muted",
+          isSelected &&
+            "bg-surface-muted before:absolute before:inset-y-0 before:left-0 before:w-0.5 before:bg-primary",
+        )}
+      >
+        {/* Above the button below, which covers the whole row. */}
+        <label className="relative z-10 flex size-11 shrink-0 cursor-pointer items-center justify-center">
           <span className="sr-only">Mark &quot;{task.title}&quot; as done</span>
           {/* Read-only until step 4.1 connects it to the store. */}
           <input
@@ -40,7 +52,16 @@ export function TaskRow({ task, now, timeOnly = false }: TaskRowProps) {
 
         <div className="flex min-w-0 flex-1 flex-col gap-1 py-2.5 pl-1 @min-[25rem]:flex-row @min-[25rem]:justify-between @min-[25rem]:gap-4">
           <div className="min-w-0">
-            <p className="line-clamp-2 font-medium wrap-anywhere">{task.title}</p>
+            <button
+              type="button"
+              aria-expanded={isSelected}
+              onClick={(event) =>
+                isSelected ? closeDetails() : openDetails(task.id, event.currentTarget)
+              }
+              className="block cursor-pointer text-left font-medium outline-none after:absolute after:inset-0 focus-visible:after:rounded-lg focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-focus"
+            >
+              <span className="line-clamp-2 wrap-anywhere">{task.title}</span>
+            </button>
             <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
               <span
                 data-course={course?.color}
