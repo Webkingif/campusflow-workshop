@@ -258,6 +258,15 @@ html:has(dialog:modal) {
   overflow: hidden;
 }
 
+/* Room to scroll the end of the page, and any focused control, clear of the notice. */
+html:has([data-storage-notice]) {
+  scroll-padding-bottom: 22rem;
+
+  #main {
+    padding-bottom: 22rem;
+  }
+}
+
 body {
   background: var(--cf-background);
   color: var(--cf-foreground);

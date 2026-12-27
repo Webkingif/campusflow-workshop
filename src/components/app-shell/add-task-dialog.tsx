@@ -6,9 +6,8 @@ import { flushSync } from "react-dom";
 import { TaskForm } from "@/components/tasks/task-form";
 import { LiveRegion } from "@/components/ui/live-region";
 import { useTaskDetails } from "@/hooks/use-task-details";
-import { announce } from "@/lib/announcer";
 import { emptyTaskForm } from "@/lib/task-form";
-import { addTask } from "@/lib/task-store";
+import { addTask, announceChange } from "@/lib/task-store";
 import type { NewTask } from "@/types";
 
 /** The "Add task" form. In the app shell, so any page can open it with `openForm`. */
@@ -46,7 +45,7 @@ function OpenAddTaskDialog() {
     }
     // On small screens the details open in another dialog. It has to be there before the message.
     flushSync(() => closeForm(addTask(newTask)));
-    announce("Task added");
+    announceChange("Task added");
   }
 
   return (

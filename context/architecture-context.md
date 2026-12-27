@@ -57,18 +57,20 @@ Components change tasks only through store actions such as `setTaskDone`. They n
 
 ## Storage
 
-Until step 4.6, tasks live in memory and reset on reload.
-
-From step 4.6, tasks are saved to `localStorage`:
+Tasks are saved in the browser with `localStorage`:
 
 - Key `campusflow:v1`, value `{ version: 1, tasks: [...] }`
 - Written after every change. The first visit saves the sample tasks.
 - Validated on load. If the data is corrupt or storage is unavailable, use the sample tasks and show a non-blocking notice.
 - Corrupt data is not overwritten until the user makes a change.
 
-Only the task store touches `localStorage`.
+- One bad task makes the whole list count as damaged, so no task goes missing silently.
+- If a later save fails, the change stays on screen and a notice says so. `StorageNotice` in the app shell shows every notice.
+- Two open tabs don't update each other. The last one to change something overwrites the other.
 
-Changes go through functions exported by the task store, such as `setTaskDone(id, done)`. They announce themselves with `announce()` from `src/lib/announcer.ts`, except `addTask`, which `AddTaskDialog` announces once the form has closed. Each modal dialog needs its own `<LiveRegion />`, because it hides the one in the app shell.
+Only `src/lib/task-storage.ts` touches `localStorage`, and only the task store uses it. Actions change tasks with `changeTasks`, which saves them.
+
+Changes go through functions exported by the task store, such as `setTaskDone(id, done)`. They announce themselves with `announceChange()`, which adds a sentence if saving failed, except `addTask`, which `AddTaskDialog` announces once the form has closed. Each modal dialog needs its own `<LiveRegion />`, because it hides the one in the app shell.
 
 ## Invariants
 

@@ -7,6 +7,7 @@ import { MobileBottomNav, MobileTopBar } from "./mobile-nav";
 import { SectionMarker } from "./section-marker";
 import { SelectedTaskDetails } from "./selected-task-details";
 import { Sidebar } from "./sidebar";
+import { StorageNotice } from "./storage-notice";
 
 /** The frame around every page. MainContent is the only <main>, so pages must not render their own. */
 export function AppShell({ children }: { children: ReactNode }) {
@@ -24,6 +25,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <Sidebar />
         <MainContent>{children}</MainContent>
         <SelectedTaskDetails />
+        <StorageNotice />
         <MobileBottomNav />
       </div>
       <AddTaskDialog />

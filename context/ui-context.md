@@ -145,6 +145,7 @@ Both are open-licence (OFL) fonts, loaded with `next/font/google`. Rubik's sligh
 | **Nav item** | Icon on a tile in its section colour. Active: section background, semibold label, solid icon, `aria-current="page"`. On mobile the tile colour shows only on the active item. |
 | **Input** | `surface` with a `border-strong` outline and a visible label above. Errors use a `danger` outline, with an icon and `danger` text below. Optional fields say "(optional)". Errors appear after the first attempt to save and go away once fixed. |
 | **Form dialog** (`AddTaskDialog`) | Full screen below 768 px, then a centred `xl` card up to 512 px wide over an `ink` backdrop at 50%. Escape, the close button and Cancel discard it. A click outside does nothing. |
+| **Notice** (`StorageNotice`) | `surface` card with a `border-strong` outline and `shadow-overlay`, so it stands out from the lists, a `danger` icon, one or two sentences and a Dismiss button. At the bottom of the page area, above the Add button on phones. It never blocks the page. |
 | **Empty state** | One friendly sentence in a dashed box. |
 
 - All touch targets are at least 44 px. Focus is a 2 px solid ring with a 2 px offset.
