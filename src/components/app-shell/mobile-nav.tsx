@@ -1,0 +1,88 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { PlusIcon } from "@heroicons/react/24/outline";
+import { cn } from "@/lib/utils";
+import { Brand } from "./brand";
+import { mainNavItems, settingsNavItem, type NavItem } from "./nav-items";
+
+/** Below 768 px: logo on the left, Settings on the right. */
+export function MobileTopBar() {
+  const isActive = usePathname() === settingsNavItem.href;
+  const Icon = isActive ? settingsNavItem.activeIcon : settingsNavItem.icon;
+
+  return (
+    <header className="border-b border-border-strong bg-surface pt-[env(safe-area-inset-top)] md:hidden">
+      <div className="flex items-center justify-between px-4 py-1.5">
+        <div className="flex items-center gap-3">
+          <Brand />
+        </div>
+        <Link
+          href={settingsNavItem.href}
+          aria-label={settingsNavItem.label}
+          aria-current={isActive ? "page" : undefined}
+          className={cn("flex size-11 items-center justify-center", itemStyle(isActive))}
+        >
+          <Icon className="size-6" aria-hidden="true" />
+        </Link>
+      </div>
+    </header>
+  );
+}
+
+/** Below 768 px: the floating Add button and the bar fixed to the bottom edge. */
+export function MobileBottomNav() {
+  return (
+    <div className="md:hidden">
+      <div className="fixed right-[calc(1rem+env(safe-area-inset-right))] bottom-[calc(5rem+env(safe-area-inset-bottom))] z-30 shadow-overlay">
+        {/* Opens the task form from step 4.3. It does nothing yet. */}
+        <button
+          type="button"
+          aria-label="Add task"
+          className="raised flex size-14 cursor-pointer items-center justify-center bg-primary text-primary-foreground hover:bg-primary-hover active:sunken"
+        >
+          <PlusIcon className="size-6" aria-hidden="true" />
+        </button>
+      </div>
+
+      <nav
+        aria-label="Main"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-border-strong bg-surface pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)]"
+      >
+        <ul className="grid grid-cols-4 gap-1 p-1">
+          {mainNavItems.map((item) => (
+            <li key={item.href}>
+              <BottomNavLink item={item} />
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  );
+}
+
+function BottomNavLink({ item }: { item: NavItem }) {
+  const isActive = usePathname() === item.href;
+  const Icon = isActive ? item.activeIcon : item.icon;
+
+  return (
+    <Link
+      href={item.href}
+      aria-current={isActive ? "page" : undefined}
+      className={cn(
+        "flex min-h-14 flex-col items-center justify-center gap-0.5 text-xs",
+        itemStyle(isActive),
+      )}
+    >
+      <Icon className="size-6" aria-hidden="true" />
+      {item.label}
+    </Link>
+  );
+}
+
+function itemStyle(isActive: boolean) {
+  return isActive
+    ? "sunken bg-surface-muted font-bold"
+    : "border border-transparent hover:bg-surface-muted active:sunken";
+}

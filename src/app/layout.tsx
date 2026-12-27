@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Arimo, Jersey_15 } from "next/font/google";
 import { AppShell } from "@/components/app-shell/app-shell";
 import "./globals.css";
@@ -21,13 +21,16 @@ export const metadata: Metadata = {
   description: "A calm task and schedule companion for students.",
 };
 
+// Lets the page reach the screen edges, so env(safe-area-inset-*) has real values on phones.
+export const viewport: Viewport = { viewportFit: "cover" };
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${arimo.variable} ${jersey.variable} h-full`}
+      className={`${arimo.variable} ${jersey.variable} h-full scroll-pb-40 md:scroll-pb-0`}
     >
-      <body className="flex min-h-full flex-col font-sans antialiased">
+      <body className="flex min-h-full flex-col pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)] font-sans antialiased">
         <AppShell>{children}</AppShell>
       </body>
     </html>
