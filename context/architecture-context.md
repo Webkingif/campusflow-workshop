@@ -18,7 +18,7 @@ Everything runs in the browser. Pages are prerendered, and there is no server-si
 | `src/lib/` | Pure helpers, sample data and the task store. No React. | `types` |
 | `src/hooks/` | Reusable client hooks | `lib`, `types` |
 | `src/components/ui/` | Design primitives. No task or course logic. | `lib/utils`, `hooks` |
-| `src/components/<feature>/` | Feature components: `app-shell`, `tasks` and others (*planned*, 3.4 onwards) | `ui`, `hooks`, `lib`, `types` |
+| `src/components/<feature>/` | Feature components: `app-shell` now, `tasks` and others *planned* | `ui`, `hooks`, `lib`, `types` |
 | `src/app/` | Routes, layout, metadata, `globals.css` | everything above |
 
 Follow the last column when importing. `lib` never imports from `components`.
@@ -28,10 +28,10 @@ Follow the last column when importing. `lib` never imports from `components`.
 | Route | Page | Built in |
 | --- | --- | --- |
 | `/` | Today | 3.9–3.11 |
-| `/tasks` | All tasks, filters | placeholder 3.4, full 4.7 |
-| `/schedule` | Weekly schedule | placeholder 3.4, full 4.8 |
-| `/courses` | Courses | placeholder 3.4, full 4.9 |
-| `/settings` | Settings | placeholder 3.4 |
+| `/tasks` | All tasks, filters | placeholder now, full 4.7 |
+| `/schedule` | Weekly schedule | placeholder now, full 4.8 |
+| `/courses` | Courses | placeholder now, full 4.9 |
+| `/settings` | Settings | placeholder now |
 
 ## Data model
 

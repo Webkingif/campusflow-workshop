@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Arimo, Jersey_15 } from "next/font/google";
+import { AppShell } from "@/components/app-shell/app-shell";
 import "./globals.css";
 
 // Typography: see context/ui-context.md.
@@ -16,7 +17,7 @@ const jersey = Jersey_15({
 });
 
 export const metadata: Metadata = {
-  title: "CampusFlow",
+  title: { default: "CampusFlow", template: "%s · CampusFlow" },
   description: "A calm task and schedule companion for students.",
 };
 
@@ -26,7 +27,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${arimo.variable} ${jersey.variable} h-full`}
     >
-      <body className="flex min-h-full flex-col font-sans antialiased">{children}</body>
+      <body className="flex min-h-full flex-col font-sans antialiased">
+        <AppShell>{children}</AppShell>
+      </body>
     </html>
   );
 }
