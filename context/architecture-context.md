@@ -1,0 +1,77 @@
+# Architecture context
+
+How the app is structured and the rules that must stay true. Versions and rationale: `docs/TECH_STACK.md`.
+
+Files marked *planned* don't exist yet. The step that creates each one is in brackets.
+
+## Stack
+
+Next.js 16.5 (App Router, Turbopack), React 19.3, TypeScript 5 strict, Tailwind CSS 4.3, `motion` 15, Heroicons 2. npm only. `cacheComponents` and `partialPrefetching` are on in `next.config.ts`.
+
+Everything runs in the browser. Pages are prerendered, and there is no server-side data.
+
+## Structure
+
+| Path | Holds | May import from |
+| --- | --- | --- |
+| `src/types/` | Domain types: `Course`, `Task`, `ClassSession` (*planned*, 3.1) | nothing |
+| `src/lib/` | Pure helpers, sample data and the task store. No React. | `types` |
+| `src/hooks/` | Reusable client hooks | `lib`, `types` |
+| `src/components/ui/` | Design primitives. No task or course logic. | `lib/utils`, `hooks` |
+| `src/components/<feature>/` | Feature components: `app-shell`, `tasks` and others (*planned*, 3.4 onwards) | `ui`, `hooks`, `lib`, `types` |
+| `src/app/` | Routes, layout, metadata, `globals.css` | everything above |
+
+Follow the last column when importing. `lib` never imports from `components`.
+
+## Routes
+
+| Route | Page | Built in |
+| --- | --- | --- |
+| `/` | Today | 3.9–3.11 |
+| `/tasks` | All tasks, filters | placeholder 3.4, full 4.7 |
+| `/schedule` | Weekly schedule | placeholder 3.4, full 4.8 |
+| `/courses` | Courses | placeholder 3.4, full 4.9 |
+| `/settings` | Settings | placeholder 3.4 |
+
+## Data model (*planned*, 3.1)
+
+- **Course**: `id`, `code`, `title`, `color` (1 to 8)
+- **Task**: `id`, `title`, `courseId` (or null), `due` (ISO string), `priority` (`low`, `medium`, `high`), `notes`, `subtasks`, `completedAt` (ISO string or null)
+- **ClassSession**: `id`, `courseId`, `weekday` (1 = Monday to 7 = Sunday), `start`, `end` (`HH:MM`), `location`, `kind` (`lecture`, `lab`, `tutorial`)
+
+Courses and class sessions are fixed sample data. Only tasks change.
+
+Overdue, today, progress and counts are calculated from tasks when needed, never stored.
+
+## State
+
+| State | Lives in | Read with |
+| --- | --- | --- |
+| Tasks | `src/lib/task-store.ts` (*planned*, 3.3) | `useSyncExternalStore`, through `src/hooks/use-tasks.ts` |
+| Selected task, open form | UI context in the app shell (*planned*, 3.12a, 4.3) | a context hook |
+| Form fields, toggles | The component that owns them | `useState` |
+
+Components change tasks only through store actions such as `setTaskDone`. They never edit the task list directly.
+
+## Storage
+
+Until step 4.6, tasks live in memory and reset on reload.
+
+From step 4.6, tasks are saved to `localStorage`:
+
+- Key `campusflow:v1`, value `{ version: 1, tasks: [...] }`
+- Written after every change. The first visit saves the sample tasks.
+- Validated on load. If the data is corrupt or storage is unavailable, use the sample tasks and show a non-blocking notice.
+- Corrupt data is not overwritten until the user makes a change.
+
+Only the task store touches `localStorage`.
+
+## Invariants
+
+1. No backend, database, API routes, server actions or authentication.
+2. Never call `new Date()` or `Date.now()` during render or at module level. `cacheComponents` rejects it during prerendering. Pure helpers take `now` as an argument.
+3. The store's server snapshot is the constant `{ status: "loading" }`. Every page that reads tasks handles the loading state.
+4. Visited pages stay mounted but hidden. Anything that must reset on leaving a page is cleared in a `useLayoutEffect` cleanup, not on mount.
+5. There is one `<main id="main">`, in the app shell. Pages don't render their own.
+6. Task details render in the app shell, so any page can open them.
+7. No new dependency without a pinned version and a reason in `docs/TECH_STACK.md`.
