@@ -1,0 +1,45 @@
+"use client";
+
+import { ExclamationCircleIcon } from "@heroicons/react/20/solid";
+import { TaskGroup } from "@/components/tasks/task-group";
+import { useTasks } from "@/hooks/use-tasks";
+import { formatLongDate, getDayPeriod } from "@/lib/dates";
+import { groupTasks, summariseToday } from "@/lib/tasks";
+import { CampusScene } from "./campus-scene";
+import { TodaySkeleton } from "./today-skeleton";
+
+export function TodayView() {
+  const state = useTasks();
+
+  if (state.status === "loading") return <TodaySkeleton />;
+
+  const { tasks, now } = state;
+  const groups = groupTasks(tasks, now);
+  const period = getDayPeriod(now);
+
+  return (
+    <div className="flex w-full max-w-180 flex-col gap-6">
+      <CampusScene period={period} className="h-28 w-full rounded-xl md:h-36" />
+      <header>
+        <h1>{formatLongDate(now)}</h1>
+        <p className="mt-1 text-muted-foreground">
+          Good {period}. {summariseToday(groups.today.length, groups.overdue.length)}
+        </p>
+      </header>
+      <TaskGroup
+        title="Overdue"
+        tone="coral"
+        icon={ExclamationCircleIcon}
+        tasks={groups.overdue}
+        now={now}
+      />
+      <TaskGroup
+        title="Due today"
+        tone="sun"
+        tasks={groups.today}
+        now={now}
+        emptyText="Nothing else due today."
+      />
+    </div>
+  );
+}

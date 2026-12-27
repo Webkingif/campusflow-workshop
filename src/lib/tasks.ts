@@ -48,6 +48,16 @@ export function groupTasks(tasks: Task[], now: Date): TaskGroups {
   return groups;
 }
 
+/** "2 tasks due today, 1 overdue." A part that is zero is left out. */
+export function summariseToday(dueCount: number, overdueCount: number): string {
+  const countTasks = (count: number) => `${count} ${count === 1 ? "task" : "tasks"}`;
+
+  if (dueCount === 0 && overdueCount === 0) return "Nothing due today.";
+  if (dueCount === 0) return `${countTasks(overdueCount)} overdue.`;
+  if (overdueCount === 0) return `${countTasks(dueCount)} due today.`;
+  return `${countTasks(dueCount)} due today, ${overdueCount} overdue.`;
+}
+
 /** "2 of 5", or null when the task has no subtasks. */
 export function subtaskProgress(task: Task): string | null {
   if (task.subtasks.length === 0) return null;

@@ -5,7 +5,7 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 ## Now
 
 - **Phase:** stage 3, build the Today screen.
-- **Next step:** 3.9, Today page: header and today's tasks.
+- **Next step:** 3.10, This week and completed today.
 
 ## Stages
 
@@ -14,7 +14,7 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 | Context files | | Done |
 | 1. Understand the starter | 1.1–1.2 | Done |
 | 2. Personalise the design | 2.1–2.5 | Done |
-| 3. Build the Today screen | 3.1–3.12b | In progress: 3.1–3.8 done |
+| 3. Build the Today screen | 3.1–3.12b | In progress: 3.1–3.9 done |
 | 4. Add a chosen feature | 4.1–4.10 | Not started |
 | 5. Review, debug, verify | 5.1–5.3 | Not started |
 | 6. Deploy and submit | 6.1–6.2 | Not started |
@@ -40,6 +40,7 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 | 2026-12-27 | 3.6 again | Mobile navigation and Add buttons restyled with a retro button adapted from Uiverse | `check` and `build` pass. The 3.6 and 3.5 browser checks were run again, plus the pressed state. |
 | 2026-12-27 | 3.8 | `TaskGroup` in `src/components/tasks/task-group.tsx`, with `main`, `default` and `danger` title bars | `check` and `build` pass. Headings, counts and both empty cases checked on a throwaway page at 375 and 1280 px, plus dark at 1280 px. |
 | 2026-12-27 | Redesign | New "colourful campus" look applied to everything built so far: colours, Rubik font, folders, section colours, navigation, `key-button`, `CampusScene` (used from 3.9) | `check` and `build` pass. Contrast recalculated. The 3.5 and 3.6 browser checks were run again, and a throwaway Today page viewed in both themes. |
+| 2026-12-27 | 3.9 | Today page: `TodayView` and `TodaySkeleton` in `src/components/today/`, `getDayPeriod` and `summariseToday` helpers. Replaces the starter content. | `check` and `build` pass. Viewed at 320 to 1440 px, in both themes, at six times of day, plus the loading state. No console errors. |
 
 ## Decisions
 

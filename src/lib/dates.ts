@@ -14,6 +14,15 @@ const shortWeekday = new Intl.DateTimeFormat(LOCALE, { weekday: "short" });
 const dayLongMonth = new Intl.DateTimeFormat(LOCALE, { day: "numeric", month: "long" });
 const dayShortMonth = new Intl.DateTimeFormat(LOCALE, { day: "numeric", month: "short" });
 
+export type DayPeriod = "morning" | "afternoon" | "evening";
+
+/** Morning before 12:00, afternoon before 18:00, then evening. */
+export function getDayPeriod(date: Date): DayPeriod {
+  const hour = date.getHours();
+  if (hour < 12) return "morning";
+  return hour < 18 ? "afternoon" : "evening";
+}
+
 export function startOfDay(date: Date): Date {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate());
 }

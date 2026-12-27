@@ -1,6 +1,5 @@
+import type { DayPeriod } from "@/lib/dates";
 import { cn } from "@/lib/utils";
-
-export type ScenePeriod = "morning" | "afternoon" | "evening";
 
 type Rect = [x: number, y: number, width: number, height: number];
 
@@ -96,7 +95,7 @@ const MOON = pixels([
  * A pixel-art campus that follows the time of day. Decorative and still: it never animates.
  * Original artwork for CampusFlow. Colours come from the data-scene rules in globals.css.
  */
-export function CampusScene({ period, className }: { period: ScenePeriod; className?: string }) {
+export function CampusScene({ period, className }: { period: DayPeriod; className?: string }) {
   const isEvening = period === "evening";
 
   return (
