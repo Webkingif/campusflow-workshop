@@ -79,6 +79,6 @@ To see what the prompts can produce, look at the instructor's reference app: htt
 ## Licences and credits
 
 - Aceternity UI components: Aceternity licence (use in end products, no redistribution as a library). See `docs/UI_RESOURCES.md`.
-- Heroicons: MIT, Tailwind Labs. Arimo and Jersey 15: SIL OFL 1.1.
+- Heroicons: MIT, Tailwind Labs. Rubik and Jersey 15: SIL OFL 1.1.
 - Third-party skills keep their own licences (Apache-2.0 or MIT). See `docs/SKILLS_INVENTORY.md`.
 - The CampusFlow logo and illustrations are original works created for this project.

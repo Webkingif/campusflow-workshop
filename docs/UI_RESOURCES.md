@@ -36,7 +36,7 @@ From https://ui.aceternity.com/licence and `llms-full.txt` (read 2026-12-18): fr
 
 | Component | Where | Source | Adaptations |
 | --- | --- | --- | --- |
-| Retro button by barisdogansutcu | `bevel-button` utility in `src/app/globals.css`, used by the Add buttons and mobile navigation | [heavy-dragon-15](https://github.com/uiverse-io/galaxy/blob/main/Buttons/barisdogansutcu_heavy-dragon-15.html) | Project tokens; outline added for contrast; permanent dotted outline removed; stays pressed on the current page; label moves when pressed |
+| Retro press button by TanimMahbub | `key-button` utility in `src/app/globals.css`, used by the Add buttons | [selfish-goat-90](https://github.com/uiverse-io/galaxy/blob/main/Buttons/TanimMahbub_selfish-goat-90.html) | Project tokens and fonts; thinner lower edge; dark outline removed |
 
 These are primitives only. In the instructor reference (Prompts 04–07), modal surfaces (mobile task sheet, task form, confirmations) use a **native `<dialog>` wrapper** (`src/components/ui/dialog.tsx` in `campusflow-reference`). It gives top-layer rendering, an inert background, focus containment and Escape-to-close from the platform. The bottom-bar active pill uses `motion`'s `layoutId`. Students may use either the adapted Animated Modal or a native `<dialog>`; both must meet the dialog rules in the `campusflow-ui-review` checklist.
 

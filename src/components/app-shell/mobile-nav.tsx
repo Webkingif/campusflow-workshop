@@ -13,7 +13,7 @@ export function MobileTopBar() {
   const Icon = isActive ? settingsNavItem.activeIcon : settingsNavItem.icon;
 
   return (
-    <header className="border-b border-border-strong bg-surface pt-[env(safe-area-inset-top)] md:hidden">
+    <header className="bg-surface pt-[env(safe-area-inset-top)] md:hidden">
       <div className="flex items-center justify-between px-4 py-1.5">
         <div className="flex items-center gap-3">
           <Brand />
@@ -23,8 +23,8 @@ export function MobileTopBar() {
           aria-label={settingsNavItem.label}
           aria-current={isActive ? "page" : undefined}
           className={cn(
-            "bevel-button flex size-11 items-center justify-center hover:bg-surface-muted",
-            isActive && "bg-surface-muted",
+            "flex size-11 items-center justify-center rounded-md",
+            isActive ? settingsNavItem.tile : "hover:bg-surface-muted",
           )}
         >
           <Icon className="size-6" aria-hidden="true" />
@@ -34,16 +34,16 @@ export function MobileTopBar() {
   );
 }
 
-/** Below 768 px: the floating Add button, and a taskbar-style bar fixed to the bottom edge. */
+/** Below 768 px: the floating Add button, and the bar fixed to the bottom edge. */
 export function MobileBottomNav() {
   return (
     <div className="md:hidden">
-      <div className="fixed right-[calc(1rem+env(safe-area-inset-right))] bottom-[calc(5rem+env(safe-area-inset-bottom))] z-30 shadow-overlay">
+      <div className="fixed right-[calc(1rem+env(safe-area-inset-right))] bottom-[calc(5rem+env(safe-area-inset-bottom))] z-30 rounded-lg shadow-overlay">
         {/* Opens the task form from step 4.3. It does nothing yet. */}
         <button
           type="button"
           aria-label="Add task"
-          className="bevel-button flex size-14 cursor-pointer items-center justify-center bg-primary text-primary-foreground hover:bg-primary-hover"
+          className="key-button flex size-14 cursor-pointer items-center justify-center"
         >
           <PlusIcon className="size-6" aria-hidden="true" />
         </button>
@@ -51,7 +51,7 @@ export function MobileBottomNav() {
 
       <nav
         aria-label="Main"
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-border-strong bg-surface pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)]"
+        className="fixed inset-x-0 bottom-0 z-30 bg-surface pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)]"
       >
         <ul className="grid grid-cols-4 gap-1 p-1">
           {mainNavItems.map((item) => (
@@ -74,12 +74,19 @@ function BottomNavLink({ item }: { item: NavItem }) {
       href={item.href}
       aria-current={isActive ? "page" : undefined}
       className={cn(
-        "bevel-button flex min-h-14 flex-col items-center justify-center gap-0.5 text-xs hover:bg-surface-muted",
-        isActive && "bg-surface-muted font-bold",
+        "flex min-h-14 flex-col items-center justify-center gap-1 rounded-lg text-xs",
+        isActive ? "font-semibold" : "hover:bg-surface-muted",
       )}
     >
-      <Icon className="size-6" aria-hidden="true" />
-      <span>{item.label}</span>
+      <span
+        className={cn(
+          "flex h-7 w-14 items-center justify-center rounded-full transition-colors",
+          isActive && item.tile,
+        )}
+      >
+        <Icon className="size-6" aria-hidden="true" />
+      </span>
+      {item.label}
     </Link>
   );
 }

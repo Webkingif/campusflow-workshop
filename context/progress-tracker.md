@@ -39,17 +39,19 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 | 2026-12-27 | 3.7 | `TaskRow` in `src/components/tasks/task-row.tsx`. Its checkbox does nothing until 4.1. | `check` and `build` pass. All 12 sample tasks viewed on a throwaway page at 320, 375 and 1280 px, plus dark at 1280 px. |
 | 2026-12-27 | 3.6 again | Mobile navigation and Add buttons restyled with a retro button adapted from Uiverse | `check` and `build` pass. The 3.6 and 3.5 browser checks were run again, plus the pressed state. |
 | 2026-12-27 | 3.8 | `TaskGroup` in `src/components/tasks/task-group.tsx`, with `main`, `default` and `danger` title bars | `check` and `build` pass. Headings, counts and both empty cases checked on a throwaway page at 375 and 1280 px, plus dark at 1280 px. |
+| 2026-12-27 | Redesign | New "colourful campus" look applied to everything built so far: colours, Rubik font, folders, section colours, navigation, `key-button`, `CampusScene` (used from 3.9) | `check` and `build` pass. Contrast recalculated. The 3.5 and 3.6 browser checks were run again, and a throwaway Today page viewed in both themes. |
 
 ## Decisions
 
 | Date | Decision | Why |
 | --- | --- | --- |
-| 2026-12-27 | 90s desktop design | Student's choice |
-| 2026-12-27 | Pale grey-teal desktop instead of strong 90s teal | Page titles and text sit directly on it and must stay readable |
+| 2026-12-27 | 90s desktop design | Student's choice. Replaced by the colourful campus. |
+| 2026-12-27 | Pale grey-teal desktop instead of strong 90s teal | Page titles and text sit directly on it and must stay readable. Replaced by section colours. |
 | 2026-12-27 | Jersey 15 for page titles | In Pixelify Sans, the first try, a capital "C" looked like a "D" |
-| 2026-12-27 | Arimo for all other text | Close to the period's system fonts and readable at small sizes |
+| 2026-12-27 | Arimo for all other text | Close to the period's system fonts and readable at small sizes. Replaced by Rubik. |
 | 2026-12-27 | Due labels use weekday names only for two to six days ahead | Seven days ahead has the same name as today, and a past weekday looks like an upcoming one |
 | 2026-12-27 | Uiverse allowed as a component source, next to Aceternity | Student's choice. MIT licensed. |
+| 2026-12-27 | "Colourful campus" design: folders, section colours, pixel campus, Rubik | The student wanted something unique, modern, calm and colourful, and not all 90s |
 
 ## Open questions
 
@@ -58,5 +60,5 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 
 ## Known issues
 
-- `ModalTitle` in `src/components/ui/animated-modal.tsx` still uses `font-display font-semibold text-xl`, which would give small, faked-bold pixel text. Nothing uses it yet. Change it to bold Arimo before using the modal.
+- `ModalTitle` in `src/components/ui/animated-modal.tsx` still uses `font-display font-semibold text-xl`, which would give small, faked-bold pixel text. Nothing uses it yet. Change it to semibold Rubik before using the modal.
 - The store captures `now` once, as step 3.3 asks. A tab left open overnight keeps yesterday's groups and date until it is reloaded.

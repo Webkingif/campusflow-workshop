@@ -21,7 +21,7 @@ export function Brand({ nameClassName }: { nameClassName?: string }) {
         loading="eager"
         className="hidden dark:block"
       />
-      <span className={cn("text-lg font-bold", nameClassName)}>CampusFlow</span>
+      <span className={cn("text-lg font-semibold", nameClassName)}>CampusFlow</span>
     </>
   );
 }

@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
- * CampusFlow theme tokens: 90s desktop.
+ * CampusFlow theme tokens.
  *
  * Values, roles and contrast rules are documented in context/ui-context.md.
  * Do not scatter raw hex values through components; extend these tokens instead.
@@ -11,38 +11,35 @@
   --cf-ink: #172340;
   --cf-highlight: #f7c548; /* decorative only, never text on light backgrounds */
 
-  /* Surfaces */
-  --cf-background: #b9cfcc; /* the desktop */
-  --cf-surface: #ece8de; /* window frames, bars, plain buttons */
-  --cf-field: #ffffff; /* sunken areas: lists, inputs, checkboxes */
-  --cf-surface-muted: #d9d4c7; /* hover, selected */
+  --cf-background: #fbf3dc; /* the page canvas; each section sets its own below */
+  --cf-surface: #ffffff; /* cards, bars, lists, inputs */
+  --cf-surface-muted: #f1f2f8; /* hover, selected */
+  --cf-border: #dddfeb; /* decorative dividers only */
+  --cf-border-strong: #767c9c; /* outlines of controls */
 
-  /* Lines */
-  --cf-border: #a8a294; /* decorative dividers only */
-  --cf-border-strong: #5f5b51; /* outlines of windows and controls */
-  --cf-bevel-light: rgb(255 255 255 / 0.85);
-  --cf-bevel-dark: rgb(0 0 0 / 0.22);
+  --cf-foreground: #1f2440;
+  --cf-muted-foreground: #51567a;
 
-  /* Text */
-  --cf-foreground: #1c1b18;
-  --cf-muted-foreground: #4a473f;
-
-  /* Actions and focus */
-  --cf-primary: #1f2f7a;
-  --cf-primary-hover: #16225c;
+  --cf-primary: #2d3480;
+  --cf-primary-hover: #232968;
   --cf-primary-foreground: #ffffff;
-  --cf-focus: #1f3fd0; /* on title bars, use titlebar-foreground instead */
+  --cf-primary-edge: #171b45; /* the lower edge of key-button */
+  --cf-focus: #2f4bd8;
 
-  /* Window title bars */
-  --cf-titlebar: #1f2f7a;
-  --cf-titlebar-inactive: #5f5b51;
-  --cf-titlebar-foreground: #ffffff;
+  /* Folder and section colours. Text on them is always foreground. */
+  --cf-sun: #ffd978;
+  --cf-sky: #a9d3f7;
+  --cf-mint: #9fe0c6;
+  --cf-lilac: #cbbdf5;
+  --cf-rose: #f6b8ca;
+  --cf-coral: #ffb4a3;
 
   /* Status: always paired with text or an icon */
-  --cf-danger: #981b1b;
-  --cf-danger-soft: #f8deda;
-  --cf-warning: #6b4300;
-  --cf-success: #14532d;
+  --cf-danger: #a82a22;
+  --cf-danger-soft: #fde9e5;
+  --cf-warning: #7a4b00;
+  --cf-success: #1b6b4a;
+  --cf-success-foreground: #ffffff;
 
   /* Courses: markers, left edges and tints only, never text */
   --cf-course-1: #1d5fc4;
@@ -56,35 +53,50 @@
   --cf-course-tint: 12%;
 }
 
+/* Each section of the app has its own canvas colour. SectionMarker sets data-section. */
+:root:has([data-section="tasks"]) {
+  --cf-background: #e7f1fb;
+}
+:root:has([data-section="schedule"]) {
+  --cf-background: #e3f4ec;
+}
+:root:has([data-section="courses"]) {
+  --cf-background: #f0ecfb;
+}
+:root:has([data-section="settings"]) {
+  --cf-background: #faeaef;
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
     /* --cf-ink and --cf-highlight stay the same in both themes */
-    --cf-background: #0f2423;
-    --cf-surface: #2b2d31;
-    --cf-field: #1a1b1e;
-    --cf-surface-muted: #3a3d43;
+    --cf-background: #1d1a14;
+    --cf-surface: #262935;
+    --cf-surface-muted: #333746;
+    --cf-border: #434858;
+    --cf-border-strong: #959bb4;
 
-    --cf-border: #50545c;
-    --cf-border-strong: #9ba1ac;
-    --cf-bevel-light: rgb(255 255 255 / 0.18);
-    --cf-bevel-dark: rgb(0 0 0 / 0.45);
+    --cf-foreground: #f2f1f8;
+    --cf-muted-foreground: #bfc3d6;
 
-    --cf-foreground: #f1efe8;
-    --cf-muted-foreground: #c0c3c9;
+    --cf-primary: #c5ceff;
+    --cf-primary-hover: #dce2ff;
+    --cf-primary-foreground: #1b2050;
+    --cf-primary-edge: #7f8ccb;
+    --cf-focus: #aebeff;
 
-    --cf-primary: #b9c6ff;
-    --cf-primary-hover: #d3dbff;
-    --cf-primary-foreground: #141c4a;
-    --cf-focus: #9db2ff;
+    --cf-sun: #6a5316;
+    --cf-sky: #2c5279;
+    --cf-mint: #1f5e4b;
+    --cf-lilac: #4e4382;
+    --cf-rose: #733c53;
+    --cf-coral: #7d3a31;
 
-    --cf-titlebar: #33479e;
-    --cf-titlebar-inactive: #50545c;
-    --cf-titlebar-foreground: #ffffff;
-
-    --cf-danger: #ffa198;
-    --cf-danger-soft: #4a2023;
-    --cf-warning: #ffc078;
-    --cf-success: #86ddb0;
+    --cf-danger: #ffa79b;
+    --cf-danger-soft: #4a2523;
+    --cf-warning: #ffc680;
+    --cf-success: #86ddb4;
+    --cf-success-foreground: #1d1f29;
 
     --cf-course-1: #7fa8ff;
     --cf-course-2: #ff9c66;
@@ -96,6 +108,19 @@
     --cf-course-8: #a6d45b;
     --cf-course-tint: 22%;
   }
+
+  :root:has([data-section="tasks"]) {
+    --cf-background: #121b26;
+  }
+  :root:has([data-section="schedule"]) {
+    --cf-background: #101f1a;
+  }
+  :root:has([data-section="courses"]) {
+    --cf-background: #1a1727;
+  }
+  :root:has([data-section="settings"]) {
+    --cf-background: #22161c;
+  }
 }
 
 @theme inline {
@@ -103,105 +128,80 @@
   --color-highlight: var(--cf-highlight);
   --color-background: var(--cf-background);
   --color-surface: var(--cf-surface);
-  --color-field: var(--cf-field);
   --color-surface-muted: var(--cf-surface-muted);
   --color-border: var(--cf-border);
   --color-border-strong: var(--cf-border-strong);
-  --color-bevel-light: var(--cf-bevel-light);
-  --color-bevel-dark: var(--cf-bevel-dark);
   --color-foreground: var(--cf-foreground);
   --color-muted-foreground: var(--cf-muted-foreground);
   --color-primary: var(--cf-primary);
   --color-primary-hover: var(--cf-primary-hover);
   --color-primary-foreground: var(--cf-primary-foreground);
+  --color-primary-edge: var(--cf-primary-edge);
   --color-focus: var(--cf-focus);
-  --color-titlebar: var(--cf-titlebar);
-  --color-titlebar-inactive: var(--cf-titlebar-inactive);
-  --color-titlebar-foreground: var(--cf-titlebar-foreground);
+  --color-sun: var(--cf-sun);
+  --color-sky: var(--cf-sky);
+  --color-mint: var(--cf-mint);
+  --color-lilac: var(--cf-lilac);
+  --color-rose: var(--cf-rose);
+  --color-coral: var(--cf-coral);
   --color-danger: var(--cf-danger);
   --color-danger-soft: var(--cf-danger-soft);
   --color-warning: var(--cf-warning);
   --color-success: var(--cf-success);
-  --font-sans: var(--font-arimo);
+  --color-success-foreground: var(--cf-success-foreground);
+  --font-sans: var(--font-rubik);
   --font-display: var(--font-jersey);
 
-  /* Square corners everywhere: every radius step is 0 */
-  --radius: 0;
-  --radius-xs: 0;
-  --radius-sm: 0;
-  --radius-md: 0;
-  --radius-lg: 0;
-  --radius-xl: 0;
-  --radius-2xl: 0;
-  --radius-3xl: 0;
-  --radius-4xl: 0;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.25rem;
 
-  /*
-   * Floating panels only (dialogs, details panel, tooltips). Put it on a wrapper:
-   * on the same element it would replace the bevel.
-   */
-  --shadow-overlay: 4px 4px 0 rgb(0 0 0 / 0.25);
-}
-
-/* Raised: windows and buttons. Use active:sunken for the pressed state. */
-@utility raised {
-  border: 1px solid var(--cf-border-strong);
-  box-shadow:
-    inset 1px 1px 0 var(--cf-bevel-light),
-    inset -1px -1px 0 var(--cf-bevel-dark);
-}
-
-/* Sunken: lists, inputs, checkboxes and the active nav item. */
-@utility sunken {
-  border: 1px solid var(--cf-border-strong);
-  box-shadow: inset 1px 1px 0 var(--cf-bevel-dark);
+  /* Floating panels only: dialogs, details panel, tooltips, the mobile Add button */
+  --shadow-overlay: 0 8px 24px rgb(23 27 69 / 0.18);
 }
 
 /*
- * Chunky two-step bevel for the Add buttons and the mobile bar. It inverts while pressed, and
- * stays inverted on the current page.
+ * A key that presses down.
  *
- * Adapted from a button by barisdogansutcu on Uiverse (MIT, see docs/UI_RESOURCES.md):
- * https://github.com/uiverse-io/galaxy/blob/main/Buttons/barisdogansutcu_heavy-dragon-15.html
- * Changes: project tokens, an outline, and no permanent dotted outline (it reads as focus).
+ * Adapted from a button by TanimMahbub on Uiverse (MIT, see docs/UI_RESOURCES.md):
+ * https://github.com/uiverse-io/galaxy/blob/main/Buttons/TanimMahbub_selfish-goat-90.html
+ * Changes: project tokens and fonts, a thinner edge without the dark outline.
  */
-@utility bevel-button {
-  border: 1px solid var(--cf-border-strong);
-  box-shadow:
-    inset -1px -1px 0 var(--cf-bevel-dark),
-    inset 1px 1px 0 var(--cf-bevel-light),
-    inset -2px -2px 0 var(--cf-bevel-dark),
-    inset 2px 2px 0 var(--cf-bevel-light);
+@utility key-button {
+  border-radius: var(--radius-md);
+  background-color: var(--cf-primary);
+  color: var(--cf-primary-foreground);
+  box-shadow: 0 3px 0 var(--cf-primary-edge);
+  transition:
+    translate 100ms ease-out,
+    box-shadow 100ms ease-out,
+    background-color 150ms ease-out;
 
-  &:active,
-  &[aria-current="page"] {
-    box-shadow:
-      inset -1px -1px 0 var(--cf-bevel-light),
-      inset 1px 1px 0 var(--cf-bevel-dark),
-      inset -2px -2px 0 var(--cf-bevel-light),
-      inset 2px 2px 0 var(--cf-bevel-dark);
+  &:hover {
+    background-color: var(--cf-primary-hover);
   }
 
-  /* The label moves with the button */
-  &:active > * {
-    translate: 1px 1px;
+  &:active {
+    translate: 0 2px;
+    box-shadow: 0 1px 0 var(--cf-primary-edge);
   }
 }
 
-/*
- * Window title bars. They also switch the focus ring to white for everything inside,
- * because the normal focus colour is too close to navy (1.5:1).
- */
-@utility titlebar {
-  --cf-focus: var(--cf-titlebar-foreground);
-  background: var(--cf-titlebar);
-  color: var(--cf-titlebar-foreground);
-}
+/* The curve where a folder tab meets the folder. Put it on the tab, which sets --folder. */
+@utility folder-tab {
+  position: relative;
+  background-color: var(--folder);
 
-@utility titlebar-inactive {
-  --cf-focus: var(--cf-titlebar-foreground);
-  background: var(--cf-titlebar-inactive);
-  color: var(--cf-titlebar-foreground);
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 100%;
+    width: 0.875rem;
+    height: 0.875rem;
+    background: radial-gradient(circle at 100% 0, transparent 0.84rem, var(--folder) 0.875rem);
+  }
 }
 
 /*
@@ -246,13 +246,14 @@
   background-color: color-mix(
     in srgb,
     var(--course, var(--cf-border-strong)) var(--cf-course-tint),
-    var(--cf-field)
+    var(--cf-surface)
   );
 }
 
 body {
   background: var(--cf-background);
   color: var(--cf-foreground);
+  transition: background-color 200ms ease-out;
 }
 
 /* In the base layer so utilities can still override these. */
@@ -284,4 +285,39 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* The pixel campus on the Today page (campus-scene.tsx). The same in both themes. */
+[data-scene="morning"] {
+  --scene-sky: #ffe3c2;
+  --scene-cloud: #fff6ea;
+  --scene-light: #ffc24d;
+  --scene-far: #b9dcc4;
+  --scene-near: #7fc4a0;
+  --scene-tree: #4f9c80;
+  --scene-wall: #fff1e0;
+  --scene-roof: #ef8f7a;
+  --scene-window: #8fb9e0;
+}
+[data-scene="afternoon"] {
+  --scene-sky: #bfe1fa;
+  --scene-cloud: #ffffff;
+  --scene-light: #ffd45e;
+  --scene-far: #a5dcc0;
+  --scene-near: #6cc498;
+  --scene-tree: #3f9477;
+  --scene-wall: #fff6e4;
+  --scene-roof: #f0836f;
+  --scene-window: #7faee0;
+}
+[data-scene="evening"] {
+  --scene-sky: #3a3f7d;
+  --scene-cloud: #cfd4ff;
+  --scene-light: #fff0b8;
+  --scene-far: #4f5a9a;
+  --scene-near: #3b5f86;
+  --scene-tree: #2b4668;
+  --scene-wall: #8d86c4;
+  --scene-roof: #5c4f94;
+  --scene-window: #ffd978;
 }

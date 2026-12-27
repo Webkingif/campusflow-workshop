@@ -10,7 +10,7 @@ import { mainNavItems, settingsNavItem, type NavItem } from "./nav-items";
 /** Hidden on phones, a 64 px icon rail from 768 px, and 240 px wide from 1024 px. */
 export function Sidebar() {
   return (
-    <div className="sticky top-0 hidden h-dvh w-16 shrink-0 flex-col gap-4 overflow-y-auto border-r border-border-strong bg-surface p-2 md:flex lg:w-60 lg:p-4">
+    <div className="sticky top-0 hidden h-dvh w-16 shrink-0 flex-col gap-5 overflow-y-auto bg-surface p-2 md:flex lg:w-60 lg:p-4">
       <div className="flex min-h-11 items-center justify-center gap-3 lg:justify-start">
         <Brand nameClassName="sr-only lg:not-sr-only" />
       </div>
@@ -18,7 +18,7 @@ export function Sidebar() {
       {/* Opens the task form from step 4.3. It does nothing yet. */}
       <button
         type="button"
-        className="bevel-button flex min-h-11 w-full shrink-0 cursor-pointer items-center justify-center gap-2 bg-primary font-bold text-primary-foreground hover:bg-primary-hover"
+        className="key-button flex min-h-11 w-full shrink-0 cursor-pointer items-center justify-center gap-2 font-medium"
       >
         <PlusIcon className="size-5" aria-hidden="true" />
         <span className="sr-only lg:not-sr-only">Add task</span>
@@ -49,13 +49,13 @@ function SidebarLink({ item }: { item: NavItem }) {
       href={item.href}
       aria-current={isActive ? "page" : undefined}
       className={cn(
-        "flex min-h-11 items-center justify-center gap-3 lg:justify-start lg:px-3",
-        isActive
-          ? "sunken bg-surface-muted font-bold"
-          : "border border-transparent hover:bg-surface-muted active:sunken",
+        "flex min-h-12 items-center justify-center gap-3 rounded-lg transition-colors lg:justify-start lg:px-2",
+        isActive ? "bg-background font-semibold" : "hover:bg-surface-muted",
       )}
     >
-      <Icon className="size-6 shrink-0" aria-hidden="true" />
+      <span className={cn("flex size-9 shrink-0 items-center justify-center rounded-md", item.tile)}>
+        <Icon className="size-6" aria-hidden="true" />
+      </span>
       <span className="sr-only lg:not-sr-only">{item.label}</span>
     </Link>
   );

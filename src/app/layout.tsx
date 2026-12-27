@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Arimo, Jersey_15 } from "next/font/google";
+import { Jersey_15, Rubik } from "next/font/google";
 import { AppShell } from "@/components/app-shell/app-shell";
 import "./globals.css";
 
 // Typography: see context/ui-context.md.
-const arimo = Arimo({
-  variable: "--font-arimo",
+const rubik = Rubik({
+  variable: "--font-rubik",
   subsets: ["latin"],
 });
 
@@ -28,7 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${arimo.variable} ${jersey.variable} h-full scroll-pb-40 md:scroll-pb-0`}
+      className={`${rubik.variable} ${jersey.variable} h-full scroll-pb-40 md:scroll-pb-0`}
     >
       <body className="flex min-h-full flex-col pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)] font-sans antialiased">
         <AppShell>{children}</AppShell>

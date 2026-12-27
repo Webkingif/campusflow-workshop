@@ -28,10 +28,10 @@ export function TaskRow({ task, now }: TaskRowProps) {
             type="checkbox"
             checked={isDone}
             readOnly
-            className="peer sunken size-5 cursor-pointer appearance-none bg-field hover:bg-surface-muted"
+            className="peer size-5 cursor-pointer appearance-none rounded-sm border-2 border-border-strong bg-surface transition-colors checked:border-success checked:bg-success hover:not-checked:bg-surface-muted"
           />
           <CheckIcon
-            className="pointer-events-none absolute hidden size-4 text-success peer-checked:block"
+            className="pointer-events-none absolute hidden size-4 text-success-foreground peer-checked:block"
             aria-hidden="true"
           />
         </label>
@@ -39,15 +39,12 @@ export function TaskRow({ task, now }: TaskRowProps) {
         <div className="flex min-w-0 flex-1 flex-col gap-1 py-2.5 pl-1 @min-[25rem]:flex-row @min-[25rem]:justify-between @min-[25rem]:gap-4">
           <div className="min-w-0">
             <p className="line-clamp-2 font-medium wrap-anywhere">{task.title}</p>
-            <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-sm text-muted-foreground">
-              <span className="flex items-center gap-1.5">
-                {course ? (
-                  <span
-                    data-course={course.color}
-                    className="course-dot size-2.5 shrink-0"
-                    aria-hidden="true"
-                  />
-                ) : null}
+            <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
+              <span
+                data-course={course?.color}
+                className="course-tint flex items-center gap-1.5 rounded-full px-2"
+              >
+                <span className="course-dot size-2 shrink-0 rounded-full" aria-hidden="true" />
                 {course ? course.code : "No course"}
               </span>
               {progress ? <span>{progress} subtasks</span> : null}

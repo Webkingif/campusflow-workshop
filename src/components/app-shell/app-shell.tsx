@@ -1,14 +1,16 @@
 import type { ReactNode } from "react";
 import { MobileBottomNav, MobileTopBar } from "./mobile-nav";
+import { SectionMarker } from "./section-marker";
 import { Sidebar } from "./sidebar";
 
 /** The frame around every page. It owns the only <main>, so pages must not render their own. */
 export function AppShell({ children }: { children: ReactNode }) {
   return (
     <>
+      <SectionMarker />
       <a
         href="#main"
-        className="raised fixed top-2 left-2 z-50 flex min-h-11 -translate-y-20 items-center bg-surface px-4 font-bold focus:translate-y-0"
+        className="fixed top-2 left-2 z-50 flex min-h-11 -translate-y-20 items-center rounded-md bg-surface px-4 font-medium focus:translate-y-0 focus:shadow-overlay"
       >
         Skip to main content
       </a>
