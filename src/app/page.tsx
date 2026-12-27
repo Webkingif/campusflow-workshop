@@ -23,9 +23,7 @@ export default function Home() {
         priority
         className="hidden h-10 w-auto self-start dark:block"
       />
-      <h1 className="font-display text-3xl font-semibold tracking-tight">
-        The workshop starts here.
-      </h1>
+      <h1>CampusFlow</h1>
       <p className="max-w-prose text-muted-foreground">
         This repository holds the tools, research and assets you need to build
         CampusFlow. Open <code className="font-mono text-sm">prompts/BUILD_PROMPTS.md</code>{" "}

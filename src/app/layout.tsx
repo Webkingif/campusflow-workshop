@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Figtree } from "next/font/google";
+import { Arimo, Jersey_15 } from "next/font/google";
 import "./globals.css";
 
-// Provisional typography (see docs/DESIGN_GUIDELINES.md → Typography research).
-const figtree = Figtree({
-  variable: "--font-figtree",
+// Typography: see context/ui-context.md.
+const arimo = Arimo({
+  variable: "--font-arimo",
   subsets: ["latin"],
 });
 
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
+// Jersey 15 has a single weight, so never pair it with font-semibold or font-bold.
+const jersey = Jersey_15({
+  variable: "--font-jersey",
+  weight: "400",
   subsets: ["latin"],
 });
 
@@ -22,9 +24,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${figtree.variable} ${bricolage.variable} h-full antialiased`}
+      className={`${arimo.variable} ${jersey.variable} h-full`}
     >
-      <body className="flex min-h-full flex-col font-sans">{children}</body>
+      <body className="flex min-h-full flex-col font-sans antialiased">{children}</body>
     </html>
   );
 }

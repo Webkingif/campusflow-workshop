@@ -101,13 +101,27 @@
   --color-danger-soft: var(--cf-danger-soft);
   --color-warning: var(--cf-warning);
   --color-success: var(--cf-success);
-  --font-sans: var(--font-figtree);
-  --font-display: var(--font-bricolage);
+  --font-sans: var(--font-arimo);
+  --font-display: var(--font-jersey);
 }
 
 body {
   background: var(--cf-background);
   color: var(--cf-foreground);
+}
+
+/* Page titles only. In the base layer so utilities can still override it. */
+@layer base {
+  h1 {
+    font-family: var(--font-jersey);
+    font-size: 2.25rem;
+    font-weight: 400;
+    line-height: 1.1;
+
+    @media (width >= 64rem) {
+      font-size: 2.75rem;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

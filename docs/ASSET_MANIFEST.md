@@ -38,8 +38,8 @@ Intentionally empty. Interface icons come from `@heroicons/react` (MIT, Tailwind
 ## Fonts
 
 Loaded at build time through `next/font/google` and self-hosted by Next.js. No font files are committed.
-- Figtree: SIL OFL 1.1, © The Figtree Project Authors (https://github.com/erikdkennedy/figtree)
-- Bricolage Grotesque: SIL OFL 1.1, © The Bricolage Grotesque Project Authors
+- Arimo: SIL OFL 1.1, © The Arimo Project Authors (https://github.com/googlefonts/arimo)
+- Jersey 15: SIL OFL 1.1, © The Soft Type Project Authors (https://github.com/scfried/soft-type-jersey)
 
 ## Stock photography: not collected (blocked)
 
