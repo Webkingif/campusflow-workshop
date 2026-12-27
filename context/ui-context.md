@@ -139,7 +139,7 @@ Both are open-licence (OFL) fonts, loaded with `next/font/google`. Rubik's sligh
 | **Other buttons** | `surface` or transparent, `md` radius, `surface-muted` on hover. No edge. |
 | **Checkbox** | 20 px rounded square in a 44 px hit area. When done it fills with `success` and shows a tick. |
 | **Task row** | Rows divided by `border`. The whole row except the checkbox opens the details, and a second click closes them. Selected: `surface-muted` with a 2 px `primary` bar on the left. Completed: `surface-done` with a line through the title, in the same place until the student leaves the page. |
-| **Task details** (`TaskDetails`) | Course name chip, title, "Mark complete" or "Reopen", then Edit and Delete, label and value list, notes, then subtasks. The title takes focus, and the close button is the next Tab stop. |
+| **Task details** (`TaskDetails`) | Course name chip, title, "Mark complete" or "Reopen", then Edit and Delete, label and value list, notes, then subtasks (`SubtaskList`). The title takes focus, and the close button is the next Tab stop. |
 | **Course chip** | Pill in the course tint with a dot and the course code. Without a course it is grey and says "No course". |
 | **Class block** | Course tint with a 3 px left edge in the course colour. Normal text colour. |
 | **Nav item** | Icon on a tile in its section colour. Active: section background, semibold label, solid icon, `aria-current="page"`. On mobile the tile colour shows only on the active item. |
@@ -147,6 +147,7 @@ Both are open-licence (OFL) fonts, loaded with `next/font/google`. Rubik's sligh
 | **Form dialog** (`TaskFormDialog`) | Full screen below 768 px, then a centred `xl` card up to 512 px wide over an `ink` backdrop at 50%. Escape, the close button and Cancel discard it. A click outside does nothing. |
 | **Confirm dialog** (`DeleteTaskDialog`) | Centred `xl` card up to 384 px wide on every screen. Names what will be deleted. Cancel has focus, and the Delete button is solid `danger` with `surface` text. |
 | **Filter bar** (`TaskFilterBar`) | `surface` card with labelled selects: four in a row, two by two or stacked, depending on its own width. |
+| **Subtask list** (`SubtaskList`) | Checkbox and name, struck through when done, with a bin button on the right. Deletes without asking. Below it, a labelled field with an Add button. |
 | **Notice** (`StorageNotice`) | `surface` card with a `border-strong` outline and `shadow-overlay`, so it stands out from the lists, a `danger` icon, one or two sentences and a Dismiss button. At the bottom of the page area, above the Add button on phones. It never blocks the page. |
 | **Empty state** | One friendly sentence in a dashed box. |
 

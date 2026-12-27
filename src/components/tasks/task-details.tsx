@@ -14,9 +14,10 @@ import { useTaskDetails } from "@/hooks/use-task-details";
 import { formatShortDate, formatTime } from "@/lib/dates";
 import { courses } from "@/lib/sample-data";
 import { setTaskDone } from "@/lib/task-store";
-import { priorityLabels, subtaskProgress } from "@/lib/tasks";
+import { priorityLabels } from "@/lib/tasks";
 import { cn } from "@/lib/utils";
 import type { Task } from "@/types";
+import { SubtaskList } from "./subtask-list";
 
 type TaskDetailsProps = {
   task: Task;
@@ -34,7 +35,6 @@ export function TaskDetails({ task, now, titleId, onClose }: TaskDetailsProps) {
   const { openDialog } = useTaskDetails();
   const titleRef = useRef<HTMLHeadingElement>(null);
   const course = courses.find(({ id }) => id === task.courseId);
-  const progress = subtaskProgress(task);
   const due = new Date(task.due);
   const isDone = task.completedAt !== null;
   const DoneIcon = isDone ? ArrowUturnLeftIcon : CheckIcon;
@@ -145,31 +145,7 @@ export function TaskDetails({ task, now, titleId, onClose }: TaskDetailsProps) {
         )}
       </section>
 
-      {progress ? (
-        <section>
-          <div className="flex items-baseline justify-between gap-4">
-            <h3 className="font-semibold">Subtasks</h3>
-            <p className="text-sm text-muted-foreground tabular-nums">{progress}</p>
-          </div>
-          <ul className="mt-2 flex flex-col gap-2">
-            {task.subtasks.map((subtask) => (
-              <li key={subtask.id} className="flex items-start gap-2">
-                <span className="flex h-6 w-5 shrink-0 items-center justify-center">
-                  {subtask.done ? (
-                    <CheckCircleIcon className="size-5 text-success" aria-hidden="true" />
-                  ) : (
-                    <span className="size-4 rounded-full border-2 border-border-strong" />
-                  )}
-                </span>
-                <span className="min-w-0 wrap-anywhere">
-                  <span className="sr-only">{subtask.done ? "Done: " : "Not done: "}</span>
-                  {subtask.title}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
+      <SubtaskList task={task} />
     </div>
   );
 }

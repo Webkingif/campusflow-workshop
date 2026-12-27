@@ -1,7 +1,7 @@
 import { announce } from "@/lib/announcer";
 import { createSampleTasks } from "@/lib/sample-data";
 import { loadTasks, saveTasks, storageMessages, type StorageProblem } from "@/lib/task-storage";
-import type { NewTask, Task } from "@/types";
+import type { NewTask, Subtask, Task } from "@/types";
 
 export type TaskState =
   | { status: "loading" }
@@ -83,8 +83,7 @@ export function subscribe(listener: () => void): () => void {
 /** Adds an open task and returns its id. The caller uses `announceChange`, once the form has closed. */
 export function addTask(newTask: NewTask): string {
   const now = new Date();
-  // Not crypto.randomUUID: it is missing when a phone opens the dev server over plain http.
-  const id = `task-${now.getTime().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+  const id = createId("task", now);
   if (state.status === "ready") {
     const task: Task = { ...newTask, id, subtasks: [], completedAt: null };
     changeTasks(state, { tasks: [...state.tasks, task], now, keptIds: state.keptIds });
@@ -129,6 +128,42 @@ export function setTaskDone(id: string, done: boolean) {
     keptIds,
   });
   announceChange(done ? "Task completed" : "Task reopened");
+}
+
+/** Adds an open subtask at the end of the list. */
+export function addSubtask(taskId: string, title: string) {
+  const id = createId("subtask", new Date());
+  changeSubtasks(taskId, (subtasks) => [...subtasks, { id, title, done: false }]);
+  announceChange("Subtask added");
+}
+
+/** Completes or reopens a subtask. The task itself stays as it is. */
+export function setSubtaskDone(taskId: string, id: string, done: boolean) {
+  changeSubtasks(taskId, (subtasks) =>
+    subtasks.map((subtask) => (subtask.id === id ? { ...subtask, done } : subtask)),
+  );
+  announceChange(done ? "Subtask completed" : "Subtask reopened");
+}
+
+export function deleteSubtask(taskId: string, id: string) {
+  changeSubtasks(taskId, (subtasks) => subtasks.filter((subtask) => subtask.id !== id));
+  announceChange("Subtask deleted");
+}
+
+function changeSubtasks(taskId: string, change: (subtasks: Subtask[]) => Subtask[]) {
+  if (state.status === "loading") return;
+  changeTasks(state, {
+    tasks: state.tasks.map((task) =>
+      task.id === taskId ? { ...task, subtasks: change(task.subtasks) } : task,
+    ),
+    now: new Date(),
+    keptIds: state.keptIds,
+  });
+}
+
+/** Not crypto.randomUUID: it is missing when a phone opens the dev server over plain http. */
+function createId(prefix: string, now: Date): string {
+  return `${prefix}-${now.getTime().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 }
 
 /** Lets completed tasks leave their old place. Call it when a page with task lists is hidden. */

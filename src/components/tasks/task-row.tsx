@@ -1,8 +1,9 @@
 "use client";
 
-import { CheckIcon, ExclamationCircleIcon, FlagIcon } from "@heroicons/react/16/solid";
+import { ExclamationCircleIcon, FlagIcon } from "@heroicons/react/16/solid";
 import { useState, type ChangeEvent } from "react";
 import { flushSync } from "react-dom";
+import { Checkbox } from "@/components/ui/checkbox";
 import { useTaskDetails } from "@/hooks/use-task-details";
 import { formatDue, formatTime } from "@/lib/dates";
 import { courses } from "@/lib/sample-data";
@@ -60,18 +61,7 @@ export function TaskRow({ task, now, timeOnly = false }: TaskRowProps) {
         {/* Above the button below, which covers the whole row. */}
         <label className="relative z-10 flex size-11 shrink-0 cursor-pointer items-center justify-center">
           <span className="sr-only">Mark &quot;{task.title}&quot; as done</span>
-          <span className="done-check flex size-5 items-center justify-center">
-            <input
-              type="checkbox"
-              checked={isDone}
-              onChange={handleDoneChange}
-              className="peer size-5 cursor-pointer appearance-none rounded-sm border-2 border-border-strong bg-surface transition-colors checked:border-success checked:bg-success hover:not-checked:bg-surface-muted"
-            />
-            <CheckIcon
-              className="done-tick pointer-events-none absolute hidden size-4 text-success-foreground peer-checked:block"
-              aria-hidden="true"
-            />
-          </span>
+          <Checkbox checked={isDone} onChange={handleDoneChange} />
         </label>
 
         <div className="flex min-w-0 flex-1 flex-col gap-1 py-2.5 pl-1 @min-[25rem]:flex-row @min-[25rem]:justify-between @min-[25rem]:gap-4">

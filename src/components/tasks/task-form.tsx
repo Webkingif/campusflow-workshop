@@ -1,8 +1,8 @@
 "use client";
 
-import { ExclamationCircleIcon } from "@heroicons/react/16/solid";
-import { useId, useRef, useState, type ReactNode, type SubmitEvent } from "react";
+import { useId, useRef, useState, type SubmitEvent } from "react";
 import { flushSync } from "react-dom";
+import { Field, getErrorProps } from "@/components/ui/field";
 import { controlStyles, Select } from "@/components/ui/select";
 import { announce } from "@/lib/announcer";
 import { courses } from "@/lib/sample-data";
@@ -60,12 +60,6 @@ export function TaskForm({ initialValues, submitLabel, onSubmit, onCancel }: Tas
     control.focus();
   }
 
-  function errorProps(name: keyof TaskFormValues) {
-    return errors[name]
-      ? { "aria-invalid": true, "aria-describedby": `${id}-${name}-error` }
-      : undefined;
-  }
-
   return (
     // noValidate: our own messages replace the browser's.
     <form ref={formRef} noValidate onSubmit={handleSubmit} className="flex flex-col gap-5">
@@ -79,7 +73,7 @@ export function TaskForm({ initialValues, submitLabel, onSubmit, onCancel }: Tas
           value={values.title}
           onChange={(event) => change({ title: event.target.value })}
           className={controlStyles}
-          {...errorProps("title")}
+          {...getErrorProps(`${id}-title`, errors.title)}
         />
       </Field>
 
@@ -111,7 +105,7 @@ export function TaskForm({ initialValues, submitLabel, onSubmit, onCancel }: Tas
             value={values.due}
             onChange={(event) => change({ due: event.target.value })}
             className={cn(controlStyles, "scheme-light-dark tabular-nums")}
-            {...errorProps("due")}
+            {...getErrorProps(`${id}-due`, errors.due)}
           />
         </Field>
 
@@ -139,7 +133,7 @@ export function TaskForm({ initialValues, submitLabel, onSubmit, onCancel }: Tas
           value={values.notes}
           onChange={(event) => change({ notes: event.target.value })}
           className={cn(controlStyles, "resize-y")}
-          {...errorProps("notes")}
+          {...getErrorProps(`${id}-notes`, errors.notes)}
         />
       </Field>
 
@@ -156,34 +150,5 @@ export function TaskForm({ initialValues, submitLabel, onSubmit, onCancel }: Tas
         </button>
       </div>
     </form>
-  );
-}
-
-type FieldProps = {
-  /** The id of the control. Its error gets the same id with "-error" added. */
-  id: string;
-  label: string;
-  isOptional?: boolean;
-  error?: string;
-  children: ReactNode;
-};
-
-function Field({ id, label, isOptional = false, error, children }: FieldProps) {
-  return (
-    <div className="min-w-0">
-      <label htmlFor={id} className="mb-1.5 block font-medium">
-        {label}
-        {isOptional ? (
-          <span className="font-normal text-muted-foreground"> (optional)</span>
-        ) : null}
-      </label>
-      {children}
-      {error ? (
-        <p id={`${id}-error`} className="mt-1.5 flex items-start gap-1.5 text-sm text-danger">
-          <ExclamationCircleIcon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-          {error}
-        </p>
-      ) : null}
-    </div>
   );
 }

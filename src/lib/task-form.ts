@@ -40,13 +40,10 @@ export function toFormValues(task: Task): TaskFormValues {
 /** One message for each field with a problem. An empty object means the form is valid. */
 export function validateTaskForm(values: TaskFormValues): TaskFormErrors {
   const errors: TaskFormErrors = {};
-  const title = values.title.trim();
   const notes = values.notes.trim();
 
-  if (title === "") errors.title = "Enter a title";
-  else if (title.length > TITLE_MAX_LENGTH) {
-    errors.title = tooLong("title", title.length, TITLE_MAX_LENGTH);
-  }
+  const titleError = validateTitle(values.title, "title");
+  if (titleError) errors.title = titleError;
 
   if (values.due === "") errors.due = "Choose a due date and time";
   // Typing "25" as the year gives the year 25, which is a valid date but never what was meant.
@@ -70,6 +67,17 @@ export function toNewTask(values: TaskFormValues): NewTask {
     priority: values.priority,
     notes: values.notes.trim(),
   };
+}
+
+/** Subtasks follow the same rules as task titles. Undefined means the title is valid. */
+export function validateSubtaskTitle(title: string): string | undefined {
+  return validateTitle(title, "subtask");
+}
+
+function validateTitle(value: string, field: string): string | undefined {
+  const { length } = value.trim();
+  if (length === 0) return `Enter a ${field}`;
+  if (length > TITLE_MAX_LENGTH) return tooLong(field, length, TITLE_MAX_LENGTH);
 }
 
 function tooLong(field: string, length: number, max: number): string {
