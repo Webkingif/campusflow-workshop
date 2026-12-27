@@ -5,7 +5,7 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 ## Now
 
 - **Phase:** stage 3, build the Today screen.
-- **Next step:** 3.8, task group component.
+- **Next step:** 3.9, Today page: header and today's tasks.
 
 ## Stages
 
@@ -14,7 +14,7 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 | Context files | | Done |
 | 1. Understand the starter | 1.1–1.2 | Done |
 | 2. Personalise the design | 2.1–2.5 | Done |
-| 3. Build the Today screen | 3.1–3.12b | In progress: 3.1–3.7 done |
+| 3. Build the Today screen | 3.1–3.12b | In progress: 3.1–3.8 done |
 | 4. Add a chosen feature | 4.1–4.10 | Not started |
 | 5. Review, debug, verify | 5.1–5.3 | Not started |
 | 6. Deploy and submit | 6.1–6.2 | Not started |
@@ -38,6 +38,7 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 | 2026-12-27 | 3.6 | Mobile top bar, bottom bar and floating Add button in `mobile-nav.tsx`, shared `brand.tsx`, `viewportFit: "cover"`. Add does nothing until 4.3. | `check` and `build` pass. Checked in the browser at 320 to 1280 px, including a simulated 34 px bottom safe area. Not tried on a real phone. |
 | 2026-12-27 | 3.7 | `TaskRow` in `src/components/tasks/task-row.tsx`. Its checkbox does nothing until 4.1. | `check` and `build` pass. All 12 sample tasks viewed on a throwaway page at 320, 375 and 1280 px, plus dark at 1280 px. |
 | 2026-12-27 | 3.6 again | Mobile navigation and Add buttons restyled with a retro button adapted from Uiverse | `check` and `build` pass. The 3.6 and 3.5 browser checks were run again, plus the pressed state. |
+| 2026-12-27 | 3.8 | `TaskGroup` in `src/components/tasks/task-group.tsx`, with `main`, `default` and `danger` title bars | `check` and `build` pass. Headings, counts and both empty cases checked on a throwaway page at 375 and 1280 px, plus dark at 1280 px. |
 
 ## Decisions
 
