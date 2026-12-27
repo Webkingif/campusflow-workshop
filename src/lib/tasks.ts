@@ -2,20 +2,27 @@ import { addDays, isSameDay, startOfDay } from "@/lib/dates";
 import type { Task } from "@/types";
 
 export type TaskGroups = {
-  /** Open, and the due time has passed (including earlier today). */
+  /** The due time has passed (including earlier today). */
   overdue: Task[];
-  /** Open and due later today. */
+  /** Due later today. */
   today: Task[];
-  /** Open and due from tomorrow up to seven days ahead. */
+  /** Due from tomorrow up to seven days ahead. */
   thisWeek: Task[];
-  /** Open and due after that. */
+  /** Due after that. */
   later: Task[];
   /** Completed today, whenever it was due. */
   completedToday: Task[];
 };
 
-/** Tasks completed before today are left out. Each group is sorted by due date, soonest first. */
-export function groupTasks(tasks: Task[], now: Date): TaskGroups {
+/**
+ * Sorts tasks into groups, each by due date with the soonest first. The first four groups hold open
+ * tasks, plus completed ones in `keptIds`, which are in `completedToday` as well.
+ */
+export function groupTasks(
+  tasks: Task[],
+  now: Date,
+  keptIds: ReadonlySet<string> = new Set(),
+): TaskGroups {
   const groups: TaskGroups = {
     overdue: [],
     today: [],
@@ -32,9 +39,14 @@ export function groupTasks(tasks: Task[], now: Date): TaskGroups {
     .sort((a, b) => a.due.getTime() - b.due.getTime());
 
   for (const { task, due } of byDue) {
-    if (task.completedAt !== null) {
-      if (isSameDay(new Date(task.completedAt), now)) groups.completedToday.push(task);
-    } else if (due < now) {
+    const completedAt = task.completedAt === null ? null : new Date(task.completedAt);
+    if (completedAt) {
+      if (isSameDay(completedAt, now)) groups.completedToday.push(task);
+      if (!keptIds.has(task.id)) continue;
+    }
+
+    // A completed task can't become overdue later on.
+    if (due < (completedAt ?? now)) {
       groups.overdue.push(task);
     } else if (due < tomorrow) {
       groups.today.push(task);
@@ -46,6 +58,10 @@ export function groupTasks(tasks: Task[], now: Date): TaskGroups {
   }
 
   return groups;
+}
+
+export function countOpen(tasks: Task[]): number {
+  return tasks.filter((task) => task.completedAt === null).length;
 }
 
 export type TaskDay = {

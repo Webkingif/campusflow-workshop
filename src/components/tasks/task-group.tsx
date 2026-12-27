@@ -3,6 +3,7 @@
 import { ChevronDownIcon } from "@heroicons/react/20/solid";
 import { useId, useState, type ComponentType, type SVGProps } from "react";
 import { cn } from "@/lib/utils";
+import { countOpen } from "@/lib/tasks";
 import type { Task } from "@/types";
 import { TaskRow } from "./task-row";
 
@@ -22,6 +23,8 @@ type TaskGroupProps = {
   emptyText?: string;
   /** Shows only due times, for groups that are named after a day. */
   timeOnly?: boolean;
+  /** Counts completed tasks too. Otherwise the number shows open tasks only. */
+  countsCompleted?: boolean;
   /** Starts closed. The tab becomes a button that opens and closes the folder. */
   collapsible?: boolean;
 };
@@ -45,6 +48,7 @@ export function TaskGroup({
   tone = "sky",
   emptyText,
   timeOnly,
+  countsCompleted = false,
   collapsible = false,
 }: TaskGroupProps) {
   const [isOpen, setIsOpen] = useState(!collapsible);
@@ -55,10 +59,14 @@ export function TaskGroup({
 
   if (isEmpty && !emptyText) return null;
 
+  const countValue = countsCompleted ? tasks.length : countOpen(tasks);
   const count = (
     <span className="min-w-6 shrink-0 rounded-full bg-surface px-1.5 text-center text-sm leading-6 font-medium tabular-nums">
-      {tasks.length}
-      <span className="sr-only">{tasks.length === 1 ? " task" : " tasks"}</span>
+      {countValue}
+      <span className="sr-only">
+        {countsCompleted ? null : " open"}
+        {countValue === 1 ? " task" : " tasks"}
+      </span>
     </span>
   );
 

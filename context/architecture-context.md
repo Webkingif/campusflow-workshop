@@ -48,7 +48,9 @@ Overdue, today, progress and counts are calculated from tasks when needed, never
 | State | Lives in | Read with |
 | --- | --- | --- |
 | Tasks | `src/lib/task-store.ts` | `useSyncExternalStore`, through `src/hooks/use-tasks.ts` |
-| Selected task, open form | UI context in the app shell (*planned*, 3.12a, 4.3) | a context hook |
+| Tasks completed during this page visit (`keptIds`) | The task store. A page with task lists calls `releaseKeptTasks` when it is hidden. | `useTasks` |
+| Selected task | UI context in the app shell | `useTaskDetails` |
+| Open form | UI context in the app shell (*planned*, 4.3) | a context hook |
 | Form fields, toggles | The component that owns them | `useState` |
 
 Components change tasks only through store actions such as `setTaskDone`. They never edit the task list directly.

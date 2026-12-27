@@ -1,10 +1,12 @@
 "use client";
 
 import { ExclamationCircleIcon } from "@heroicons/react/20/solid";
+import { useLayoutEffect } from "react";
 import { TaskGroup } from "@/components/tasks/task-group";
 import { useTasks } from "@/hooks/use-tasks";
 import { formatLongDate, formatShortDate, getDayPeriod } from "@/lib/dates";
-import { groupByDay, groupTasks, summariseToday } from "@/lib/tasks";
+import { releaseKeptTasks } from "@/lib/task-store";
+import { countOpen, groupByDay, groupTasks, summariseToday } from "@/lib/tasks";
 import { CampusScene } from "./campus-scene";
 import { NextClassCard } from "./next-class-card";
 import { TodayLayout } from "./today-layout";
@@ -13,10 +15,13 @@ import { TodaySkeleton } from "./today-skeleton";
 export function TodayView() {
   const state = useTasks();
 
+  // Visited pages stay mounted but hidden. The cleanup runs when this one is hidden.
+  useLayoutEffect(() => releaseKeptTasks, []);
+
   if (state.status === "loading") return <TodaySkeleton />;
 
-  const { tasks, now } = state;
-  const groups = groupTasks(tasks, now);
+  const { tasks, now, keptIds } = state;
+  const groups = groupTasks(tasks, now, keptIds);
   const period = getDayPeriod(now);
 
   return (
@@ -27,7 +32,7 @@ export function TodayView() {
           <header>
             <h1>{formatLongDate(now)}</h1>
             <p className="mt-1 text-muted-foreground">
-              Good {period}. {summariseToday(groups.today.length, groups.overdue.length)}
+              Good {period}. {summariseToday(countOpen(groups.today), countOpen(groups.overdue))}
             </p>
           </header>
           <TaskGroup
@@ -73,6 +78,7 @@ export function TodayView() {
         tone="mint"
         tasks={groups.completedToday}
         now={now}
+        countsCompleted
         collapsible
       />
     </TodayLayout>

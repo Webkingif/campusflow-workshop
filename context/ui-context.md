@@ -54,6 +54,7 @@ Text on these colours is always `foreground`.
 | --- | --- | --- | --- |
 | `surface` | `#FFFFFF` | `#262935` | Cards, sidebar, bars, lists, inputs |
 | `surface-muted` | `#F1F2F8` | `#333746` | Hover and selected rows |
+| `surface-done` | `#E6E8F1` | `#1D202A` | Completed task rows |
 | `border` | `#DDDFEB` | `#434858` | Dividers, decorative only |
 | `border-strong` | `#767C9C` | `#959BB4` | Outlines of checkboxes and inputs |
 | `foreground` | `#1F2440` | `#F2F1F8` | Main text |
@@ -82,7 +83,7 @@ Use them for dots, left edges and tints only, never for text. Set `data-course`,
 
 ### Contrast
 
-Calculated with the WCAG formula. "Backgrounds" means all five section backgrounds, `surface` and `surface-muted`. Re-check any value you change.
+Calculated with the WCAG formula. "Backgrounds" means all five section backgrounds, `surface` and `surface-muted`. On `surface-done`, text is at least 5.29:1 and the focus ring 5.51:1. Re-check any value you change.
 
 | Pairs | Needed | Lowest, light | Lowest, dark |
 | --- | --- | --- | --- |
@@ -132,12 +133,12 @@ Both are open-licence (OFL) fonts, loaded with `next/font/google`. Rubik's sligh
 
 | Component | Rules |
 | --- | --- |
-| **Folder** (`TaskGroup`) | A tab with the title and a count pill, then a coloured body with a white list inside. Set the colour with `tone`. With `collapsible`, the whole tab is a button with a chevron, and a closed folder keeps a thin coloured edge. |
+| **Folder** (`TaskGroup`) | A tab with the title and a count pill (open tasks only, except in Completed today), then a coloured body with a white list inside. Set the colour with `tone`. With `collapsible`, the whole tab is a button with a chevron, and a closed folder keeps a thin coloured edge. |
 | **Campus scene** (`CampusScene`) | Pixel art for the Today page: morning before 12, afternoon before 18, then evening. Decorative, still, and hidden from screen readers. Use it once. |
 | **Main button** | `key-button`: solid `primary` with a darker lower edge that presses down. One per screen area. |
 | **Other buttons** | `surface` or transparent, `md` radius, `surface-muted` on hover. No edge. |
 | **Checkbox** | 20 px rounded square in a 44 px hit area. When done it fills with `success` and shows a tick. |
-| **Task row** | Rows divided by `border`. The whole row except the checkbox opens the details, and a second click closes them. Selected: `surface-muted` with a 2 px `primary` bar on the left. |
+| **Task row** | Rows divided by `border`. The whole row except the checkbox opens the details, and a second click closes them. Selected: `surface-muted` with a 2 px `primary` bar on the left. Completed: `surface-done` with a line through the title, in the same place until the student leaves the page. |
 | **Task details** (`TaskDetails`) | Course name chip, title, "Mark complete" or "Reopen", label and value list, notes, then subtasks. The title takes focus, and the close button is the next Tab stop. |
 | **Course chip** | Pill in the course tint with a dot and the course code. Without a course it is grey and says "No course". |
 | **Class block** | Course tint with a 3 px left edge in the course colour. Normal text colour. |
@@ -161,7 +162,7 @@ The student allows components from [Uiverse](https://uiverse.io/) as well as Ace
 
 ## Motion
 
-Short and functional: 100–200 ms, only in response to an action. Buttons press down, the background fades between sections, and panels and dialogs fade or slide briefly. With `prefers-reduced-motion`, changes are instant.
+Short and functional: 100–200 ms, only in response to an action. Buttons press down, the background fades between sections, and panels and dialogs fade or slide briefly. Completing a task is the one longer moment, about 400 ms: the checkbox pops while its tick is drawn, then the row darkens and the line crosses the title. With `prefers-reduced-motion`, changes are instant.
 
 ## Words
 

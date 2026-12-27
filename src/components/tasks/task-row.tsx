@@ -1,7 +1,7 @@
 "use client";
 
 import { CheckIcon, ExclamationCircleIcon, FlagIcon } from "@heroicons/react/16/solid";
-import type { ChangeEvent } from "react";
+import { useState, type ChangeEvent } from "react";
 import { flushSync } from "react-dom";
 import { useTaskDetails } from "@/hooks/use-task-details";
 import { formatDue, formatTime } from "@/lib/dates";
@@ -25,6 +25,8 @@ export function TaskRow({ task, now, timeOnly = false }: TaskRowProps) {
   const course = courses.find(({ id }) => id === task.courseId);
   const progress = subtaskProgress(task);
   const isDone = task.completedAt !== null;
+  // Only animate a change that happens here, not a row that appears already completed.
+  const [startedDone] = useState(isDone);
   const isOverdue = !isDone && new Date(task.due) < now;
 
   function handleDoneChange(event: ChangeEvent<HTMLInputElement>) {
@@ -50,22 +52,26 @@ export function TaskRow({ task, now, timeOnly = false }: TaskRowProps) {
         className={cn(
           "relative flex items-start py-1 pr-3 pl-1 transition-colors has-[button:hover]:bg-surface-muted",
           isSelected &&
-            "bg-surface-muted before:absolute before:inset-y-0 before:left-0 before:w-0.5 before:bg-primary",
+            "bg-surface-muted [--row-before:var(--cf-surface-muted)] before:absolute before:inset-y-0 before:left-0 before:w-0.5 before:bg-primary",
+          isDone && "bg-surface-done",
+          isDone && !startedDone && "just-done",
         )}
       >
         {/* Above the button below, which covers the whole row. */}
         <label className="relative z-10 flex size-11 shrink-0 cursor-pointer items-center justify-center">
           <span className="sr-only">Mark &quot;{task.title}&quot; as done</span>
-          <input
-            type="checkbox"
-            checked={isDone}
-            onChange={handleDoneChange}
-            className="peer size-5 cursor-pointer appearance-none rounded-sm border-2 border-border-strong bg-surface transition-colors checked:border-success checked:bg-success hover:not-checked:bg-surface-muted"
-          />
-          <CheckIcon
-            className="pointer-events-none absolute hidden size-4 text-success-foreground peer-checked:block"
-            aria-hidden="true"
-          />
+          <span className="done-check flex size-5 items-center justify-center">
+            <input
+              type="checkbox"
+              checked={isDone}
+              onChange={handleDoneChange}
+              className="peer size-5 cursor-pointer appearance-none rounded-sm border-2 border-border-strong bg-surface transition-colors checked:border-success checked:bg-success hover:not-checked:bg-surface-muted"
+            />
+            <CheckIcon
+              className="done-tick pointer-events-none absolute hidden size-4 text-success-foreground peer-checked:block"
+              aria-hidden="true"
+            />
+          </span>
         </label>
 
         <div className="flex min-w-0 flex-1 flex-col gap-1 py-2.5 pl-1 @min-[25rem]:flex-row @min-[25rem]:justify-between @min-[25rem]:gap-4">
@@ -79,7 +85,9 @@ export function TaskRow({ task, now, timeOnly = false }: TaskRowProps) {
               }
               className="block cursor-pointer text-left font-medium outline-none after:absolute after:inset-0 focus-visible:after:rounded-lg focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-focus"
             >
-              <span className="line-clamp-2 wrap-anywhere">{task.title}</span>
+              <span className="line-clamp-2 wrap-anywhere">
+                <span className={cn(isDone && "strike-line")}>{task.title}</span>
+              </span>
             </button>
             <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
               <span
