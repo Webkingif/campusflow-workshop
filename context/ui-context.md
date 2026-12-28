@@ -123,7 +123,7 @@ Both are open-licence (OFL) fonts, loaded with `next/font/google`. Rubik's sligh
 | --- | --- | --- |
 | Below 768 px | Top bar and bottom bar, floating Add button | Full-screen sheet |
 | 768–1023 px | 64 px icon rail | Full-screen sheet |
-| From 1024 px | 240 px sidebar | 420 px panel on the right |
+| From 1024 px | 240 px sidebar, or the 64 px rail when collapsed | 420 px panel on the right |
 
 - The Today list is at most about 720 px wide. From 1280 px, Next class sits in a 320 px column on the right.
 - Spacing uses a 4 px base: 12–16 px inside components, 24 px between folders, 16 px page edges on mobile and 32 px on desktop.
@@ -143,6 +143,7 @@ Both are open-licence (OFL) fonts, loaded with `next/font/google`. Rubik's sligh
 | **Course chip** | Pill in the course tint with a dot and the course code. Without a course it is grey and says "No course". |
 | **Class block** | Course tint with a 3 px left edge in the course colour. Normal text colour. |
 | **Week grid** (`WeekGrid`) | `surface` card, 80 px for each hour, `border` lines. Today has a `mint` heading with the word "Today" and a `surface-muted` column. Columns are at least 112 px, then the grid scrolls sideways. A 2 px `primary` line with a dot marks the current time. |
+| **Icon rail tooltip** (`useRailTooltip`) | Names the control under the mouse or with keyboard focus, to the right of the rail. `surface` with a `border-strong` outline and `shadow-overlay`. Escape hides it. |
 | **Course section** (`CourseSection`) | `surface` card with a 3 px left edge in the course colour. Title, code chip and "Add task", then weekly classes and next class side by side from 34 rem, then a `lilac` folder with the open tasks. |
 | **Day agenda** (`DayPicker`, `DayAgenda`) | Below 768 px, instead of the week grid. Seven day buttons, `primary` when selected, with a dot for today. Below, a `surface` card with class blocks and deadlines in time order. |
 | **Deadline** (`DeadlineButton`) | 44 px high, `surface` with a 1 px outline in the course colour (`course-outline`). Clock icon (a flag means high priority), time and title; when overdue, the warning icon and "Overdue" in `danger`. Shares the column with a class at the same time. |

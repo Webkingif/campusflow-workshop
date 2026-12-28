@@ -53,6 +53,7 @@ Overdue, today, progress and counts are calculated from tasks when needed, never
 | The open dialog: add, edit or delete | The same UI context. Open one with `openDialog({ type: "add" }, trigger)`. `TaskDialogs` renders it. | `useTaskDetails` |
 | Filters and sorting on `/tasks` | `TasksView`. They survive visiting another page, but not a reload. | `useState` |
 | Week, weekend and day choice on `/schedule` | `ScheduleView`. They survive visiting another page, but not a reload. | `useState` |
+| Collapsed sidebar | `Sidebar`. It survives visiting another page, but not a reload. | `useState` |
 | Current time | `useClock`, updated every minute while the page is visible. Also used for the next class on `/courses`. Task lists use the store's `now`. | module store with `useSyncExternalStore` |
 | Form fields, toggles | The component that owns them | `useState` |
 
