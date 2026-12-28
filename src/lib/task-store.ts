@@ -1,4 +1,5 @@
 import { announce } from "@/lib/announcer";
+import { isSameDay } from "@/lib/dates";
 import { createSampleTasks } from "@/lib/sample-data";
 import {
   loadTasks,
@@ -14,7 +15,7 @@ export type TaskState =
   | {
       status: "ready";
       tasks: Task[];
-      /** When the tasks last changed. Every page shares it, so they all group tasks the same way. */
+      /** The current time, to the minute. Every page shares it, so they all agree on what is overdue. */
       now: Date;
       /** Completed since the current page was opened. They keep their place in its lists. */
       keptIds: ReadonlySet<string>;
@@ -146,7 +147,6 @@ export function deleteTask(id: string) {
 export function setTaskDone(id: string, done: boolean) {
   if (state.status === "loading") return;
 
-  // Updating `now` too keeps the groups right when the app has been open since yesterday.
   const now = new Date();
   const completedAt = done ? now.toISOString() : null;
   const keptIds = new Set(state.keptIds);
@@ -193,6 +193,14 @@ function changeSubtasks(taskId: string, change: (subtasks: Subtask[]) => Subtask
 /** Not crypto.randomUUID: it is missing when a phone opens the dev server over plain http. */
 function createId(prefix: string, now: Date): string {
   return `${prefix}-${now.getTime().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+}
+
+/** Call it every minute. On a new day, tasks completed the day before leave their old place. */
+export function updateNow() {
+  if (state.status === "loading") return;
+  const now = new Date();
+  const keptIds = isSameDay(state.now, now) ? state.keptIds : new Set<string>();
+  setState({ ...state, now, keptIds });
 }
 
 /** Lets completed tasks leave their old place. Call it when a page with task lists is hidden. */

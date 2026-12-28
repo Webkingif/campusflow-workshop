@@ -3,7 +3,6 @@
 import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/20/solid";
 import { useState } from "react";
 import { Checkbox } from "@/components/ui/checkbox";
-import { useClock } from "@/hooks/use-clock";
 import { useTasks } from "@/hooks/use-tasks";
 import { announce } from "@/lib/announcer";
 import { addDays, formatDateRange, formatLongDate } from "@/lib/dates";
@@ -19,14 +18,13 @@ const buttonStyles =
 /** The week as a grid, or one day at a time below 768 px. The page around it supplies the title. */
 export function ScheduleView() {
   const state = useTasks();
-  const now = useClock();
   /** Weeks from the current one, so "This week" is still right after midnight on Sunday. */
   const [weekOffset, setWeekOffset] = useState(0);
   const [showsWeekend, setShowsWeekend] = useState(false);
   /** From 0 for Monday, for the phone view. Null follows today, also past midnight. */
   const [chosenDay, setChosenDay] = useState<number | null>(null);
 
-  if (state.status === "loading" || !now) {
+  if (state.status === "loading") {
     return (
       <>
         <p className="sr-only">Loading your schedule</p>
@@ -36,7 +34,7 @@ export function ScheduleView() {
     );
   }
 
-  const { tasks } = state;
+  const { tasks, now } = state;
   const getWeek = (offset: number) => getWeekDays(addDays(now, offset * 7));
   const getDays = (offset: number) => getWeek(offset).slice(0, showsWeekend ? 7 : 5);
   const week = getWeek(weekOffset);

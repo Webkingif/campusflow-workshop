@@ -54,7 +54,7 @@ Overdue, today, progress and counts are calculated from tasks when needed, never
 | Filters and sorting on `/tasks` | `TasksView`. They survive visiting another page, but not a reload. | `useState` |
 | Week, weekend and day choice on `/schedule` | `ScheduleView`. They survive visiting another page, but not a reload. | `useState` |
 | Collapsed sidebar | `Sidebar`. It survives visiting another page, but not a reload. | `useState` |
-| Current time | `useClock`, updated every minute while the page is visible. Also used for the next class on `/courses`. Task lists use the store's `now`. | module store with `useSyncExternalStore` |
+| Current time | `now` in the task store, the only clock. `TimeKeeper` in the app shell updates it every minute and when the tab becomes visible again. | task store |
 | Form fields, toggles | The component that owns them | `useState` |
 
 Components change tasks only through store actions such as `setTaskDone`. They never edit the task list directly.

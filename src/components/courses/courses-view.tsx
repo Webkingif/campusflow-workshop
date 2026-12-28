@@ -2,7 +2,6 @@
 
 import { useLayoutEffect } from "react";
 import { TaskGroup } from "@/components/tasks/task-group";
-import { useClock } from "@/hooks/use-clock";
 import { useTasks } from "@/hooks/use-tasks";
 import { classSessions, courses } from "@/lib/sample-data";
 import { getCourseSessions } from "@/lib/schedule";
@@ -13,12 +12,11 @@ import { CourseSection } from "./course-section";
 /** Every course with its open tasks. The page around it supplies the title. */
 export function CoursesView() {
   const state = useTasks();
-  const clock = useClock();
 
   // Visited pages stay mounted but hidden. The cleanup runs when this one is hidden.
   useLayoutEffect(() => releaseKeptTasks, []);
 
-  if (state.status === "loading" || !clock) {
+  if (state.status === "loading") {
     return (
       <>
         <p className="sr-only">Loading your courses</p>
@@ -41,7 +39,6 @@ export function CoursesView() {
           sessions={getCourseSessions(classSessions, course.id)}
           tasks={openTasks.filter(({ courseId }) => courseId === course.id)}
           now={now}
-          clock={clock}
         />
       ))}
       <TaskGroup

@@ -14,18 +14,15 @@ type CourseSectionProps = {
   sessions: ClassSession[];
   /** The open tasks of this course, soonest first. */
   tasks: Task[];
-  /** The same time as on the other pages with task lists. */
   now: Date;
-  /** The current time, for the next class. */
-  clock: Date;
 };
 
 /** One course: its classes, its next class and its open tasks. */
-export function CourseSection({ course, sessions, tasks, now, clock }: CourseSectionProps) {
+export function CourseSection({ course, sessions, tasks, now }: CourseSectionProps) {
   const { openDialog } = useTaskDetails();
   const titleId = useId();
-  const weekDays = getWeekDays(clock);
-  const [next] = getNextSessions(sessions, clock, 1);
+  const weekDays = getWeekDays(now);
+  const [next] = getNextSessions(sessions, now, 1);
 
   return (
     <section
@@ -80,7 +77,7 @@ export function CourseSection({ course, sessions, tasks, now, clock }: CourseSec
             <h3 className="font-semibold">Next class</h3>
             <div className="course-tint course-border mt-2 rounded-md border-l-3 px-3 py-2.5">
               <p className="tabular-nums">
-                {formatDay(next.start, clock)} · {formatTime(next.start)}–{formatTime(next.end)}
+                {formatDay(next.start, now)} · {formatTime(next.start)}–{formatTime(next.end)}
               </p>
               <p className="text-sm">
                 {sessionKindLabels[next.session.kind]} · {next.session.location}

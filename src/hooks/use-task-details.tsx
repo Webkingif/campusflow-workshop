@@ -112,7 +112,7 @@ export function TaskDetailsProvider({ children }: { children: ReactNode }) {
 }
 
 /** Focuses the first control that can take it, or the page title if they are all gone. */
-function focusFirst(controls: (HTMLElement | null)[]) {
+export function focusFirst(controls: (HTMLElement | null)[]) {
   // Visited pages stay in the document. Their titles are hidden, so they can't take focus.
   const titles = document.querySelectorAll<HTMLElement>("#main h1");
   titles.forEach((title) => title.setAttribute("tabindex", "-1"));

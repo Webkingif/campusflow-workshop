@@ -5,7 +5,7 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 ## Now
 
 - **Phase:** stage 4 is finished, stage 5 is next.
-- **Next step:** stage 5 (review, debug, verify), with the two Blocking items left from the 5.1 review (see Known issues).
+- **Next step:** stage 5 (review, debug, verify), with the last Blocking item left from the 5.1 review (see Known issues).
 
 ## Stages
 
@@ -58,6 +58,7 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 | 2026-12-28 | 4.9 | `CoursesView` and `CourseSection` in `src/components/courses/`. The add form can open with a course already chosen. `getOpenTasks` in `src/lib/tasks.ts`, `getCourseSessions` in `src/lib/schedule.ts`. | `check` and `build` pass. Every open task under the right course, the next class at several times, adding from each course, ticking, editing, moving to another course and deleting with focus checked at 320, 360, 375, 768, 1024 and 1440 px by mouse, touch and keyboard, in a mix of themes. Earlier checks from 3.12 on were run again. Not tried on a real phone or with a real screen reader. |
 | 2026-12-28 | 4.10 | The sidebar collapses to the icon rail from 1024 px. `useRailTooltip` in `src/hooks/` shows the names of its controls on hover and keyboard focus, also on tablets. | `check` and `build` pass. Both layouts, resizing, every tooltip by mouse and keyboard, Escape with the details open, a very short window and touch checked at 768, 1023, 1024 and 1440 px, in a mix of themes. Earlier checks from 3.12 on were run again. Not tried on a real tablet or with a real screen reader. |
 | 2026-12-28 | 5.1 | Review of everything since the starter commit: 3 Blocking, 5 Should fix and 6 Polish items. First Blocking fix: open tabs no longer overwrite each other. `changeTasks` in the store starts from the saved tasks, and `watchSavedTasks` in `src/lib/task-storage.ts` shows changes from other tabs. | `check` and `build` pass. Adding, ticking, editing and deleting in two tabs, also when a tab misses the browser's message, full storage, and damaged and cleared data checked at 375 and 1280 px. Earlier checks from 3.12 on were run again. Not tried on a real phone. |
+| 2026-12-28 | 5.1 | Second Blocking fix: the date, greeting, folders and "Overdue" stay right in a tab that stays open. `TimeKeeper` in the app shell calls `updateNow` in the store every minute and when the tab becomes visible again. It replaces `useClock`, so every page shares one time. On a new day, tasks ticked the day before leave their old folder. | `check` and `build` pass. A task becoming overdue, midnight, waking after 14 hours, the next class, and keeping focus and typed text checked with a simulated clock on Today, Tasks, Schedule and Courses, Today also at 375 px. Earlier checks from 3.12 on were run again. Not tried on a real phone. |
 
 ## Decisions
 
@@ -84,4 +85,3 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 - If another tab deletes a task while its edit form is open, the form closes and the typed text is lost.
 - The sample tasks keep the dates of the first visit, so they become overdue.
 - `ModalTitle` in `src/components/ui/animated-modal.tsx` still uses `font-display font-semibold text-xl`, which would give small, faked-bold pixel text. Nothing uses it yet. Change it to semibold Rubik before using the modal.
-- Blocking, from the 5.1 review: the store reads the clock when the app loads and when a task is added, completed or reopened. A tab left open overnight keeps yesterday's groups and date until one of those happens.
