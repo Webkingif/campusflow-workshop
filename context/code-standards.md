@@ -35,7 +35,7 @@ The rules that matter most while building. Full conventions: `.claude/skills/cam
 - Merge conditional classes with `cn()` from `@/lib/utils`.
 - **Write full class names.** A class built from a string, such as `` `bg-course-${n}` ``, renders nothing and gives no error. Use the `data-course` attribute for course colours.
 - An unknown token also fails silently. If a colour doesn't appear, check that it is exposed in `@theme inline`.
-- Reuse the shared bevel and window styles from `ui-context.md`. Don't rewrite the shadows in each component.
+- Reuse the shared `key-button`, `folder-tab` and `course-*` utilities in `globals.css`. Don't rewrite them in each component.
 - Inline `style` only for values that are truly dynamic, such as a class block's position on the schedule.
 
 ## Accessibility
@@ -48,7 +48,7 @@ The rules that matter most while building. Full conventions: `.claude/skills/cam
 
 ## Dates
 
-Use the helpers in `src/lib/dates.ts` (created in step 3.2), with the `en-GB` locale and 24-hour times. Pass `now` in as an argument.
+Use the helpers in `src/lib/dates.ts`, with the `en-GB` locale and 24-hour times. Pass `now` in as an argument.
 
 ## Checks
 

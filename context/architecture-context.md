@@ -14,11 +14,11 @@ Everything runs in the browser. Pages are prerendered, and there is no server-si
 
 | Path | Holds | May import from |
 | --- | --- | --- |
-| `src/types/` | Domain types: `Course`, `Task`, `ClassSession` (*planned*, 3.1) | nothing |
+| `src/types/` | Domain types: `Course`, `Task`, `ClassSession` | nothing |
 | `src/lib/` | Pure helpers, sample data and the task store. No React. | `types` |
-| `src/hooks/` | Reusable client hooks | `lib`, `types` |
+| `src/hooks/` | Reusable client hooks, and the task details context (`use-task-details.tsx`) | `lib`, `types` |
 | `src/components/ui/` | Design primitives. No task or course logic. | `lib/utils`, `hooks` |
-| `src/components/<feature>/` | Feature components: `app-shell`, `tasks` and others (*planned*, 3.4 onwards) | `ui`, `hooks`, `lib`, `types` |
+| `src/components/<feature>/` | Feature components: `app-shell`, `courses`, `schedule`, `tasks` and `today` now, others *planned* | `ui`, `hooks`, `lib`, `types` |
 | `src/app/` | Routes, layout, metadata, `globals.css` | everything above |
 
 Follow the last column when importing. `lib` never imports from `components`.
@@ -28,18 +28,18 @@ Follow the last column when importing. `lib` never imports from `components`.
 | Route | Page | Built in |
 | --- | --- | --- |
 | `/` | Today | 3.9–3.11 |
-| `/tasks` | All tasks, filters | placeholder 3.4, full 4.7 |
-| `/schedule` | Weekly schedule | placeholder 3.4, full 4.8 |
-| `/courses` | Courses | placeholder 3.4, full 4.9 |
-| `/settings` | Settings | placeholder 3.4 |
+| `/tasks` | All tasks, filters | 4.7 |
+| `/schedule` | Weekly schedule | full (4.8a–c): week grid from 768 px, one day at a time below |
+| `/courses` | Courses | full (4.9) |
+| `/settings` | Settings | placeholder now |
 
-## Data model (*planned*, 3.1)
+## Data model
 
 - **Course**: `id`, `code`, `title`, `color` (1 to 8)
 - **Task**: `id`, `title`, `courseId` (or null), `due` (ISO string), `priority` (`low`, `medium`, `high`), `notes`, `subtasks`, `completedAt` (ISO string or null)
 - **ClassSession**: `id`, `courseId`, `weekday` (1 = Monday to 7 = Sunday), `start`, `end` (`HH:MM`), `location`, `kind` (`lecture`, `lab`, `tutorial`)
 
-Courses and class sessions are fixed sample data. Only tasks change.
+Courses and class sessions are fixed sample data in `src/lib/sample-data.ts`. Only tasks change.
 
 Overdue, today, progress and counts are calculated from tasks when needed, never stored.
 
@@ -47,24 +47,34 @@ Overdue, today, progress and counts are calculated from tasks when needed, never
 
 | State | Lives in | Read with |
 | --- | --- | --- |
-| Tasks | `src/lib/task-store.ts` (*planned*, 3.3) | `useSyncExternalStore`, through `src/hooks/use-tasks.ts` |
-| Selected task, open form | UI context in the app shell (*planned*, 3.12a, 4.3) | a context hook |
+| Tasks | `src/lib/task-store.ts` | `useSyncExternalStore`, through `src/hooks/use-tasks.ts` |
+| Tasks completed during this page visit (`keptIds`) | The task store. A page with task lists calls `releaseKeptTasks` when it is hidden. | `useTasks` |
+| Selected task | UI context in the app shell | `useTaskDetails` |
+| The open dialog: add, edit or delete | The same UI context. Open one with `openDialog({ type: "add" }, trigger)`. `TaskDialogs` renders it. | `useTaskDetails` |
+| Filters and sorting on `/tasks` | `TasksView`. They survive visiting another page, but not a reload. | `useState` |
+| Week, weekend and day choice on `/schedule` | `ScheduleView`. They survive visiting another page, but not a reload. | `useState` |
+| Collapsed sidebar | `Sidebar`. It survives visiting another page, but not a reload. | `useState` |
+| Current time | `now` in the task store, the only clock. `TimeKeeper` in the app shell updates it every minute and when the tab becomes visible again. | task store |
 | Form fields, toggles | The component that owns them | `useState` |
 
 Components change tasks only through store actions such as `setTaskDone`. They never edit the task list directly.
 
 ## Storage
 
-Until step 4.6, tasks live in memory and reset on reload.
-
-From step 4.6, tasks are saved to `localStorage`:
+Tasks are saved in the browser with `localStorage`:
 
 - Key `campusflow:v1`, value `{ version: 1, tasks: [...] }`
 - Written after every change. The first visit saves the sample tasks.
 - Validated on load. If the data is corrupt or storage is unavailable, use the sample tasks and show a non-blocking notice.
 - Corrupt data is not overwritten until the user makes a change.
 
-Only the task store touches `localStorage`.
+- One bad task makes the whole list count as damaged, so no task goes missing silently.
+- If a later save fails, the change stays on screen and a notice says so. `StorageNotice` in the app shell shows every notice.
+- Open tabs stay in step. `changeTasks` reads the saved tasks again before each change, so a tab never overwrites what another one saved, and `watchSavedTasks` shows changes from other tabs. After a failed save, a tab keeps its own newer tasks until saving works again, and then replaces the saved ones.
+
+Only `src/lib/task-storage.ts` touches `localStorage`, and only the task store uses it. Actions change tasks with `changeTasks`, which saves them.
+
+Changes go through functions exported by the task store, such as `setTaskDone(id, done)`. They announce themselves with `announceChange()`, which adds a sentence if saving failed, except `addTask`, `updateTask` and `deleteTask`, which their dialogs announce once they have closed. Each modal dialog needs its own `<LiveRegion />`, because it hides the one in the app shell.
 
 ## Invariants
 
@@ -73,5 +83,6 @@ Only the task store touches `localStorage`.
 3. The store's server snapshot is the constant `{ status: "loading" }`. Every page that reads tasks handles the loading state.
 4. Visited pages stay mounted but hidden. Anything that must reset on leaving a page is cleared in a `useLayoutEffect` cleanup, not on mount.
 5. There is one `<main id="main">`, in the app shell. Pages don't render their own.
-6. Task details render in the app shell, so any page can open them.
-7. No new dependency without a pinned version and a reason in `docs/TECH_STACK.md`.
+6. Task details and the task dialogs render in the app shell, so any page can open them with `useTaskDetails()`. All of them close when the route changes.
+7. Form values are checked by `validateTaskForm` in `src/lib/task-form.ts` before they reach the store.
+8. No new dependency without a pinned version and a reason in `docs/TECH_STACK.md`.

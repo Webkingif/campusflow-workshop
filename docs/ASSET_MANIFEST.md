@@ -31,6 +31,12 @@ Legibility was checked at 64, 32 and 16 px on white and on `#0E1526`.
 | `pattern-dot-grid.svg` | SVG 24×24 tile, 0.2 KB, `aria-hidden` | Original, hand-authored | Project-owned | Subtle repeating background (`background-image`) behind onboarding and empty states |
 | `background-flow-lines.svg` | SVG 1600×900, 21 KB, `aria-hidden` | Original, generated from layered sine curves (Python) to echo the "flow" in the name | Project-owned | Low-opacity decorative backdrop for non-working surfaces |
 
+## Artwork drawn in code
+
+| Artwork | Where | Source | Licence | Use |
+| --- | --- | --- | --- | --- |
+| Pixel campus (morning, afternoon, evening) | `src/components/today/campus-scene.tsx` | Original, drawn as code for this project | Project-owned | Decorative banner on the Today page |
+
 ## Icons (`public/assets/icons/`)
 
 Intentionally empty. Interface icons come from `@heroicons/react` (MIT, Tailwind Labs) as React components, so no SVG files are copied. Add a file here only for a custom icon that Heroicons lacks, and log it in this manifest.
@@ -38,8 +44,8 @@ Intentionally empty. Interface icons come from `@heroicons/react` (MIT, Tailwind
 ## Fonts
 
 Loaded at build time through `next/font/google` and self-hosted by Next.js. No font files are committed.
-- Figtree: SIL OFL 1.1, © The Figtree Project Authors (https://github.com/erikdkennedy/figtree)
-- Bricolage Grotesque: SIL OFL 1.1, © The Bricolage Grotesque Project Authors
+- Rubik: SIL OFL 1.1, © The Rubik Project Authors (https://github.com/googlefonts/rubik)
+- Jersey 15: SIL OFL 1.1, © The Soft Type Project Authors (https://github.com/scfried/soft-type-jersey)
 
 ## Stock photography: not collected (blocked)
 

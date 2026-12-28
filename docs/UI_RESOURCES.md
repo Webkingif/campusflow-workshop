@@ -30,6 +30,14 @@ From https://ui.aceternity.com/licence and `llms-full.txt` (read 2026-12-18): fr
 | Bento Grid | `bento-grid.tsx` | https://ui.aceternity.com/components/bento-grid (registry `bento-grid.json`) | `@tabler/icons-react` (example icons only) | Project tokens instead of raw neutrals; Tabler removed (Heroicons via `icon` prop); decorative hover shift removed; configurable heading element; native div props passed through. | Lint ✓ typecheck ✓ build ✓ rendered ✓ |
 | Animated Modal | `animated-modal.tsx` (+ `src/hooks/use-outside-click.ts`) | https://ui.aceternity.com/components/animated-modal (registry `animated-modal.json`) | `motion` | `role="dialog"`, `aria-modal`, `aria-labelledby` via new `ModalTitle`; Escape closes; focus moves in and returns to the trigger; labelled close `<button>` with Heroicons `XMarkIcon`; 3D rotate entrance replaced by a short scale/fade; reduced-motion support; scroll lock restores the previous value; optional controlled `open`; typed `useOutsideClick` for React 19. | Lint ✓ typecheck ✓ build ✓. Browser-tested open, focus, Escape, focus return and close button; no console errors. |
 
+### From Uiverse
+
+[Uiverse](https://uiverse.io/) components are MIT licensed (Copyright © 2023 Uiverse.io, [licence](https://github.com/uiverse-io/galaxy/blob/main/LICENSE)). The site blocks automated access, so browse its official archive, [uiverse-io/galaxy](https://github.com/uiverse-io/galaxy). Rules for using them are in `context/ui-context.md`.
+
+| Component | Where | Source | Adaptations |
+| --- | --- | --- | --- |
+| Retro press button by TanimMahbub | `key-button` utility in `src/app/globals.css`, used by the Add buttons | [selfish-goat-90](https://github.com/uiverse-io/galaxy/blob/main/Buttons/TanimMahbub_selfish-goat-90.html) | Project tokens and fonts; thinner lower edge; dark outline removed |
+
 These are primitives only. In the instructor reference (Prompts 04–07), modal surfaces (mobile task sheet, task form, confirmations) use a **native `<dialog>` wrapper** (`src/components/ui/dialog.tsx` in `campusflow-reference`). It gives top-layer rendering, an inert background, focus containment and Escape-to-close from the platform. The bottom-bar active pill uses `motion`'s `layoutId`. Students may use either the adapted Animated Modal or a native `<dialog>`; both must meet the dialog rules in the `campusflow-ui-review` checklist.
 
 ## Approved for later prompts (inspected, not yet added)

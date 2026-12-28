@@ -1,34 +1,127 @@
 @import "tailwindcss";
 
 /*
- * CampusFlow — PROVISIONAL theme tokens.
+ * CampusFlow theme tokens.
  *
- * These values come from the infrastructure research (see docs/DESIGN_GUIDELINES.md)
- * and the logo palette. They are intentionally minimal. Prompt 02 (design system)
- * finalises the full token set; do not scatter raw hex values through components —
- * extend these tokens instead.
+ * Values, roles and contrast rules are documented in context/ui-context.md.
+ * Do not scatter raw hex values through components; extend these tokens instead.
  */
 :root {
-  --cf-ink: #172340; /* brand ink (logo tile, primary text) */
-  --cf-highlight: #f7c548; /* highlighter accent (logo check) — decorative, not for text */
-  --cf-background: #f6f7fb;
-  --cf-surface: #ffffff;
-  --cf-surface-muted: #eef1f7;
-  --cf-border: #d5dae6;
-  --cf-foreground: #172340;
-  --cf-muted-foreground: #5b6478;
-  --cf-focus: #2f5bea;
+  /* Brand: used by the logo and the starter's modal */
+  --cf-ink: #172340;
+  --cf-highlight: #f7c548; /* decorative only, never text on light backgrounds */
+
+  --cf-background: #fbf3dc; /* the page canvas; each section sets its own below */
+  --cf-surface: #ffffff; /* cards, bars, lists, inputs */
+  --cf-surface-muted: #f1f2f8; /* hover, selected */
+  --cf-surface-done: #e6e8f1; /* completed task rows */
+  --cf-border: #dddfeb; /* decorative dividers only */
+  --cf-border-strong: #767c9c; /* outlines of controls */
+
+  --cf-foreground: #1f2440;
+  --cf-muted-foreground: #51567a;
+
+  --cf-primary: #2d3480;
+  --cf-primary-hover: #232968;
+  --cf-primary-foreground: #ffffff;
+  --cf-primary-edge: #171b45; /* the lower edge of key-button */
+  --cf-focus: #2f4bd8;
+
+  /* Folder and section colours. Text on them is always foreground. */
+  --cf-sun: #ffd978;
+  --cf-sky: #a9d3f7;
+  --cf-mint: #9fe0c6;
+  --cf-lilac: #cbbdf5;
+  --cf-rose: #f6b8ca;
+  --cf-coral: #ffb4a3;
+
+  /* Status: always paired with text or an icon */
+  --cf-danger: #a82a22;
+  --cf-danger-soft: #fde9e5;
+  --cf-warning: #7a4b00;
+  --cf-success: #1b6b4a;
+  --cf-success-foreground: #ffffff;
+
+  /* Courses: markers, left edges and tints only, never text */
+  --cf-course-1: #1d5fc4;
+  --cf-course-2: #b23a0a;
+  --cf-course-3: #0b7358;
+  --cf-course-4: #7a35bd;
+  --cf-course-5: #a81f52;
+  --cf-course-6: #855000;
+  --cf-course-7: #0b6478;
+  --cf-course-8: #43700d;
+  --cf-course-tint: 12%;
+}
+
+/* Each section of the app has its own canvas colour. SectionMarker sets data-section. */
+:root:has([data-section="tasks"]) {
+  --cf-background: #e7f1fb;
+}
+:root:has([data-section="schedule"]) {
+  --cf-background: #e3f4ec;
+}
+:root:has([data-section="courses"]) {
+  --cf-background: #f0ecfb;
+}
+:root:has([data-section="settings"]) {
+  --cf-background: #faeaef;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --cf-background: #0e1526;
-    --cf-surface: #151e33;
-    --cf-surface-muted: #1c2740;
-    --cf-border: #2a3754;
-    --cf-foreground: #eef1f7;
-    --cf-muted-foreground: #a3adc2;
-    --cf-focus: #8aa6ff;
+    /* --cf-ink and --cf-highlight stay the same in both themes */
+    --cf-background: #1d1a14;
+    --cf-surface: #262935;
+    --cf-surface-muted: #333746;
+    --cf-surface-done: #1d202a;
+    --cf-border: #434858;
+    --cf-border-strong: #959bb4;
+
+    --cf-foreground: #f2f1f8;
+    --cf-muted-foreground: #bfc3d6;
+
+    --cf-primary: #c5ceff;
+    --cf-primary-hover: #dce2ff;
+    --cf-primary-foreground: #1b2050;
+    --cf-primary-edge: #7f8ccb;
+    --cf-focus: #aebeff;
+
+    --cf-sun: #6a5316;
+    --cf-sky: #2c5279;
+    --cf-mint: #1f5e4b;
+    --cf-lilac: #4e4382;
+    --cf-rose: #733c53;
+    --cf-coral: #7d3a31;
+
+    --cf-danger: #ffa79b;
+    --cf-danger-soft: #4a2523;
+    --cf-warning: #ffc680;
+    --cf-success: #86ddb4;
+    --cf-success-foreground: #1d1f29;
+
+    --cf-course-1: #7fa8ff;
+    --cf-course-2: #ff9c66;
+    --cf-course-3: #4fd1ae;
+    --cf-course-4: #c39bff;
+    --cf-course-5: #ff7fae;
+    --cf-course-6: #e8b44a;
+    --cf-course-7: #5bc8e0;
+    --cf-course-8: #a6d45b;
+    --cf-course-tint: 22%;
+  }
+
+  :root:has([data-section="tasks"]) {
+    --cf-background: #121b26;
+  }
+  :root:has([data-section="schedule"]) {
+    --cf-background: #101f1a;
+  }
+  :root:has([data-section="courses"]) {
+    --cf-background: #1a1727;
+  }
+  :root:has([data-section="settings"]) {
+    --cf-background: #22161c;
   }
 }
 
@@ -38,17 +131,181 @@
   --color-background: var(--cf-background);
   --color-surface: var(--cf-surface);
   --color-surface-muted: var(--cf-surface-muted);
+  --color-surface-done: var(--cf-surface-done);
   --color-border: var(--cf-border);
+  --color-border-strong: var(--cf-border-strong);
   --color-foreground: var(--cf-foreground);
   --color-muted-foreground: var(--cf-muted-foreground);
+  --color-primary: var(--cf-primary);
+  --color-primary-hover: var(--cf-primary-hover);
+  --color-primary-foreground: var(--cf-primary-foreground);
+  --color-primary-edge: var(--cf-primary-edge);
   --color-focus: var(--cf-focus);
-  --font-sans: var(--font-figtree);
-  --font-display: var(--font-bricolage);
+  --color-sun: var(--cf-sun);
+  --color-sky: var(--cf-sky);
+  --color-mint: var(--cf-mint);
+  --color-lilac: var(--cf-lilac);
+  --color-rose: var(--cf-rose);
+  --color-coral: var(--cf-coral);
+  --color-danger: var(--cf-danger);
+  --color-danger-soft: var(--cf-danger-soft);
+  --color-warning: var(--cf-warning);
+  --color-success: var(--cf-success);
+  --color-success-foreground: var(--cf-success-foreground);
+  --font-sans: var(--font-rubik);
+  --font-display: var(--font-jersey);
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.25rem;
+
+  /* Floating panels only: dialogs, details panel, tooltips, the mobile Add button */
+  --shadow-overlay: 0 8px 24px rgb(23 27 69 / 0.18);
+}
+
+/*
+ * A key that presses down.
+ *
+ * Adapted from a button by TanimMahbub on Uiverse (MIT, see docs/UI_RESOURCES.md):
+ * https://github.com/uiverse-io/galaxy/blob/main/Buttons/TanimMahbub_selfish-goat-90.html
+ * Changes: project tokens and fonts, a thinner edge without the dark outline.
+ */
+@utility key-button {
+  border-radius: var(--radius-md);
+  background-color: var(--cf-primary);
+  color: var(--cf-primary-foreground);
+  box-shadow: 0 3px 0 var(--cf-primary-edge);
+  transition:
+    translate 100ms ease-out,
+    box-shadow 100ms ease-out,
+    background-color 150ms ease-out;
+
+  &:hover {
+    background-color: var(--cf-primary-hover);
+  }
+
+  &:active {
+    translate: 0 2px;
+    box-shadow: 0 1px 0 var(--cf-primary-edge);
+  }
+
+  /* High-contrast mode removes the fill and the edge. */
+  @media (forced-colors: active) {
+    border: 1px solid ButtonBorder;
+  }
+}
+
+/* The curve where a folder tab meets the folder. Put it on the tab, which sets --folder. */
+@utility folder-tab {
+  position: relative;
+  background-color: var(--folder);
+
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 100%;
+    width: 0.875rem;
+    height: 0.875rem;
+    background: radial-gradient(circle at 100% 0, transparent 0.84rem, var(--folder) 0.875rem);
+  }
+}
+
+/*
+ * Course colours. Put data-course="1" to "8" on an element, then use these on it or
+ * its children. Without data-course they fall back to a neutral grey ("No course").
+ */
+[data-course="1"] {
+  --course: var(--cf-course-1);
+}
+[data-course="2"] {
+  --course: var(--cf-course-2);
+}
+[data-course="3"] {
+  --course: var(--cf-course-3);
+}
+[data-course="4"] {
+  --course: var(--cf-course-4);
+}
+[data-course="5"] {
+  --course: var(--cf-course-5);
+}
+[data-course="6"] {
+  --course: var(--cf-course-6);
+}
+[data-course="7"] {
+  --course: var(--cf-course-7);
+}
+[data-course="8"] {
+  --course: var(--cf-course-8);
+}
+
+@utility course-dot {
+  background-color: var(--course, var(--cf-border-strong));
+}
+
+/* Colour only: pair it with border-l-3 */
+@utility course-border {
+  border-left-color: var(--course, var(--cf-border-strong));
+}
+
+/* Colour only: pair it with border */
+@utility course-outline {
+  border-color: var(--course, var(--cf-border-strong));
+}
+
+@utility course-tint {
+  background-color: color-mix(
+    in srgb,
+    var(--course, var(--cf-border-strong)) var(--cf-course-tint),
+    var(--cf-surface)
+  );
+}
+
+/* The page behind a modal dialog should not scroll. */
+html:has(dialog:modal) {
+  overflow: hidden;
+}
+
+/* Room to scroll the end of the page, and any focused control, clear of the notice. */
+html:has([data-storage-notice]) {
+  scroll-padding-bottom: 22rem;
+
+  #main {
+    padding-bottom: 22rem;
+  }
 }
 
 body {
   background: var(--cf-background);
   color: var(--cf-foreground);
+  transition: background-color 200ms ease-out;
+}
+
+/* In the base layer so utilities can still override these. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--cf-focus);
+    outline-offset: 2px;
+  }
+
+  /* Page titles only take focus from code, after a task is deleted. They aren't controls. */
+  h1:focus-visible {
+    outline: none;
+  }
+
+  /* Page titles only */
+  h1 {
+    font-family: var(--font-jersey);
+    font-size: 2.25rem;
+    font-weight: 400;
+    line-height: 1.1;
+
+    @media (width >= 64rem) {
+      font-size: 2.75rem;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -60,4 +317,103 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/*
+ * A line across a completed title. Put it on an inline element: a background follows the text over
+ * several lines and can be drawn from left to right, which text-decoration can't.
+ */
+@utility strike-line {
+  background: linear-gradient(currentColor, currentColor) 0 55% / 100% 1.5px no-repeat;
+
+  /* High-contrast mode removes background gradients. */
+  @media (forced-colors: active) {
+    text-decoration: line-through;
+  }
+}
+
+/*
+ * Completing a task: the checkbox presses and pops while its tick is drawn, then the row darkens
+ * and the line crosses the title. TaskRow adds just-done only when the task is ticked while its
+ * row is on the page. Under reduced motion none of this runs, so the finished look is instant.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .just-done {
+    animation: row-darken 200ms ease-out 200ms backwards;
+  }
+  .just-done .done-check {
+    animation: check-pop 200ms ease-out;
+  }
+  .just-done .done-tick {
+    animation: tick-draw 150ms ease-out 50ms backwards;
+  }
+  .just-done .strike-line {
+    animation: strike-draw 200ms ease-out 200ms backwards;
+  }
+}
+
+@keyframes check-pop {
+  30% {
+    scale: 0.82;
+  }
+  70% {
+    scale: 1.12;
+  }
+}
+
+@keyframes tick-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  /* Without this it would end at "none", which can't be animated to, and the tick would jump in. */
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes row-darken {
+  from {
+    background-color: var(--row-before, var(--cf-surface));
+  }
+}
+
+@keyframes strike-draw {
+  from {
+    background-size: 0% 1.5px;
+  }
+}
+
+/* The pixel campus on the Today page (campus-scene.tsx). The same in both themes. */
+[data-scene="morning"] {
+  --scene-sky: #ffe3c2;
+  --scene-cloud: #fff6ea;
+  --scene-light: #ffc24d;
+  --scene-far: #b9dcc4;
+  --scene-near: #7fc4a0;
+  --scene-tree: #4f9c80;
+  --scene-wall: #fff1e0;
+  --scene-roof: #ef8f7a;
+  --scene-window: #8fb9e0;
+}
+[data-scene="afternoon"] {
+  --scene-sky: #bfe1fa;
+  --scene-cloud: #ffffff;
+  --scene-light: #ffd45e;
+  --scene-far: #a5dcc0;
+  --scene-near: #6cc498;
+  --scene-tree: #3f9477;
+  --scene-wall: #fff6e4;
+  --scene-roof: #f0836f;
+  --scene-window: #7faee0;
+}
+[data-scene="evening"] {
+  --scene-sky: #3a3f7d;
+  --scene-cloud: #cfd4ff;
+  --scene-light: #fff0b8;
+  --scene-far: #4f5a9a;
+  --scene-near: #3b5f86;
+  --scene-tree: #2b4668;
+  --scene-wall: #8d86c4;
+  --scene-roof: #5c4f94;
+  --scene-window: #ffd978;
 }

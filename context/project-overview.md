@@ -6,7 +6,7 @@ What we are building, for whom, and where it stops. Full brief: `docs/PROJECT_BR
 
 CampusFlow is a responsive web app that helps university students plan and finish coursework. It shows tasks, deadlines and the weekly class schedule in one place, so a student always knows what to do next.
 
-This copy has its own look, a **90s desktop** design (see `ui-context.md`). It follows the steps in `prompts/BUILD_PROMPTS.md` but is not meant to match the instructor's reference app.
+This copy has its own look, **a colourful campus**: modern and calm, with a small retro wink (see `ui-context.md`). It follows the steps in `prompts/BUILD_PROMPTS.md` but is not meant to match the instructor's reference app.
 
 ## Users
 
@@ -54,8 +54,6 @@ Pick at least one. The choice is recorded in `progress-tracker.md`.
 ## Out of scope
 
 Accounts and login, a backend or database, API routes, multi-user features, notifications or email, integrations with university systems, and AI features inside the app.
-
-The 90s theme is a visual style only. Draggable or resizable windows, a working taskbar or start menu, a boot screen and sound effects are out of scope.
 
 ## Done means
 
