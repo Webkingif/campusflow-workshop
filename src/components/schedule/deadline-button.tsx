@@ -7,8 +7,15 @@ import { courses } from "@/lib/sample-data";
 import { cn } from "@/lib/utils";
 import type { Task } from "@/types";
 
-/** An open task on the schedule. Its height, 44 px, is `deadlineMinutes` on the grid. */
-export function DeadlineButton({ task, now }: { task: Task; now: Date }) {
+type DeadlineButtonProps = {
+  task: Task;
+  now: Date;
+  /** Larger text and two lines for the title, where the height doesn't stand for time. */
+  isRoomy?: boolean;
+};
+
+/** An open task on the schedule. On the grid its height, 44 px, is `deadlineMinutes`. */
+export function DeadlineButton({ task, now, isRoomy = false }: DeadlineButtonProps) {
   const { selectedId, openDetails, closeDetails } = useTaskDetails();
   const course = courses.find(({ id }) => id === task.courseId);
   const isSelected = selectedId === task.id;
@@ -25,8 +32,10 @@ export function DeadlineButton({ task, now }: { task: Task; now: Date }) {
         isSelected ? closeDetails() : openDetails(task.id, event.currentTarget)
       }
       className={cn(
-        "course-outline block h-11 w-full cursor-pointer rounded-md border bg-surface px-1.5 text-left text-xs hover:bg-surface-muted",
-        isSelected && "border-2 bg-surface-muted px-1.25",
+        "course-outline block w-full cursor-pointer rounded-md border bg-surface text-left hover:bg-surface-muted",
+        isRoomy ? "min-h-11 px-3 py-2 text-sm" : "h-11 px-1.5 text-xs",
+        // A ring and not a wider border, so the text doesn't move.
+        isSelected && "bg-surface-muted inset-ring inset-ring-(--course,var(--cf-border-strong))",
       )}
     >
       <span className={cn("flex items-center gap-0.75", isOverdue && "text-danger")}>
@@ -35,7 +44,7 @@ export function DeadlineButton({ task, now }: { task: Task; now: Date }) {
         <span className="tabular-nums">{formatTime(new Date(task.due))}</span>
         {isOverdue ? <span>Overdue</span> : null}
       </span>
-      <span className="block truncate font-medium">{task.title}</span>
+      <span className={cn("font-medium", isRoomy ? "line-clamp-2 text-base wrap-anywhere" : "block truncate")}>{task.title}</span>
     </button>
   );
 }

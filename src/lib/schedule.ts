@@ -101,6 +101,24 @@ export function planDay(allSessions: ClassSession[], tasks: Task[], day: Date): 
   };
 }
 
+export type AgendaItem = { type: "class"; session: ClassSession } | { type: "deadline"; task: Task };
+
+/** The classes and open deadlines of a day in time order. A class goes before a deadline. */
+export function getAgenda(allSessions: ClassSession[], tasks: Task[], day: Date): AgendaItem[] {
+  const classes = getSessionsOn(allSessions, day).map((session) => ({
+    minutes: getMinutes(session.start),
+    item: { type: "class" as const, session },
+  }));
+  const deadlines = getOpenTasksDueOn(tasks, day).map((task) => ({
+    minutes: getDueMinutes(task),
+    item: { type: "deadline" as const, task },
+  }));
+  // The sort keeps the order of items at the same time.
+  return [...classes, ...deadlines]
+    .sort((a, b) => a.minutes - b.minutes)
+    .map(({ item }) => item);
+}
+
 /** Open tasks due on a day, in time order. */
 export function getOpenTasksDueOn(tasks: Task[], day: Date): Task[] {
   return tasks

@@ -29,7 +29,7 @@ Follow the last column when importing. `lib` never imports from `components`.
 | --- | --- | --- |
 | `/` | Today | 3.9–3.11 |
 | `/tasks` | All tasks, filters | 4.7 |
-| `/schedule` | Weekly schedule | week grid with deadlines from 768 px (4.8a, 4.8b), rest *planned* (4.8c) |
+| `/schedule` | Weekly schedule | full (4.8a–c): week grid from 768 px, one day at a time below |
 | `/courses` | Courses | placeholder now, full 4.9 |
 | `/settings` | Settings | placeholder now |
 
@@ -52,7 +52,7 @@ Overdue, today, progress and counts are calculated from tasks when needed, never
 | Selected task | UI context in the app shell | `useTaskDetails` |
 | The open dialog: add, edit or delete | The same UI context. Open one with `openDialog({ type: "add" }, trigger)`. `TaskDialogs` renders it. | `useTaskDetails` |
 | Filters and sorting on `/tasks` | `TasksView`. They survive visiting another page, but not a reload. | `useState` |
-| Week and weekend choice on `/schedule` | `ScheduleView`. They survive visiting another page, but not a reload. | `useState` |
+| Week, weekend and day choice on `/schedule` | `ScheduleView`. They survive visiting another page, but not a reload. | `useState` |
 | Current time on `/schedule` | `useClock`, updated every minute while the page is visible. Other pages use the store's `now`. | module store with `useSyncExternalStore` |
 | Form fields, toggles | The component that owns them | `useState` |
 
