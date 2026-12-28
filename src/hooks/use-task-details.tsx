@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { createContext, use, useCallback, useMemo, useRef, useState, type ReactNode } from "react";
+import { useTasks } from "@/hooks/use-tasks";
 
 type TaskDialog =
   /** `courseId` is the course that is already chosen in the form. */
@@ -29,6 +30,7 @@ const TaskDetailsContext = createContext<TaskDetailsContextValue | null>(null);
 /** What is open in the app shell: the details of a task, and a dialog. */
 export function TaskDetailsProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const tasksState = useTasks();
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [dialog, setDialog] = useState<TaskDialog | null>(null);
   const [lastPathname, setLastPathname] = useState(pathname);
@@ -40,6 +42,13 @@ export function TaskDetailsProvider({ children }: { children: ReactNode }) {
     setLastPathname(pathname);
     setSelectedId(null);
     setDialog(null);
+  }
+
+  // Another tab can delete the task that is open here.
+  if (tasksState.status === "ready") {
+    const isGone = (id: string) => !tasksState.tasks.some((task) => task.id === id);
+    if (selectedId !== null && isGone(selectedId)) setSelectedId(null);
+    if (dialog !== null && dialog.type !== "add" && isGone(dialog.taskId)) setDialog(null);
   }
 
   const openDetails = useCallback((id: string, trigger: HTMLElement) => {

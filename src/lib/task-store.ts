@@ -1,6 +1,12 @@
 import { announce } from "@/lib/announcer";
 import { createSampleTasks } from "@/lib/sample-data";
-import { loadTasks, saveTasks, storageMessages, type StorageProblem } from "@/lib/task-storage";
+import {
+  loadTasks,
+  saveTasks,
+  storageMessages,
+  watchSavedTasks,
+  type StorageProblem,
+} from "@/lib/task-storage";
 import type { NewTask, Subtask, Task } from "@/types";
 
 export type TaskState =
@@ -25,6 +31,8 @@ let state: TaskState = LOADING;
 const listeners = new Set<() => void>();
 /** Found when the app loaded. Then one notice is enough, instead of one after every change. */
 let isStorageBlocked = false;
+/** The last save failed, so the tasks on the page are newer than the saved ones. */
+let hasUnsavedChanges = false;
 
 function setState(next: TaskState) {
   state = next;
@@ -41,16 +49,43 @@ function createInitialState(now: Date): ReadyState {
   if (saved.status === "damaged") return { ...ready, tasks, storageNotice: "damaged" };
 
   isStorageBlocked = saved.status === "blocked" || !saveTasks(tasks);
+  hasUnsavedChanges = isStorageBlocked;
   return { ...ready, tasks, storageNotice: isStorageBlocked ? "blocked" : null };
 }
 
-/** Every change to the tasks goes through here, so every change is saved. */
-function changeTasks(current: ReadyState, changes: Pick<ReadyState, "tasks" | "now" | "keptIds">) {
+/**
+ * The saved tasks, which another tab may have changed. Null when the ones on the page are the best
+ * there are: a save failed here, or what is saved can't be read.
+ */
+function getSavedTasks(): Task[] | null {
+  if (hasUnsavedChanges) return null;
+  const saved = loadTasks();
+  return saved.status === "loaded" ? saved.tasks : null;
+}
+
+/**
+ * Every change to the tasks goes through here, so every change is saved. It starts from the saved
+ * tasks and not from the ones on the page, so it can't undo what another tab has just saved.
+ */
+function changeTasks(
+  current: ReadyState,
+  change: (tasks: Task[]) => Task[],
+  { now = new Date(), keptIds = current.keptIds }: Partial<Pick<ReadyState, "now" | "keptIds">> = {},
+) {
+  const tasks = change(getSavedTasks() ?? current.tasks);
   let storageNotice: StorageProblem | null = null;
-  if (saveTasks(changes.tasks)) isStorageBlocked = false;
+  hasUnsavedChanges = !saveTasks(tasks);
+  if (!hasUnsavedChanges) isStorageBlocked = false;
   else storageNotice = isStorageBlocked ? current.storageNotice : "save-failed";
 
-  setState({ status: "ready", ...changes, storageNotice });
+  setState({ status: "ready", tasks, now, keptIds, storageNotice });
+}
+
+/** Shows what another tab has saved. */
+function showSavedTasks() {
+  if (state.status === "loading") return;
+  const tasks = getSavedTasks();
+  if (tasks) setState({ ...state, tasks, now: new Date(), storageNotice: null });
 }
 
 /** Announces a change to the tasks, and says so if it couldn't be saved. */
@@ -73,6 +108,8 @@ export function subscribe(listener: () => void): () => void {
   if (state.status === "loading") {
     const initial = createInitialState(new Date());
     setState(initial);
+    // For as long as the app is open, like the store itself.
+    watchSavedTasks(showSavedTasks);
     if (initial.storageNotice) announce(storageMessages[initial.storageNotice]);
   }
   return () => {
@@ -86,7 +123,7 @@ export function addTask(newTask: NewTask): string {
   const id = createId("task", now);
   if (state.status === "ready") {
     const task: Task = { ...newTask, id, subtasks: [], completedAt: null };
-    changeTasks(state, { tasks: [...state.tasks, task], now, keptIds: state.keptIds });
+    changeTasks(state, (tasks) => [...tasks, task], { now });
   }
   return id;
 }
@@ -94,21 +131,15 @@ export function addTask(newTask: NewTask): string {
 /** Changes what the form can edit. Like `addTask`, the caller announces it. */
 export function updateTask(id: string, changes: NewTask) {
   if (state.status === "loading") return;
-  changeTasks(state, {
-    tasks: state.tasks.map((task) => (task.id === id ? { ...task, ...changes } : task)),
-    now: new Date(),
-    keptIds: state.keptIds,
-  });
+  changeTasks(state, (tasks) =>
+    tasks.map((task) => (task.id === id ? { ...task, ...changes } : task)),
+  );
 }
 
 /** Deletes a task for good. Like `addTask`, the caller announces it. */
 export function deleteTask(id: string) {
   if (state.status === "loading") return;
-  changeTasks(state, {
-    tasks: state.tasks.filter((task) => task.id !== id),
-    now: new Date(),
-    keptIds: state.keptIds,
-  });
+  changeTasks(state, (tasks) => tasks.filter((task) => task.id !== id));
 }
 
 /** Completes or reopens a task. */
@@ -122,11 +153,11 @@ export function setTaskDone(id: string, done: boolean) {
   if (done) keptIds.add(id);
   else keptIds.delete(id);
 
-  changeTasks(state, {
-    tasks: state.tasks.map((task) => (task.id === id ? { ...task, completedAt } : task)),
-    now,
-    keptIds,
-  });
+  changeTasks(
+    state,
+    (tasks) => tasks.map((task) => (task.id === id ? { ...task, completedAt } : task)),
+    { now, keptIds },
+  );
   announceChange(done ? "Task completed" : "Task reopened");
 }
 
@@ -152,13 +183,11 @@ export function deleteSubtask(taskId: string, id: string) {
 
 function changeSubtasks(taskId: string, change: (subtasks: Subtask[]) => Subtask[]) {
   if (state.status === "loading") return;
-  changeTasks(state, {
-    tasks: state.tasks.map((task) =>
+  changeTasks(state, (tasks) =>
+    tasks.map((task) =>
       task.id === taskId ? { ...task, subtasks: change(task.subtasks) } : task,
     ),
-    now: new Date(),
-    keptIds: state.keptIds,
-  });
+  );
 }
 
 /** Not crypto.randomUUID: it is missing when a phone opens the dev server over plain http. */

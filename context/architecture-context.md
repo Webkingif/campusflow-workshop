@@ -70,7 +70,7 @@ Tasks are saved in the browser with `localStorage`:
 
 - One bad task makes the whole list count as damaged, so no task goes missing silently.
 - If a later save fails, the change stays on screen and a notice says so. `StorageNotice` in the app shell shows every notice.
-- Two open tabs don't update each other. The last one to change something overwrites the other.
+- Open tabs stay in step. `changeTasks` reads the saved tasks again before each change, so a tab never overwrites what another one saved, and `watchSavedTasks` shows changes from other tabs. After a failed save, a tab keeps its own newer tasks until saving works again, and then replaces the saved ones.
 
 Only `src/lib/task-storage.ts` touches `localStorage`, and only the task store uses it. Actions change tasks with `changeTasks`, which saves them.
 

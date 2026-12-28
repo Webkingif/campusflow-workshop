@@ -55,6 +55,13 @@ export function saveTasks(tasks: Task[]): boolean {
   }
 }
 
+/** Calls back when another tab has changed what is saved. Browsers don't tell the tab that did it. */
+export function watchSavedTasks(onChange: () => void) {
+  window.addEventListener("storage", (event) => {
+    if (event.key === STORAGE_KEY) onChange();
+  });
+}
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
 }
