@@ -5,7 +5,7 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 ## Now
 
 - **Phase:** stage 4 is finished, stage 5 is next.
-- **Next step:** stage 5 (review, debug, verify), with the Should fix items from the 5.1 review if the student wants them, then 5.2.
+- **Next step:** stage 6 (deploy and submit). Four Should fix items from the 5.1 review are open (see Known issues).
 
 ## Stages
 
@@ -16,7 +16,7 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 | 2. Personalise the design | 2.1–2.5 | Done |
 | 3. Build the Today screen | 3.1–3.12b | Done |
 | 4. Add a chosen feature | 4.1–4.10 | Done |
-| 5. Review, debug, verify | 5.1–5.3 | In progress |
+| 5. Review, debug, verify | 5.1–5.3 | Done |
 | 6. Deploy and submit | 6.1–6.2 | Not started |
 
 ## Completed
@@ -60,6 +60,7 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 | 2026-12-28 | 5.1 | Review of everything since the starter commit: 3 Blocking, 5 Should fix and 6 Polish items. First Blocking fix: open tabs no longer overwrite each other. `changeTasks` in the store starts from the saved tasks, and `watchSavedTasks` in `src/lib/task-storage.ts` shows changes from other tabs. | `check` and `build` pass. Adding, ticking, editing and deleting in two tabs, also when a tab misses the browser's message, full storage, and damaged and cleared data checked at 375 and 1280 px. Earlier checks from 3.12 on were run again. Not tried on a real phone. |
 | 2026-12-28 | 5.1 | Second Blocking fix: the date, greeting, folders and "Overdue" stay right in a tab that stays open. `TimeKeeper` in the app shell calls `updateNow` in the store every minute and when the tab becomes visible again. It replaces `useClock`, so every page shares one time. On a new day, tasks ticked the day before leave their old folder. | `check` and `build` pass. A task becoming overdue, midnight, waking after 14 hours, the next class, and keeping focus and typed text checked with a simulated clock on Today, Tasks, Schedule and Courses, Today also at 375 px. Earlier checks from 3.12 on were run again. Not tried on a real phone. |
 | 2026-12-28 | 5.1 | Last Blocking fix: high-contrast mode shows ticks, the line through completed titles, the selected day and today's dot on phones, the current-time line, the bar on the open task and an outline on main buttons. | `check` and `build` pass. Checked with forced colours on, light and dark, at 375 and 1280 px in Chromium, and with them off. Earlier checks from 3.12 on were run again. Not tried with real Windows contrast themes. |
+| 2026-12-28 | 5.3 | Verification. No code changes. | `check` and `build` pass. Every feature walked through at 375 and 1280 px, in light by touch or mouse and in dark by keyboard, with reloads. 58 axe scans, all earlier checks and development mode run again. Not tried on a real phone, with a real screen reader, or in Safari or Firefox. |
 
 ## Decisions
 
@@ -82,6 +83,10 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 
 ## Known issues
 
+- Should fix, 5.1 review: at 200% text on a phone, the logo name runs into the Settings button, the bottom bar labels collide and Courses scrolls sideways by 12 px.
+- Should fix, 5.1 review: Escape discards a half-filled task form without asking.
+- Should fix, 5.1 review: Settings is only a placeholder.
+- Should fix, 5.1 review: every task folder on Courses is called "Open tasks" for screen readers.
 - If another tab deletes a task while its edit form is open, the form closes and the typed text is lost.
 - The sample tasks keep the dates of the first visit, so they become overdue.
 - `ModalTitle` in `src/components/ui/animated-modal.tsx` still uses `font-display font-semibold text-xl`, which would give small, faked-bold pixel text. Nothing uses it yet. Change it to semibold Rubik before using the modal.
