@@ -10,8 +10,14 @@ import { emptyTaskForm, toFormValues } from "@/lib/task-form";
 import { addTask, announceChange, updateTask } from "@/lib/task-store";
 import type { NewTask, Task } from "@/types";
 
+type TaskFormDialogProps = {
+  task?: Task;
+  /** The course that is already chosen for a new task. */
+  courseId?: string;
+};
+
 /** The task form: empty to add a task, or filled in to edit the one it is given. */
-export function TaskFormDialog({ task }: { task?: Task }) {
+export function TaskFormDialog({ task, courseId = "" }: TaskFormDialogProps) {
   const { closeDialog } = useTaskDetails();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const submittedRef = useRef<NewTask | null>(null);
@@ -70,7 +76,7 @@ export function TaskFormDialog({ task }: { task?: Task }) {
           </button>
         </div>
         <TaskForm
-          initialValues={task ? toFormValues(task) : emptyTaskForm}
+          initialValues={task ? toFormValues(task) : { ...emptyTaskForm, courseId }}
           submitLabel={task ? "Save changes" : "Add task"}
           onSubmit={handleSubmit}
           onCancel={() => dialogRef.current?.close()}

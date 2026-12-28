@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { CoursesView } from "@/components/courses/courses-view";
 
 export const metadata: Metadata = { title: "Courses" };
 
 export default function CoursesPage() {
   return (
-    <>
+    <div className="flex w-full max-w-180 flex-col gap-6">
       <h1>Courses</h1>
-      <p className="mt-2 max-w-prose">Each course will appear here with its class times and open tasks.</p>
-    </>
+      <CoursesView />
+    </div>
   );
 }

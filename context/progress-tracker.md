@@ -5,7 +5,7 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 ## Now
 
 - **Phase:** stage 4, add a chosen feature.
-- **Next step:** the student chooses the next stage 4 feature. 4.9 (courses page) is suggested.
+- **Next step:** the student chooses the next stage 4 feature. 4.10 (collapsible sidebar) or stage 5 is suggested.
 
 ## Stages
 
@@ -15,7 +15,7 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 | 1. Understand the starter | 1.1–1.2 | Done |
 | 2. Personalise the design | 2.1–2.5 | Done |
 | 3. Build the Today screen | 3.1–3.12b | Done |
-| 4. Add a chosen feature | 4.1–4.10 | In progress: 4.1–4.8 done |
+| 4. Add a chosen feature | 4.1–4.10 | In progress: 4.1–4.9 done |
 | 5. Review, debug, verify | 5.1–5.3 | Not started |
 | 6. Deploy and submit | 6.1–6.2 | Not started |
 
@@ -55,6 +55,7 @@ Update this after each meaningful change. Steps refer to `prompts/BUILD_PROMPTS.
 | 2026-12-27 | 4.8a | `ScheduleView`, `WeekGrid` and `ClassBlock` in `src/components/schedule/`: week grid from 768 px with previous, this and next week, and a weekend option. `getWeekDays` and `getSessionsOn` in `src/lib/schedule.ts`, `formatDateRange` in `src/lib/dates.ts`. Phones show a short message until 4.8c. | `check` and `build` pass. Week dates confirmed for four years in five time zones. Block positions, cut-off text, week buttons, weekend, sideways scrolling, keyboard and a Sunday checked at 768, 1024, 1280 and 1440 px, the message at 375 px, in a mix of themes. Earlier checks from 3.12 on were run again. Not tried on a real tablet or with a real screen reader. |
 | 2026-12-27 | 4.8b | `DeadlineButton`, a list for deadlines outside 08:00–18:00 and a line for the current time in the week grid. `planDay` in `src/lib/schedule.ts` places everything without overlaps. `useClock` updates every minute. The weekend option says how many deadlines it hides. When the control that opened the details is gone, focus now goes to the page title on every page. | `check` and `build` pass. Deadlines at 07:59, 08:00, 18:00 and 18:01, during classes, several and 17 at the same time, the line, midnight, and opening, completing, editing and deleting with focus checked at 768, 1024, 1280 and 1440 px, in a mix of themes. Earlier checks from 3.12 on were run again. Not tried on a real tablet or with a real screen reader. |
 | 2026-12-28 | 4.8c | `DayPicker` and `DayAgenda` for phones, with `getAgenda` in `src/lib/schedule.ts`. The message about a wider screen is gone. | `check` and `build` pass. Order, equal times, an empty day, long titles, day buttons, week arrows, midnight, weeks across a year end, switching to the grid, and opening, completing, editing and deleting with focus checked at 320, 360, 375 and 767 px by touch and keyboard, in a mix of themes. Earlier checks from 3.12 on were run again. Not tried on a real phone or with a real screen reader. |
+| 2026-12-28 | 4.9 | `CoursesView` and `CourseSection` in `src/components/courses/`. The add form can open with a course already chosen. `getOpenTasks` in `src/lib/tasks.ts`, `getCourseSessions` in `src/lib/schedule.ts`. | `check` and `build` pass. Every open task under the right course, the next class at several times, adding from each course, ticking, editing, moving to another course and deleting with focus checked at 320, 360, 375, 768, 1024 and 1440 px by mouse, touch and keyboard, in a mix of themes. Earlier checks from 3.12 on were run again. Not tried on a real phone or with a real screen reader. |
 
 ## Decisions
 

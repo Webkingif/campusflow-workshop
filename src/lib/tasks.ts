@@ -70,6 +70,13 @@ export const priorityLabels: Record<Priority, string> = {
   high: "High",
 };
 
+/** Open tasks and the completed ones in `keptIds`, by due date with the soonest first. */
+export function getOpenTasks(tasks: Task[], keptIds: ReadonlySet<string>): Task[] {
+  return tasks
+    .filter(({ id, completedAt }) => completedAt === null || keptIds.has(id))
+    .sort((a, b) => new Date(a.due).getTime() - new Date(b.due).getTime());
+}
+
 export function countOpen(tasks: Task[]): number {
   return tasks.filter((task) => task.completedAt === null).length;
 }

@@ -11,7 +11,7 @@ export function TaskDialogs() {
   const { dialog } = useTaskDetails();
 
   if (dialog === null || state.status === "loading") return null;
-  if (dialog.type === "add") return <TaskFormDialog />;
+  if (dialog.type === "add") return <TaskFormDialog courseId={dialog.courseId} />;
 
   const task = state.tasks.find(({ id }) => id === dialog.taskId);
   if (!task) return null;

@@ -153,6 +153,13 @@ function getDueMinutes(task: Task): number {
   return getMinutesOfDay(new Date(task.due));
 }
 
+/** The classes of a course, from Monday to Sunday. */
+export function getCourseSessions(sessions: ClassSession[], courseId: string): ClassSession[] {
+  return sessions
+    .filter((session) => session.courseId === courseId)
+    .sort((a, b) => a.weekday - b.weekday || getMinutes(a.start) - getMinutes(b.start));
+}
+
 /** Minutes from midnight, by the clock on the wall. */
 export function getMinutesOfDay(date: Date): number {
   return date.getHours() * 60 + date.getMinutes();

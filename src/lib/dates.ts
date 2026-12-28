@@ -47,9 +47,14 @@ export function formatTime(date: Date): string {
   return time.format(date);
 }
 
+/** "Wednesday" */
+export function formatWeekday(date: Date): string {
+  return longWeekday.format(date);
+}
+
 /** "Wednesday 18 December". Built from two parts because some browsers add a comma. */
 export function formatLongDate(date: Date): string {
-  return `${longWeekday.format(date)} ${dayLongMonth.format(date)}`;
+  return `${formatWeekday(date)} ${dayLongMonth.format(date)}`;
 }
 
 /** "Thu 19 Dec". Built from two parts because some browsers add a comma. */

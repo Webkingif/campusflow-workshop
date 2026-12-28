@@ -3,7 +3,10 @@
 import { usePathname } from "next/navigation";
 import { createContext, use, useCallback, useMemo, useRef, useState, type ReactNode } from "react";
 
-type TaskDialog = { type: "add" } | { type: "edit" | "delete"; taskId: string };
+type TaskDialog =
+  /** `courseId` is the course that is already chosen in the form. */
+  | { type: "add"; courseId?: string }
+  | { type: "edit" | "delete"; taskId: string };
 
 type TaskDetailsContextValue = {
   /** The task whose details are open, or null. */
