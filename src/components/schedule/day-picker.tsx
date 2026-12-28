@@ -28,7 +28,8 @@ export function DayPicker({ days, selectedIndex, now, onSelect }: DayPickerProps
               className={cn(
                 "flex h-16 flex-col items-center justify-center rounded-md leading-5",
                 isSelected
-                  ? "bg-primary text-primary-foreground"
+                  ? // High-contrast mode has its own colours for what is selected.
+                    "bg-primary text-primary-foreground forced-colors:bg-[Highlight] forced-colors:text-[HighlightText] forced-colors:forced-color-adjust-none"
                   : "bg-surface group-hover:bg-surface-muted",
               )}
             >
@@ -37,7 +38,7 @@ export function DayPicker({ days, selectedIndex, now, onSelect }: DayPickerProps
               {/* Always there, so the numbers of all days line up. */}
               <span
                 aria-hidden="true"
-                className={cn("mt-0.5 size-1.5 rounded-full", isToday && "bg-current")}
+                className={cn("mt-0.5 size-1.5 rounded-full", isToday && "bg-current forced-color-adjust-none")}
               />
               {isToday ? <span className="sr-only">, today</span> : null}
             </span>

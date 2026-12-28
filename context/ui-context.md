@@ -158,6 +158,7 @@ Both are open-licence (OFL) fonts, loaded with `next/font/google`. Rubik's sligh
 
 - All touch targets are at least 44 px. Focus is a 2 px solid ring with a 2 px offset.
 - Colour is never the only signal. Pair it with text or an icon.
+- High-contrast mode (`forced-colors`) removes backgrounds, gradients and shadows. Anything that only they show needs a `forced-colors:` style with system colours, such as `Highlight` for what is selected.
 - Icons are Heroicons only. Sizes and meanings: `.claude/skills/campusflow-design/references/icons.md`.
 - Use the logo files as they are, without recolouring. Use the `-dark` versions in dark mode.
 

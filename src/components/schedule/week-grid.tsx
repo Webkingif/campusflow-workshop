@@ -164,7 +164,7 @@ function DayColumn({ day, plan, now }: DayColumnProps) {
   );
 }
 
-/** Marks the current time. Decorative, and never in the way of a click. */
+/** Marks the current time. Decorative, and never in the way of a click. Keeps a colour in high-contrast mode. */
 function NowLine({ now }: { now: Date }) {
   const position = toGridPercent(getMinutesOfDay(now));
   if (position < 0 || position > 100) return null;
@@ -173,10 +173,10 @@ function NowLine({ now }: { now: Date }) {
     <div
       aria-hidden="true"
       data-now-line
-      className="pointer-events-none absolute inset-x-0 h-0.5 -translate-y-1/2 bg-primary"
+      className="pointer-events-none absolute inset-x-0 h-0.5 -translate-y-1/2 bg-primary forced-colors:bg-[Highlight] forced-colors:forced-color-adjust-none"
       style={{ top: `${position}%` }}
     >
-      <span className="absolute top-1/2 -left-1 size-2.5 -translate-y-1/2 rounded-full bg-primary" />
+      <span className="absolute top-1/2 -left-1 size-2.5 -translate-y-1/2 rounded-full bg-primary forced-colors:bg-[Highlight]" />
     </div>
   );
 }

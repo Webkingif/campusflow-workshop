@@ -189,6 +189,11 @@
     translate: 0 2px;
     box-shadow: 0 1px 0 var(--cf-primary-edge);
   }
+
+  /* High-contrast mode removes the fill and the edge. */
+  @media (forced-colors: active) {
+    border: 1px solid ButtonBorder;
+  }
 }
 
 /* The curve where a folder tab meets the folder. Put it on the tab, which sets --folder. */
@@ -320,6 +325,11 @@ body {
  */
 @utility strike-line {
   background: linear-gradient(currentColor, currentColor) 0 55% / 100% 1.5px no-repeat;
+
+  /* High-contrast mode removes background gradients. */
+  @media (forced-colors: active) {
+    text-decoration: line-through;
+  }
 }
 
 /*

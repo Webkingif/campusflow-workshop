@@ -53,7 +53,7 @@ export function TaskRow({ task, now, timeOnly = false }: TaskRowProps) {
         className={cn(
           "relative flex items-start py-1 pr-3 pl-1 transition-colors has-[button:hover]:bg-surface-muted",
           isSelected &&
-            "bg-surface-muted [--row-before:var(--cf-surface-muted)] before:absolute before:inset-y-0 before:left-0 before:w-0.5 before:bg-primary",
+            "bg-surface-muted [--row-before:var(--cf-surface-muted)] before:absolute before:inset-y-0 before:left-0 before:w-0.5 before:bg-primary forced-colors:before:bg-[Highlight] forced-colors:before:forced-color-adjust-none",
           isDone && "bg-surface-done",
           isDone && !startedDone && "just-done",
         )}
